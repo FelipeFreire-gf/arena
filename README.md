@@ -6,6 +6,7 @@ Trabalho de Conclusão de Curso em Engenharia de Software, Faculdade UnB Gama (F
 
 - **Autor:** Felipe das Neves Freire
 - **Orientador:** Prof. Dr. Renato Coral Sampaio
+- **Co-Orientador:** Prof. Dr. Daniel Mauricio Muñoz Arboleda
 
 ---
 
