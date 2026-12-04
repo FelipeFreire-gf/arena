@@ -1,31 +1,38 @@
+% Linha de assinatura no padrao FCTE: filete, nome em negrito, afiliacao e funcao
+\newcommand{\assinaturabanca}[3]{%
+	\begin{center}
+		\rule{9cm}{0.4pt}\\[2pt]
+		{\small\textbf{#1}}\\
+		{\small\textbf{#2}}\\
+		{\small #3}
+	\end{center}}
+
 \begin{folhadeaprovacao}
-
   \begin{center}
-    {\ABNTEXchapterfont\large\imprimirautor}
-
-    \vspace*{\fill}\vspace*{\fill}
-    {\ABNTEXchapterfont\bfseries\Large\imprimirtitulo}
-    \vspace*{\fill}
-    
-    \hspace{.45\textwidth}
-    \begin{minipage}{.5\textwidth}
-        \imprimirpreambulo
-    \end{minipage}%
-    \vspace*{\fill}
-   \end{center}
-    
-   Trabalho aprovado. \imprimirlocal, \imprimirdatadaaprovacao:
-
-   \assinatura{\textbf{\imprimirorientador} \\ Orientador} 
-   \assinatura{\textbf{\imprimirmembroconvidadoum} \\ Convidado 1}
-   \assinatura{\textbf{\imprimirmembroconvidadodois} \\ Convidado 2}
-      
-   \begin{center}
-    \vspace*{0.5cm}
-    {\large\imprimirlocal}
-    \par
-    {\large\imprimirdata}
-    \vspace*{1cm}
+	\hyphenpenalty=10000\exhyphenpenalty=10000
+	{\sffamily\bfseries\large\imprimirinstituicao\par}
+	\vspace{80pt plus 10pt minus 40pt}
+	{\sffamily\bfseries\color{verdeunb}\large\imprimirtitulo\par}
+	\vspace{70pt plus 10pt minus 40pt}
+	{\normalsize\imprimirautor\par}
+	\vspace{80pt plus 10pt minus 40pt}
+	\hspace{.5\textwidth}%
+	\begin{minipage}{.5\textwidth}
+		\raggedright\imprimirpreambulo
+	\end{minipage}\par
   \end{center}
-  
+
+  \vspace{50pt plus 10pt minus 30pt}
+
+  \assinaturabanca{\imprimirorientador}{UnB/FCTE}{Orientador}
+  \vspace{18pt plus 6pt minus 10pt}
+  \makeatletter
+  \abntex@ifnotempty{\imprimircoorientador}{%
+	\assinaturabanca{\imprimircoorientador}{UnB/FCTE}{Coorientador}
+	\vspace{18pt plus 6pt minus 10pt}}
+  \makeatother
+  % Ajuste a afiliacao e a funcao de cada membro convidado da banca.
+  \assinaturabanca{\imprimirmembroconvidadoum}{UnB/FCTE}{Examinador interno}
+  \vspace{18pt plus 6pt minus 10pt}
+  \assinaturabanca{\imprimirmembroconvidadodois}{UnB/FCTE}{Examinador interno}
 \end{folhadeaprovacao}
