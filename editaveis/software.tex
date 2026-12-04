@@ -245,15 +245,14 @@ motores.
 	\centering
 	\caption{Principais tópicos do sistema}
 	\label{tab:topicos}
-	\begin{tabular}{|l|l|l|l|}
-		\hline
-		\textbf{Tópico} & \textbf{Tipo} & \textbf{Publicado por} & \textbf{Usado por} \\ \hline
-		\texttt{/scan} & \texttt{LaserScan} & \texttt{sllidar\_node} (Pi) & SLAM, Nav2 \\ \hline
-		\texttt{/odom} & \texttt{Odometry} & nó da base (Pi) & EKF \\ \hline
-		\texttt{/imu} & \texttt{Imu} & \texttt{bno055} (Pi) & EKF \\ \hline
-		\texttt{/odometry/filtered} & \texttt{Odometry} & EKF (notebook) & Nav2 \\ \hline
-		\texttt{/map} & \texttt{OccupancyGrid} & \texttt{slam\_toolbox} (notebook) & Nav2, RViz \\ \hline
-		\texttt{/cmd\_vel} & \texttt{Twist} & Nav2 ou teleoperação & nó da base (Pi) \\ \hline
+	\begin{tabular}{llll}
+		\cabecalhotabela \textbf{Tópico} & \textbf{Tipo} & \textbf{Publicado por} & \textbf{Usado por} \\ \fimcabecalhotabela
+		\texttt{/scan} & \texttt{LaserScan} & \texttt{sllidar\_node} (Pi) & SLAM, Nav2 \\
+		\texttt{/odom} & \texttt{Odometry} & nó da base (Pi) & EKF \\
+		\texttt{/imu} & \texttt{Imu} & \texttt{bno055} (Pi) & EKF \\
+		\texttt{/odometry/filtered} & \texttt{Odometry} & EKF (notebook) & Nav2 \\
+		\texttt{/map} & \texttt{OccupancyGrid} & \texttt{slam\_toolbox} (notebook) & Nav2, RViz \\
+		\texttt{/cmd\_vel} & \texttt{Twist} & Nav2 ou teleoperação & nó da base (Pi) \\
 	\end{tabular}
 	\legend{Fonte: Autor.}
 \end{table}

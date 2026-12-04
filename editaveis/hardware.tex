@@ -21,19 +21,18 @@ seguintes detalham cada um deles.
 	\centering
 	\caption{Componentes de hardware do robô}
 	\label{tab:componentes}
-	\begin{tabular}{|l|l|}
-		\hline
-		\textbf{Função} & \textbf{Componente} \\ \hline
-		Processamento embarcado & Raspberry Pi 3 (1~GB de RAM) \\ \hline
-		Estrutura & Chassi 4WD de 20~cm $\times$ 21~cm \\ \hline
-		Atuação & 4 motores JGB37-520 (12~V, 333~rpm) \\ \hline
-		Odometria & Encoders Hall em quadratura (11~PPR) \\ \hline
-		Acionamento & 2 drivers Cytron MD10C R3 \\ \hline
-		Orientação & IMU Bosch BNO055 (UART) \\ \hline
-		Percepção 2D & LiDAR Slamtec RPLIDAR C1 \\ \hline
-		Percepção 3D & Câmera Orbbec Astra Pro \\ \hline
-		Comunicação & Adaptador Wi-Fi USB (RTL8188EU) \\ \hline
-		Energia & Bateria LiPo 4S com BMS e dois conversores \textit{buck} \\ \hline
+	\begin{tabular}{ll}
+		\cabecalhotabela \textbf{Função} & \textbf{Componente} \\ \fimcabecalhotabela
+		Processamento embarcado & Raspberry Pi 3 (1~GB de RAM) \\
+		Estrutura & Chassi 4WD de 20~cm $\times$ 21~cm \\
+		Atuação & 4 motores JGB37-520 (12~V, 333~rpm) \\
+		Odometria & Encoders Hall em quadratura (11~PPR) \\
+		Acionamento & 2 drivers Cytron MD10C R3 \\
+		Orientação & IMU Bosch BNO055 (UART) \\
+		Percepção 2D & LiDAR Slamtec RPLIDAR C1 \\
+		Percepção 3D & Câmera Orbbec Astra Pro \\
+		Comunicação & Adaptador Wi-Fi USB (RTL8188EU) \\
+		Energia & Bateria LiPo 4S com BMS e dois conversores \textit{buck} \\
 	\end{tabular}
 	\legend{Fonte: Autor.}
 \end{table}
@@ -247,18 +246,17 @@ componentes se ligam ao Raspberry Pi. Eles usam três tipos de interface:
 	\centering
 	\caption{Ligações no Raspberry Pi 3 (numeração BCM e pino físico)}
 	\label{tab:pinagem}
-	\begin{tabular}{|l|c|c|}
-		\hline
-		\textbf{Função} & \textbf{GPIO} & \textbf{Pino} \\ \hline
-		MD10C esquerdo -- PWM & 12 & 32 \\ \hline
-		MD10C esquerdo -- DIR & 17 & 11 \\ \hline
-		MD10C direito -- PWM & 13 & 33 \\ \hline
-		MD10C direito -- DIR & 22 & 15 \\ \hline
-		Encoder dianteiro esquerdo -- A / B & 23 / 24 & 16 / 18 \\ \hline
-		Encoder dianteiro direito -- A / B & 25 / 5 & 22 / 29 \\ \hline
-		BNO055 -- TX / RX & 14 / 15 & 8 / 10 \\ \hline
-		Buzzer & 18 & 12 \\ \hline
-		Alimentação dos encoders e da IMU & 3,3~V & 1 / 17 \\ \hline
+	\begin{tabular}{lcc}
+		\cabecalhotabela \textbf{Função} & \textbf{GPIO} & \textbf{Pino} \\ \fimcabecalhotabela
+		MD10C esquerdo -- PWM & 12 & 32 \\
+		MD10C esquerdo -- DIR & 17 & 11 \\
+		MD10C direito -- PWM & 13 & 33 \\
+		MD10C direito -- DIR & 22 & 15 \\
+		Encoder dianteiro esquerdo -- A / B & 23 / 24 & 16 / 18 \\
+		Encoder dianteiro direito -- A / B & 25 / 5 & 22 / 29 \\
+		BNO055 -- TX / RX & 14 / 15 & 8 / 10 \\
+		Buzzer & 18 & 12 \\
+		Alimentação dos encoders e da IMU & 3,3~V & 1 / 17 \\
 	\end{tabular}
 	\legend{Fonte: Autor.}
 \end{table}
