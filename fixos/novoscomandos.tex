@@ -121,9 +121,10 @@
 
 % Figura de componente. Se o arquivo figuras/<nome> existir, ele e
 % incluido; senao, aparece um quadro reservado com o nome esperado.
+% [H] (pacote float): a figura fica exatamente onde aparece no texto.
 % \figuracomponente{arquivo}{largura}{legenda}{rotulo}{fonte}
 \newcommand{\figuracomponente}[5]{%
-	\begin{figure}[htb]
+	\begin{figure}[H]
 		\centering
 		\caption{#3}
 		\label{#4}

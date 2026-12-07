@@ -192,6 +192,10 @@ centenas de núcleos que executam a mesma operação sobre muitos dados ao
 mesmo tempo, o que acelera o processamento de imagens, de nuvens de
 pontos e de redes neurais.
 
+\figuracomponente{jetson-orin-nano.jpg}{9cm}
+	{Kit de desenvolvimento NVIDIA Jetson Orin Nano}{fig:jetson}
+	{Adaptado de \citeonline{jetsonorin}}
+
 O módulo é usado sobre uma placa de desenvolvimento, que oferece as
 portas USB, a rede Ethernet, o armazenamento em cartão microSD ou SSD e
 um conector de 40 pinos com interfaces UART, I$^2$C e SPI. O sistema
@@ -200,11 +204,7 @@ que já inclui os controladores da GPU e as bibliotecas de aceleração. A
 Figura~\ref{fig:jetson} mostra a placa, e a
 Tabela~\ref{tab:jetson} resume suas características.
 
-\figuracomponente{jetson-orin-nano.jpg}{9cm}
-	{Kit de desenvolvimento NVIDIA Jetson Orin Nano}{fig:jetson}
-	{Adaptado de \citeonline{jetsonorin}}
-
-\begin{table}[htb]
+\begin{table}[H]
 	\centering
 	\caption{Características da Jetson Orin Nano}
 	\label{tab:jetson}
@@ -226,6 +226,7 @@ processo para atender a outro. Ela também não tem conversor
 analógico-digital. Por isso, as tarefas com exigência de tempo real, como
 a malha de corrente, ficam em um microcontrolador.
 
+\needspace{13cm}
 \subsection{Microcontrolador: ESP32}
 \label{sec:esp32}
 
@@ -237,6 +238,10 @@ executado diretamente, com o apoio do FreeRTOS, um sistema operacional
 de tempo real que divide o trabalho em tarefas com prioridades e permite
 fixar cada tarefa em um dos núcleos. O firmware é desenvolvido com o
 ESP-IDF, o ambiente oficial da Espressif.
+
+\figuracomponente{esp32.png}{14cm}
+	{Placa de desenvolvimento ESP32-DevKitC V4}{fig:esp32}
+	{Adaptado de \citeonline{esp32}}
 
 Além do processador, o ESP32 tem periféricos que executam por hardware
 funções que, de outro modo, ocupariam o processador. Três deles são
@@ -261,11 +266,7 @@ filtradas. A Figura~\ref{fig:esp32} mostra uma placa de desenvolvimento
 com o ESP32, e a Tabela~\ref{tab:esp32} resume suas características.
 % TODO: confirmar o modelo e a placa (ESP32-DevKitC, ESP32-S3...).
 
-\figuracomponente{esp32.png}{14cm}
-	{Placa de desenvolvimento ESP32-DevKitC V4}{fig:esp32}
-	{Adaptado de \citeonline{esp32}}
-
-\begin{table}[htb]
+\begin{table}[H]
 	\centering
 	\caption{Características do ESP32}
 	\label{tab:esp32}
@@ -283,6 +284,7 @@ com o ESP32, e a Tabela~\ref{tab:esp32} resume suas características.
 	\legend{Fonte: Adaptado de \citeonline{esp32}.}
 \end{table}
 
+\needspace{13cm}
 \subsection{Motorredutor com encoder}
 \label{sec:motorredutor}
 
@@ -301,7 +303,7 @@ aumenta a resolução da medida (Eq.~\ref{eq:cpr}).
 	{Motorredutor JGB37-520 com encoder Hall: vistas e dimensões}{fig:motor}
 	{Adaptado de \citeonline{aslongjgb37}}
 
-\begin{table}[htb]
+\begin{table}[H]
 	\centering
 	\caption{Características do motorredutor JGB37-520}
 	\label{tab:motor}
@@ -319,6 +321,7 @@ aumenta a resolução da medida (Eq.~\ref{eq:cpr}).
 % TODO: relacao de reducao exata, corrente sem carga e corrente de
 % bloqueio (medir na bancada ou obter do vendedor).
 
+\needspace{13cm}
 \subsection{Driver de motor: Cytron MD10C}
 \label{sec:md10c}
 
@@ -332,16 +335,16 @@ que escolhe o sentido, e PWM, que liga e desliga a ponte em alta
 frequência. A tensão média sobre o motor é proporcional ao ciclo de
 trabalho do PWM, isto é, à fração do período em que a ponte fica ligada.
 
+\figuracomponente{md10c.png}{7cm}
+	{Driver de motor Cytron MD10C}{fig:md10c}
+	{Adaptado de \citeonline{cytronmd10c}}
+
 O MD10C não mede nem limita a corrente do motor e não tem controle
 próprio: ele apenas aplica a tensão que o microcontrolador comanda. Por
 isso, a medição de corrente é feita por um circuito à parte
 (Seção~\ref{sec:ina240-componente}).
 
-\figuracomponente{md10c.png}{7cm}
-	{Driver de motor Cytron MD10C}{fig:md10c}
-	{Adaptado de \citeonline{cytronmd10c}}
-
-\begin{table}[htb]
+\begin{table}[H]
 	\centering
 	\caption{Características do driver Cytron MD10C}
 	\label{tab:md10c}
@@ -357,6 +360,7 @@ isso, a medição de corrente é feita por um circuito à parte
 	\legend{Fonte: Adaptado de \citeonline{cytronmd10c}.}
 \end{table}
 
+\needspace{13cm}
 \subsection{Amplificador de corrente: INA240}
 \label{sec:ina240-componente}
 
@@ -373,7 +377,7 @@ modo que correntes nos dois sentidos sejam medidas.
 	{Amplificador de corrente INA240}{fig:ina240}
 	{Adaptado de \citeonline{ina240}}
 
-\begin{table}[htb]
+\begin{table}[H]
 	\centering
 	\caption{Características do INA240}
 	\label{tab:ina240}
@@ -388,6 +392,7 @@ modo que correntes nos dois sentidos sejam medidas.
 	\legend{Fonte: Adaptado de \citeonline{ina240}.}
 \end{table}
 
+\needspace{13cm}
 \subsection{Unidade de medição inercial: BNO055}
 \label{sec:bno055}
 
@@ -400,6 +405,10 @@ acelerômetro mede a aceleração linear, incluindo a da gravidade; o
 giroscópio mede a velocidade angular; e o magnetômetro mede o campo
 magnético, que indica a direção do norte.
 
+\figuracomponente{bno055.jpg}{6cm}
+	{Módulo com a IMU Bosch BNO055}{fig:bno055}
+	{Adaptado de \citeonline{adafruitbno055}}
+
 O BNO055, da Bosch, reúne os três sensores, cada um com três eixos, e um
 microcontrolador Arm Cortex-M0+ que executa a fusão dos sensores
 \cite{bno055}. A fusão combina as medidas para compensar o defeito de cada
@@ -408,11 +417,7 @@ integrado, enquanto o acelerômetro e o magnetômetro não acumulam erro,
 mas são ruidosos. O resultado é a orientação absoluta do sensor, entregue
 pronta pelas interfaces I$^2$C ou UART.
 
-\figuracomponente{bno055.jpg}{6cm}
-	{Módulo com a IMU Bosch BNO055}{fig:bno055}
-	{Adaptado de \citeonline{adafruitbno055}}
-
-\begin{table}[htb]
+\begin{table}[H]
 	\centering
 	\caption{Características da IMU BNO055}
 	\label{tab:bno055}
@@ -427,6 +432,7 @@ pronta pelas interfaces I$^2$C ou UART.
 	\legend{Fonte: Adaptado de \citeonline{bno055}.}
 \end{table}
 
+\needspace{13cm}
 \subsection{Sensor LiDAR: RPLIDAR C1}
 \label{sec:rplidar}
 
@@ -443,7 +449,7 @@ detecção de obstáculos do Nav2.
 	{Sensor LiDAR Slamtec RPLIDAR C1}{fig:rplidar}
 	{Adaptado de \citeonline{rplidarc1}}
 
-\begin{table}[htb]
+\begin{table}[H]
 	\centering
 	\caption{Características do RPLIDAR C1}
 	\label{tab:rplidar}
@@ -459,6 +465,7 @@ detecção de obstáculos do Nav2.
 	\legend{Fonte: Adaptado de \citeonline{rplidarc1}.}
 \end{table}
 
+\needspace{13cm}
 \subsection{Câmera de profundidade: Orbbec Astra Pro}
 \label{sec:astra}
 
@@ -475,7 +482,7 @@ enxerga obstáculos acima e abaixo desse plano.
 	{Câmera de profundidade Orbbec Astra Pro}{fig:astra}
 	{Adaptado de \citeonline{orbbecastra}}
 
-\begin{table}[htb]
+\begin{table}[H]
 	\centering
 	\caption{Características da Orbbec Astra Pro}
 	\label{tab:astra}
