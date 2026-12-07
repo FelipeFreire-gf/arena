@@ -1,0 +1,133 @@
+\chapter[Metodologia]{Metodologia}
+\label{cap:metodologia}
+
+Este capítulo descreve como o trabalho é conduzido: a abordagem adotada,
+as etapas, as ferramentas, os procedimentos de ensaio e de registro de
+dados e os cuidados de segurança.
+
+\section{Abordagem}
+
+O trabalho é uma pesquisa aplicada, de caráter experimental, conduzida de
+forma incremental. A abordagem foi definida em reunião com os
+orientadores, em novembro de 2026: construir uma base sólida, isto é, um
+robô confiável, com controle simples e bem conhecido, o PI de corrente, e
+pronto para navegar de forma autônoma.
+
+Na prática, cada etapa só começa depois que a anterior foi validada em
+bancada. Os problemas de cada camada são resolvidos isoladamente: primeiro
+os componentes, depois o controle de baixo nível, depois a integração com
+o ROS~2 e, por fim, a navegação. Do mesmo modo, a alimentação é feita
+inicialmente por uma fonte de bancada, para que os problemas de bateria
+não se misturem aos problemas de controle no início do desenvolvimento.
+
+\section{Etapas do trabalho}
+
+\begin{enumerate}
+	\item \textbf{Levantamento de requisitos} com os orientadores, a
+	partir das necessidades da modernização dos robôs Pioneer: controle
+	dos motores, segurança e integração com o computador embarcado;
+	\item \textbf{Projeto mecânico e elétrico}: modelagem do robô em CAD,
+	com a posição de cada componente, e desenho do esquemático elétrico;
+	\item \textbf{Validação dos componentes em bancada}: motores, encoders,
+	LiDAR e câmera, cada um testado isoladamente, com programas próprios;
+	\item \textbf{Firmware de baixo nível}: acionamento dos drivers,
+	leitura dos encoders e da corrente, controlador PI de corrente e
+	proteção contra sobrecorrente no microcontrolador;
+	\item \textbf{Integração com o ROS~2}: comunicação entre o
+	microcontrolador e o computador embarcado, odometria, IMU e LiDAR;
+	\item \textbf{Sintonia do controle}: ajuste das malhas de corrente e
+	da conversão dos comandos de velocidade em referências de corrente;
+	\item \textbf{Mapeamento e navegação}: construção do mapa e navegação
+	autônoma até um ponto do mapa;
+	\item \textbf{Documentação}: registro dos procedimentos, do código e
+	dos dados, para a transferência da arquitetura aos robôs Pioneer.
+\end{enumerate}
+% TODO: incluir o cronograma (etapas x meses de TCC 1 e TCC 2).
+
+\section{Ferramentas}
+
+\begin{itemize}
+	\item \textbf{Autodesk Fusion 360}: modelagem mecânica do robô e
+	posicionamento dos componentes;
+	\item \textbf{Proteus}: esquemático elétrico das ligações;
+	\item \textbf{Python e C}: programas de teste de bancada, firmware do
+	microcontrolador e nós do ROS~2;
+	\item \textbf{ROS~2}: integração dos sensores, odometria, mapeamento,
+	navegação e gravação de dados (\texttt{ros2 bag});
+	\item \textbf{RViz}: visualização dos dados e do mapa a partir de um
+	notebook;
+	\item \textbf{Git e GitHub}: versionamento do código e do texto, com uma
+	\textit{branch} para cada parte do projeto;
+	\item \textbf{\LaTeX}: escrita deste documento.
+\end{itemize}
+
+\section{Procedimentos de ensaio}
+\label{sec:ensaios}
+
+Os ensaios dos motores são feitos com o robô suspenso, com as rodas sem
+contato com o chão, e repetidos com o robô no chão quando o
+comportamento suspenso estiver validado:
+
+\begin{itemize}
+	\item \textbf{Encoders}: cada roda é girada à mão um número conhecido
+	de voltas, para medir o número de contagens por volta
+	(Eq.~\ref{eq:cpr}) e conferir o sentido de contagem;
+	\item \textbf{Sentido de giro}: cada lado é acionado separadamente,
+	nos dois sentidos, para conferir se o giro e o encoder concordam com o
+	comando;
+	\item \textbf{Varredura}: o ciclo de trabalho é aumentado em passos,
+	para levantar a zona morta e a curva de velocidade em regime de cada
+	lado;
+	\item \textbf{Degrau}: um degrau de tensão é aplicado e a resposta é
+	amostrada, para estimar a constante de tempo do modelo da
+	Eq.~(\ref{eq:planta});
+	\item \textbf{Malha de corrente}: degraus de referência de corrente,
+	para ajustar os ganhos do controlador PI e verificar o tempo de
+	resposta e o erro em regime;
+	\item \textbf{Seguimento de velocidade}: comandos de velocidade
+	enviados pelo ROS~2, com o robô no chão, para verificar se a velocidade
+	medida segue a comandada.
+\end{itemize}
+
+O desempenho do controle é avaliado pelo erro de seguimento, medido pela
+integral do erro absoluto (IAE), pelo sobressinal, pelo tempo de
+acomodação e pelo esforço de controle. A navegação é avaliada pelo erro
+entre a posição final do robô e o destino e pela ocorrência de colisões.
+% TODO: definir os percursos de teste da navegacao.
+
+\section{Registro de dados}
+\label{sec:coleta}
+
+Para avaliar o controle e a navegação e diagnosticar falhas, em todos os
+ensaios e durante a navegação são registradas de forma sincronizada:
+
+\begin{itemize}
+	\item as \textbf{entradas}: o ciclo de trabalho aplicado a cada driver e
+	as referências de corrente e de velocidade;
+	\item as \textbf{saídas}: a velocidade de cada lado, medida pelos
+	encoders, e a corrente de cada lado;
+	\item os \textbf{sensores inerciais}: velocidade angular e aceleração
+	medidas pela IMU;
+	\item os \textbf{dados de navegação}: varreduras do LiDAR, odometria e
+	comandos de velocidade.
+\end{itemize}
+
+Os dados de baixo nível são amostrados no microcontrolador com marca de
+tempo e enviados ao computador embarcado, onde todos os tópicos são
+gravados com o \texttt{ros2 bag}.
+% TODO: definir as taxas de amostragem de cada grandeza.
+
+\section{Segurança}
+\label{sec:seguranca}
+
+\begin{itemize}
+	\item Nos ensaios iniciais, o robô é alimentado por uma fonte de
+	bancada com limite de corrente, e as rodas ficam suspensas;
+	\item O robô tem um botão de emergência, que corta a alimentação dos
+	motores;
+	\item O firmware desliga os motores quando a corrente medida passa de
+	um limite, o que cobre situações como o robô empurrando uma parede ou
+	uma roda travada;
+	\item O robô para sozinho se os comandos de velocidade deixam de
+	chegar, o que cobre falhas de comunicação.
+\end{itemize}

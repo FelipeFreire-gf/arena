@@ -19,61 +19,70 @@ integrar essas partes \cite{macenski2022ros2}. Ele oferece drivers para
 sensores comerciais, algoritmos prontos de SLAM e navegação e um modelo
 de comunicação que permite distribuir o processamento entre vários
 computadores. Com isso, um robô funcional pode ser montado a partir de
-componentes, como computadores de placa única, sensores LiDAR e motores com encoder.
+componentes, como computadores embarcados, microcontroladores, sensores
+LiDAR e motores com encoder.
 
-O controle de movimento continua sendo uma área com muitas alternativas.
-O controlador PID é o mais usado na prática, pela simplicidade e pela
-robustez \cite{astrom2006}. O controle preditivo baseado em modelo (MPC)
-trata explicitamente as restrições do sistema, ao custo de mais
-processamento \cite{camacho2007}. Já os algoritmos bioinspirados, como a
-otimização por enxame de partículas (PSO), permitem sintonizar
-controladores sem um modelo exato da planta \cite{kennedy1995pso}. Cada
-abordagem tem vantagens e limitações que dependem do sistema controlado e
-do hardware em que ela roda.
+Os laboratórios de robótica da Universidade de Brasília usam há anos
+robôs móveis da família Pioneer em pesquisa e ensino. Esses robôs não são
+mais fabricados nem têm suporte do fabricante, e sua eletrônica original
+não tem capacidade de processamento para os algoritmos atuais. Por isso,
+está em andamento a modernização desses robôs: a placa controladora
+original é substituída por um microcontrolador, responsável pelo controle
+dos motores, e por um computador embarcado moderno, responsável pelas
+estratégias de alto nível, como navegação e tomada de decisão.
+% TODO: citar os laboratorios envolvidos e o modelo dos Pioneer.
+
+Em qualquer robô móvel, a navegação autônoma depende de uma base que
+execute com fidelidade os comandos de velocidade gerados pelo
+planejador. Se os motores respondem de forma diferente a cada variação de
+carga, de piso ou de tensão da bateria, o robô se afasta do caminho
+planejado e a navegação perde precisão. Por isso, o controle dos motores
+é a primeira peça da arquitetura a ser resolvida.
 
 \section{Justificativa}
 
-Grande parte das comparações entre algoritmos de controle é feita em
-simulação. A simulação é útil, mas não reproduz bem efeitos presentes em
-um robô real: zona morta e saturação dos motores, atrito, escorregamento
-das rodas, ruído nos sensores, atrasos de comunicação e o limite de
-processamento do computador embarcado. Esses efeitos podem mudar qual
-algoritmo tem o melhor desempenho na prática.
+Trocar a eletrônica de um robô de pesquisa é uma operação de risco. Um
+erro de projeto pode danificar uma plataforma que não tem mais reposição,
+e o robô fica parado enquanto a nova arquitetura é desenvolvida. Uma
+plataforma intermediária, construída com componentes de custo acessível
+e com a mesma arquitetura prevista para os Pioneer, permite desenvolver e
+validar essa arquitetura antes de aplicá-la aos robôs do laboratório.
 
-Comparar algoritmos em um robô real, por outro lado, exige uma plataforma
-em que o controle seja acessível em todos os níveis. Muitas plataformas
-comerciais usam controladoras de motor que fazem o controle de velocidade
-dentro da própria placa, o que impede trocar o algoritmo desse nível.
-Além disso, para que a comparação seja justa, todos os algoritmos
-precisam ser avaliados no mesmo hardware, com os mesmos ensaios e as
-mesmas métricas. Para isso, o software deve permitir trocar o controlador
-sem mexer no restante do sistema.
+Para o controle dos motores, foi escolhido o controle PI de corrente. A
+corrente de um motor de corrente contínua é proporcional ao torque que
+ele produz, de modo que controlar a corrente equivale a controlar o
+esforço aplicado às rodas. Isso torna o robô menos sensível a variações
+de carga, como quando transporta um objeto, e a medida de corrente
+permite também detectar situações de risco, como o robô empurrando um
+obstáculo ou uma roda travada, e desligar os motores. O controlador PI,
+por sua vez, é simples, bem conhecido e fácil de sintonizar
+\cite{astrom2006}.
 
-Este trabalho propõe o ARENA, uma plataforma robótica móvel construída com
-componentes de custo acessível. Os drivers de motor não fazem controle
-próprio, então o algoritmo de controle fica inteiramente no software. Do
-ponto de vista da Engenharia de Software, o projeto exige uma arquitetura
-modular, com interfaces bem definidas entre os drivers, a odometria, a
-navegação e os controladores. Isso permite incluir novos algoritmos sem
-alterar o resto do sistema. A plataforma também pode servir de base para
-outros trabalhos e para o ensino de robótica e controle.
+Por isso, a prioridade deste trabalho é construir uma base sólida: um
+robô confiável, com controle PI de corrente nos motores, pronto para
+mapear o ambiente e navegar de forma autônoma com ROS~2. Do ponto de
+vista da Engenharia de Software, isso exige uma arquitetura modular, com
+interfaces bem definidas entre o firmware do microcontrolador e os nós do
+ROS~2, de modo que a mesma arquitetura possa ser transferida para os
+robôs Pioneer com o mínimo de mudanças.
 
 \section{Questões de pesquisa}
 
 Este trabalho busca responder às seguintes questões:
 
 \begin{enumerate}
-	\item É possível construir, com componentes de baixo custo e ROS~2, um
-	robô 4WD capaz de mapear um ambiente e navegar de forma autônoma até
-	um ponto escolhido no mapa?
-	\item Como estruturar o software do robô para que diferentes
-	algoritmos de controle possam ser trocados e comparados nas mesmas
-	condições?
-	\item Como o PID clássico, o MPC e os algoritmos bioinspirados se
-	comparam, em um robô real, quanto ao erro de seguimento, ao esforço de
-	controle e ao custo computacional?
-	\item Quais desses algoritmos podem ser executados no computador
-	embarcado e quais precisam ser executados na estação de base?
+	\item É possível construir, com componentes de custo acessível, uma
+	plataforma robótica com a arquitetura prevista para a modernização dos
+	robôs Pioneer, separando o controle dos motores, em um
+	microcontrolador, das estratégias de alto nível, em um computador
+	embarcado?
+	\item Um controlador PI de corrente em cada lado do robô, com a
+	corrente medida por um amplificador dedicado, é suficiente para
+	movimentar o robô de forma estável e segura e para navegar de forma
+	autônoma com ROS~2?
+	\item Como integrar o controle de baixo nível ao ROS~2, de modo que os
+	comandos de velocidade gerados pelo Nav2 sejam convertidos em
+	referências para as malhas de corrente de cada lado do robô?
 \end{enumerate}
 
 \section{Objetivos}
@@ -81,44 +90,28 @@ Este trabalho busca responder às seguintes questões:
 \subsection{Objetivo geral}
 
 Desenvolver o ARENA, uma plataforma robótica móvel de tração nas quatro
-rodas baseada em ROS~2, capaz de mapear um ambiente e navegar de forma
-autônoma, e usá-la para comparar experimentalmente algoritmos de controle
-(PID clássico, controle preditivo baseado em modelo e algoritmos
-bioinspirados) sob as mesmas condições de ensaio.
+rodas baseada em ROS~2, com controle PI de corrente nos motores, pronta
+para o mapeamento e a navegação autônoma, que valide a arquitetura de
+hardware e de software prevista para a modernização dos robôs Pioneer.
 
 \subsection{Objetivos específicos}
 
 \begin{enumerate}
-	\item Montar e integrar o hardware do robô: computador embarcado,
-	motores com encoder, drivers de motor, IMU, LiDAR, câmera de
-	profundidade e sistema de alimentação;
-	\item Caracterizar experimentalmente os motores e os encoders e obter
-	um modelo da dinâmica de cada lado do robô;
-	\item Desenvolver o nó da base em ROS~2, com controle de velocidade das
-	rodas por algoritmo intercambiável, cálculo da odometria e parada
-	automática em caso de falha de comunicação;
-	\item Integrar os sensores ao ROS~2 e combinar a odometria das rodas com
-	a IMU por um filtro de Kalman estendido;
+	\item Montar e integrar o hardware do robô: computador embarcado
+	(NVIDIA Jetson Orin Nano), microcontrolador de baixo nível, motores com
+	encoder, drivers de motor, medição de corrente, IMU, LiDAR e sistema de
+	alimentação;
+	\item Caracterizar experimentalmente os motores e os encoders;
+	\item Desenvolver o firmware de baixo nível, com leitura dos encoders e
+	da corrente, controlador PI de corrente em cada lado do robô e
+	proteção contra sobrecorrente;
+	\item Sintonizar as malhas de corrente e definir como os comandos de
+	velocidade do robô são convertidos em referências de corrente;
+	\item Integrar o microcontrolador e os sensores ao ROS~2 e calcular a
+	odometria, combinando os encoders com a IMU;
 	\item Construir o mapa do ambiente com o \texttt{slam\_toolbox} e
 	realizar a navegação autônoma até um ponto do mapa com o Nav2;
-	\item Implementar os controladores PID clássico, MPC e bioinspirados
-	nos níveis de velocidade das rodas e de seguimento de trajetória;
-	\item Definir um conjunto padronizado de ensaios e métricas e comparar
-	os algoritmos quanto ao desempenho e ao custo computacional;
 	\item Documentar e disponibilizar o código-fonte e os procedimentos de
-	montagem e de ensaio, para que a plataforma possa ser reproduzida e
-	ampliada.
+	montagem e de ensaio, para que a arquitetura possa ser reproduzida nos
+	robôs Pioneer.
 \end{enumerate}
-
-\section{Organização do trabalho}
-
-Este trabalho está organizado da seguinte forma. O
-Capítulo~\ref{cap:hardware} descreve a arquitetura de hardware do robô:
-os componentes escolhidos, o funcionamento de cada um e a forma como se
-integram. O Capítulo~\ref{cap:software} descreve a arquitetura de
-software: as ferramentas de validação dos componentes, a organização do
-sistema em nós do ROS~2, o fluxo de dados entre o robô e a estação de
-base e a estrutura usada para comparar os algoritmos de controle,
-incluindo a metodologia dos ensaios.
-% TODO: incluir aqui os capitulos que forem acrescentados (referencial
-% teorico, resultados parciais, cronograma, consideracoes finais).

@@ -1,0 +1,287 @@
+\chapter[Proposta de Solução]{Proposta de Solução}
+\label{cap:proposta}
+
+Este capítulo apresenta a solução proposta: os requisitos levantados com
+os orientadores, a arquitetura de hardware, a arquitetura de software e a
+estratégia de controle do ARENA.
+
+\section{Visão geral}
+
+O ARENA é uma plataforma robótica de tração nas quatro rodas que serve de
+etapa intermediária na modernização dos robôs Pioneer. Ele reproduz, em
+escala menor e com componentes de custo acessível, a arquitetura prevista
+para esses robôs. O controle é dividido em dois níveis:
+
+\begin{itemize}
+	\item \textbf{baixo nível}, em um microcontrolador: acionamento dos
+	motores, leitura dos encoders e da corrente, controlador PI de corrente
+	e proteções. Essas tarefas exigem tempo real e período de amostragem
+	curto e fixo;
+	\item \textbf{alto nível}, em um computador embarcado NVIDIA Jetson Orin
+	Nano: ROS~2, odometria, mapeamento, navegação e gravação dos dados.
+	Essas tarefas exigem processamento, mas toleram variações de tempo.
+\end{itemize}
+
+A Jetson Orin Nano usada neste trabalho foi cedida pelo laboratório e,
+depois da conclusão do trabalho, será instalada em um dos robôs Pioneer,
+levando consigo a arquitetura e o software validados no ARENA.
+
+\section{Requisitos}
+\label{sec:requisitos}
+
+Os requisitos a seguir foram definidos com os orientadores:
+
+\begin{enumerate}
+	\item Cada lado do robô deve ter um controlador PI de corrente, formando
+	um sistema de duas entradas e duas saídas;
+	\item O robô deve se movimentar e navegar de forma autônoma com ROS~2;
+	\item O controle de baixo nível deve rodar em um microcontrolador
+	dedicado, e o alto nível em um computador embarcado;
+	\item O robô deve ter botão de emergência e proteção contra
+	sobrecorrente;
+	\item O robô deve registrar, de forma sincronizada, os comandos, a
+	velocidade das rodas, a corrente dos motores e as leituras da IMU, para
+	a avaliação do controle e da navegação;
+	\item A arquitetura deve poder ser transferida para os robôs Pioneer.
+\end{enumerate}
+
+\section{Arquitetura de hardware}
+\label{sec:hardware}
+
+A Tabela~\ref{tab:componentes} resume os componentes adotados.
+
+\begin{table}[htb]
+	\centering
+	\caption{Componentes de hardware do robô}
+	\label{tab:componentes}
+	\begin{tabular}{ll}
+		\cabecalhotabela \textbf{Função} & \textbf{Componente} \\ \fimcabecalhotabela
+		Computador embarcado (alto nível) & NVIDIA Jetson Orin Nano \\
+		Microcontrolador (baixo nível) & ESP32 \\
+		Estrutura & Chassi 4WD de 20~cm $\times$ 21~cm \\
+		Atuação & 4 motores JGB37-520 (12~V, 333~rpm) \\
+		Odometria & Encoders Hall em quadratura (11~PPR) \\
+		Acionamento & 2 drivers Cytron MD10C R3 \\
+		Medição de corrente & \textit{Shunt} e amplificador INA240 \\
+		Orientação & IMU Bosch BNO055 \\
+		Percepção 2D & LiDAR Slamtec RPLIDAR C1 \\
+		Percepção 3D & Câmera Orbbec Astra Pro \\
+		Energia & Bateria de 12~V e 9~Ah ou fonte de bancada \\
+	\end{tabular}
+	\legend{Fonte: Autor.}
+\end{table}
+% TODO: confirmar a memoria da Jetson Orin Nano (4 ou 8 GB).
+
+\subsection{Computador embarcado: NVIDIA Jetson Orin Nano}
+
+O computador de alto nível é uma NVIDIA Jetson Orin Nano
+(Seção~\ref{sec:jetson}), que roda o JetPack e o ROS~2. Em relação ao Raspberry Pi 3, usado na primeira versão do
+robô, a Jetson tem capacidade de processamento suficiente para executar a
+bordo o mapeamento, a navegação e a gravação dos dados, além de
+processar a câmera de profundidade.
+
+Como a Jetson não tem conversor analógico-digital nem garantias de
+tempo real, ela não acessa os motores diretamente: comunica-se com o
+microcontrolador de baixo nível por uma interface serial e recebe os
+sensores de maior volume de dados, o LiDAR e a câmera, pelas portas USB.
+% TODO: confirmar a distribuicao do ROS 2 (o JetPack 6 usa Ubuntu 22.04, cuja
+% distribuicao suportada e a Humble).
+
+\subsection{Microcontrolador de baixo nível}
+
+O controle de baixo nível roda em um ESP32 (Seção~\ref{sec:esp32}). Ele
+foi escolhido por ter periféricos adequados ao controle de motores: o
+PCNT decodifica os encoders por hardware, o MCPWM gera o PWM dos drivers
+e o ADC lê a saída do INA240. Os dois núcleos permitem
+separar tarefas: um executa a malha de corrente com período de
+amostragem fixo, independentemente da carga de processamento da Jetson,
+e o outro cuida da comunicação. O ESP32 tem ainda Wi-Fi e Bluetooth, que
+podem ser usados para depuração e ajuste de parâmetros sem cabo.
+
+Como o ADC do ESP32 é ruidoso e não linear, suas leituras são calibradas
+e filtradas, e a amostragem é feita em um instante fixo do
+ciclo de PWM, para reduzir o efeito do chaveamento na medida de
+corrente.
+% TODO: confirmar o modelo do ESP32 (ESP32, ESP32-S3...) e se a leitura de
+% corrente usa o ADC interno ou um ADC externo.
+
+\subsection{Chassi, motores e encoders}
+
+A plataforma mecânica é um chassi 4WD \textit{skid-steer} de 20~cm de
+largura por 21~cm de comprimento, com rodas de 8~cm de diâmetro. Cada roda
+é movida por um motorredutor JGB37-520 (Seção~\ref{sec:motorredutor}),
+de 12~V e 333~rpm no eixo de saída. Com rodas de 8~cm, a velocidade linear teórica sem
+carga é
+\begin{equation}
+	\label{eq:vmax}
+	v_{max} = \pi D \frac{n}{60} = \pi \cdot 0{,}08 \cdot \frac{333}{60}
+	\approx 1{,}4~\mathrm{m/s},
+\end{equation}
+em que $n$ é a velocidade do eixo em rpm. Os dois motores de cada lado
+recebem o mesmo comando, então medir uma roda por lado basta para estimar
+a velocidade daquele lado. Por isso, só os encoders dos motores
+dianteiros são lidos.
+% TODO: medir L (distancia entre as rodas) e N_CPR.
+
+\subsection{Drivers de motor}
+
+Os motores são acionados por dois drivers Cytron MD10C R3
+(Seção~\ref{sec:md10c}), um para cada lado, com os dois motores daquele
+lado ligados em paralelo. Como o driver não faz controle próprio nem
+informa a corrente, o controle fica inteiramente no microcontrolador, e
+a corrente é medida por um circuito à parte.
+% TODO: conferir no manual a corrente continua e de pico do MD10C R3.
+
+\subsection{Medição de corrente}
+
+A corrente de cada lado é medida por um resistor \textit{shunt} em série
+com os motores e por um amplificador INA240, cuja saída é lida pelo ADC do
+microcontrolador (Seção~\ref{sec:ina240-componente}). O INA240 foi
+escolhido por suportar a variação da tensão de modo comum causada pelo PWM do driver.
+A leitura de corrente é usada pelo controlador PI, pela proteção contra
+sobrecorrente e pelo registro de dados.
+% TODO: valor do shunt, versao/ganho do INA240, tensao de referencia,
+% posicao do shunt e resolucao do ADC (ver a conversa sobre o INA240).
+
+\subsection{Unidade de medição inercial}
+
+A odometria por encoders é pouco confiável para estimar a orientação de
+um robô \textit{skid-steer}. Para medir a rotação de forma independente, o
+robô tem uma IMU Bosch BNO055 (Seção~\ref{sec:bno055}), que entrega a
+velocidade angular e a orientação já processadas pela fusão interna dos
+sensores. As leituras de aceleração e velocidade
+angular também fazem parte dos dados registrados.
+% TODO: confirmar a interface da IMU (I2C no ESP32 ou UART).
+
+\subsection{Sensor LiDAR}
+
+O sensor principal de mapeamento é o LiDAR Slamtec RPLIDAR C1
+(Seção~\ref{sec:rplidar}). Cada volta do sensor, a cerca de 10~Hz, é uma
+varredura 2D usada pelo SLAM e pela detecção de obstáculos. O sensor fica no topo do robô, próximo do
+centro de rotação, e é ligado à Jetson por USB.
+
+\subsection{Câmera de profundidade}
+
+A câmera Orbbec Astra Pro (Seção~\ref{sec:astra}) permite
+perceber obstáculos fora do plano do LiDAR. Nos testes, a profundidade
+foi lida a cerca de 30 quadros por segundo, com alcance mínimo de
+aproximadamente 0,6~m. O uso da câmera na navegação está previsto para
+depois que a base estiver validada.
+
+\subsection{Alimentação}
+
+O robô usa uma bateria de chumbo-ácido de 12~V e 9~Ah, do mesmo tipo
+usado nos Pioneer. A tensão nominal da bateria coincide com a dos
+motores, e ela pode ser retirada do robô para recarga. Nos ensaios
+iniciais, porém, a alimentação é feita por uma fonte de bancada, para
+separar os problemas de controle dos problemas de alimentação. Em uma
+etapa posterior, a alimentação da lógica e a dos motores serão separadas,
+para que os picos de corrente dos motores não afetem o computador
+embarcado. O robô tem ainda uma chave geral, medidores de tensão e de
+corrente e um botão de emergência que corta a alimentação dos motores.
+% TODO: definir o conversor que alimenta a Jetson e o ESP32.
+
+\subsection{Integração dos componentes}
+
+A Tabela~\ref{tab:interfaces} mostra como os componentes se ligam.
+
+\begin{table}[htb]
+	\centering
+	\caption{Interfaces entre os componentes}
+	\label{tab:interfaces}
+	\begin{tabular}{lll}
+		\cabecalhotabela \textbf{Componente} & \textbf{Ligado a} & \textbf{Interface} \\ \fimcabecalhotabela
+		MD10C (2) & ESP32 & PWM e DIR \\
+		Encoders dianteiros (2) & ESP32 & Quadratura (PCNT) \\
+		INA240 (2) & ESP32 & Analógica (ADC) \\
+		BNO055 & ESP32 & I$^2$C \\
+		ESP32 & Jetson & Serial (UART) \\
+		RPLIDAR C1 & Jetson & USB (serial) \\
+		Astra Pro & Jetson & USB \\
+		Notebook (RViz) & Jetson & Wi-Fi \\
+	\end{tabular}
+	\legend{Fonte: Autor.}
+\end{table}
+% TODO: tabela de pinos do ESP32 quando a pinagem estiver definida.
+
+\section{Arquitetura de software}
+\label{sec:software}
+
+\subsection{Firmware do microcontrolador}
+
+O firmware do ESP32 executa um laço de controle com período fixo. A cada
+período, ele lê os encoders e a corrente de cada lado, executa o
+controlador PI de corrente, aplica o novo ciclo de trabalho aos drivers e
+verifica as proteções. Os motores são desligados se a corrente passar do
+limite ou se os comandos da Jetson deixarem de chegar. As medidas, com
+marca de tempo, são enviadas à Jetson a cada período de comunicação.
+
+A comunicação com a Jetson usa um protocolo de mensagens sobre a serial,
+com mensagens de comando (referências e parâmetros do controlador) e
+de estado (contagens dos encoders, correntes, ciclos de trabalho, IMU e
+indicadores de falha).
+% TODO: definir o formato das mensagens e as taxas.
+
+\subsection{Nós do ROS 2 na Jetson}
+
+\begin{itemize}
+	\item \textbf{Nó da base}: faz a ponte com o microcontrolador. Recebe
+	o comando de velocidade do robô em \texttt{/cmd\_vel}, calcula a
+	referência de cada lado pela cinemática inversa
+	(Eq.~\ref{eq:cinematica-inversa}) e a envia ao ESP32. No sentido
+	contrário, calcula a odometria (Eq.~\ref{eq:cinematica-direta}) e
+	publica as medidas de baixo nível em tópicos próprios;
+	\item \textbf{Driver do LiDAR} (\texttt{sllidar\_ros2}): publica as
+	varreduras em \texttt{/scan};
+	\item \textbf{Fusão de sensores} (\texttt{robot\_localization}): combina
+	a velocidade linear das rodas com a velocidade angular da IMU;
+	\item \textbf{Mapeamento} (\texttt{slam\_toolbox}) e \textbf{navegação}
+	(Nav2);
+	\item \textbf{Gravação}: o \texttt{ros2 bag} grava todos os tópicos
+	durante os ensaios.
+\end{itemize}
+
+Com a Jetson, o mapeamento e a navegação rodam a bordo. O notebook é usado
+apenas para visualização no RViz e para a teleoperação, pela rede Wi-Fi.
+A Tabela~\ref{tab:topicos} resume os principais tópicos.
+
+\begin{table}[htb]
+	\centering
+	\caption{Principais tópicos do sistema}
+	\label{tab:topicos}
+	\begin{tabular}{llll}
+		\cabecalhotabela \textbf{Tópico} & \textbf{Tipo} & \textbf{Publicado por} & \textbf{Usado por} \\ \fimcabecalhotabela
+		\texttt{/cmd\_vel} & \texttt{Twist} & Nav2 ou teleoperação & nó da base \\
+		\texttt{/odom} & \texttt{Odometry} & nó da base & EKF \\
+		\texttt{/imu} & \texttt{Imu} & nó da base & EKF \\
+		\texttt{/scan} & \texttt{LaserScan} & \texttt{sllidar\_node} & SLAM, Nav2 \\
+		\texttt{/odometry/filtered} & \texttt{Odometry} & EKF & Nav2 \\
+		\texttt{/map} & \texttt{OccupancyGrid} & \texttt{slam\_toolbox} & Nav2, RViz \\
+	\end{tabular}
+	\legend{Fonte: Autor.}
+\end{table}
+% TODO: incluir os topicos das medidas de baixo nivel (correntes, ciclos de
+% trabalho, contagens) quando os nomes forem definidos.
+
+\section{Estratégia de controle}
+\label{sec:controle}
+
+O controlador inicial é um PI de corrente em cada lado do robô
+(Eq.~\ref{eq:pi-discreto}), executado no ESP32, com \textit{anti-windup}.
+Como o torque é proporcional à corrente (Seção~\ref{sec:motor}), essa
+malha controla diretamente o esforço de cada lado e torna o robô menos
+sensível a variações de carga. Os dois lados formam um sistema de duas
+entradas, as referências de corrente, e duas saídas, as correntes
+medidas.
+% TODO: definir como a referencia de corrente e gerada a partir do
+% /cmd_vel (malha externa de velocidade em cascata ou outra estrategia),
+% a frequencia da malha e o metodo de sintonia dos ganhos.
+
+\section{Transferência para os robôs Pioneer}
+
+A arquitetura do ARENA foi pensada para ser aplicada aos Pioneer com o
+mínimo de mudanças. Nos Pioneer, a placa controladora original será
+retirada e substituída pelo mesmo par microcontrolador e computador
+embarcado. O firmware precisa apenas de ajustes de pinagem, de parâmetros
+dos motores e de limites de corrente, e os nós do ROS~2, de parâmetros
+como o diâmetro das rodas e a distância entre elas.
