@@ -1,57 +1,27 @@
-TARGET = TCC_FGA.pdf
+# Compilacao do TCC com o latexmk (roda pdflatex, bibtex e makeindex
+# quantas vezes forem necessarias).
+#
+#   make          gera o main.pdf
+#   make watch    recompila sozinho a cada arquivo salvo
+#   make limpar   apaga os arquivos auxiliares (mantem o PDF)
+#   make zerar    apaga os auxiliares e o PDF
 
-BIBTEX = bibtex
-LATEX = latex
-DVIPS = dvips
-PS2PDF = ps2pdf
+MAIN    = main
+LATEXMK = latexmk -pdf -interaction=nonstopmode -file-line-error -synctex=1
 
-VERSION = 0.1.0
+.PHONY: all pdf watch limpar zerar
 
-FIXOS_DIR = fixos
-FIXOS_SOURCES = informacoes.tex novosComandos.tex fichaCatalografica.tex \
-		folhaDeAprovacao.tex pacotes.tex comandos.tex setup.tex	\
-		listasAutomaticas.tex indiceAutomatico.tex
+all: pdf
 
-FIXOS_FILES = $(addprefix $(FIXOS_DIR)/, $(FIXOS_SOURCES))
+pdf:
+	$(LATEXMK) $(MAIN).tex
 
-EDITAVEIS_DIR = editaveis
-EDITAVEIS_SOURCES = informacoes.tex \
-					agradecimentos.tex epigrafe.tex resumo.tex abstract.tex \
-					abreviaturas.tex simbolos.tex introducao.tex \
-					fundamentacao.tex metodologia.tex proposta.tex resultados.tex \
-					apendices.tex anexos.tex
+watch:
+	$(LATEXMK) -pvc -view=none $(MAIN).tex
 
-EDITAVEIS_FILES = $(addprefix $(EDITAVEIS_DIR)/, $(EDITAVEIS_SOURCES))
+limpar:
+	latexmk -c $(MAIN).tex
+	rm -f $(MAIN).bbl $(MAIN).brf $(MAIN).synctex.gz
 
-MAIN_FILE = tcc.tex
-DVI_FILE  = $(addsuffix .dvi, $(basename $(MAIN_FILE)))
-AUX_FILE  = $(addsuffix .aux, $(basename $(MAIN_FILE)))
-PS_FILE   = $(addsuffix .ps, $(basename $(MAIN_FILE)))
-PDF_FILE  = $(addsuffix .pdf, $(basename $(MAIN_FILE)))
-
-SOURCES = $(FIXOS_FILES) $(EDITAVEIS_FILES)
-
-.PHONY: all clean dist-clean
-
-all: 
-	@make $(TARGET)
-     
-$(TARGET): $(MAIN_FILE) $(SOURCES) bibliografia.bib
-	$(LATEX) $(MAIN_FILE) $(SOURCES)
-	$(BIBTEX) $(AUX_FILE)
-	$(LATEX) $(MAIN_FILE) $(SOURCES)
-	$(LATEX) $(MAIN_FILE) $(SOURCES)
-	$(DVIPS) $(DVI_FILE)
-	$(PS2PDF) $(PS_FILE)
-	@cp $(PDF_FILE) $(TARGET)
-
-clean:
-	rm -f *~ *.dvi *.ps *.backup *.aux *.log
-	rm -f *.lof *.lot *.bbl *.blg *.brf *.toc *.idx
-	rm -f *.pdf
-	
-dist: clean
-	tar vczf tcc-fga-latex-$(VERSION).tar.gz *
-
-dist-clean: clean
-	rm -f $(PDF_FILE) $(TARGET)
+zerar: limpar
+	latexmk -C $(MAIN).tex
