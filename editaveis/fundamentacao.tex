@@ -409,9 +409,11 @@ magnético, que indica a direção do norte.
 	{Módulo com a IMU Bosch BNO055}{fig:bno055}
 	{Adaptado de \citeonline{adafruitbno055}}
 
-O BNO055, da Bosch, reúne os três sensores, cada um com três eixos, e um
-microcontrolador Arm Cortex-M0+ que executa a fusão dos sensores
-\cite{bno055}. A fusão combina as medidas para compensar o defeito de cada
+O BNO055, da Bosch, é uma IMU de 9 eixos, também chamada de 9-DOF
+(\textit{degrees of freedom}, graus de liberdade): reúne os três sensores,
+cada um medindo nos três eixos ($x$, $y$ e $z$), o que totaliza nove
+medidas, e um microcontrolador Arm Cortex-M0+ que executa a fusão dos
+sensores \cite{bno055}. A fusão combina as medidas para compensar o defeito de cada
 sensor: o giroscópio é preciso no curto prazo, mas acumula erro ao ser
 integrado, enquanto o acelerômetro e o magnetômetro não acumulam erro,
 mas são ruidosos. O resultado é a orientação absoluta do sensor, entregue
@@ -423,7 +425,7 @@ pronta pelas interfaces I$^2$C ou UART.
 	\label{tab:bno055}
 	\begin{tabular}{ll}
 		\cabecalhotabela \textbf{Parâmetro} & \textbf{Valor} \\ \fimcabecalhotabela
-		Sensores & Acelerômetro, giroscópio e magnetômetro, 3 eixos cada \\
+		Sensores (9 eixos) & Acelerômetro, giroscópio e magnetômetro, 3 eixos cada \\
 		Faixa do acelerômetro & $\pm2$ a $\pm16$~g \\
 		Faixa do giroscópio & $\pm125$ a $\pm2000$~\textdegree/s \\
 		Fusão de sensores & Interna, saída de orientação a 100~Hz \\
