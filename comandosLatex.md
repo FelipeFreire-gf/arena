@@ -47,7 +47,7 @@ git clone https://github.com/fga-unb/template-latex-tcc.git tcc && cd tcc/latex
 
 - Arquivo principal: **`main.tex`**.
 - Edite só a pasta `editaveis/`. Os dados do trabalho (autor, título, orientador) ficam em `editaveis/informacoes.tex`.
-- Capítulos escritos: `editaveis/hardware.tex` e `editaveis/software.tex`, incluídos no `main.tex` logo depois da introdução.
+- Capítulos: `editaveis/introducao.tex`, `fundamentacao.tex`, `metodologia.tex`, `proposta.tex` e `resultados.tex`, incluídos no `main.tex` nessa ordem.
 - Referências: `bibliografia.bib`.
 
 ---
@@ -64,9 +64,11 @@ git clone https://github.com/fga-unb/template-latex-tcc.git tcc && cd tcc/latex
 **Pelo terminal** (mesma sequência do TeXstudio):
 
 ```bash
-pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
+make                     # usa o latexmk (ver README.md)
 # ou, de uma vez:
 latexmk -pdf main.tex
+# ou, passo a passo:
+pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
 ```
 
 ---
