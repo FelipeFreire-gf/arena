@@ -119,3 +119,20 @@
 }
 \makeatother
 
+% Figura de componente. Se o arquivo figuras/<nome> existir, ele e
+% incluido; senao, aparece um quadro reservado com o nome esperado.
+% \figuracomponente{arquivo}{largura}{legenda}{rotulo}{fonte}
+\newcommand{\figuracomponente}[5]{%
+	\begin{figure}[htb]
+		\centering
+		\caption{#3}
+		\label{#4}
+		\IfFileExists{figuras/#1}{%
+			\includegraphics[width=#2,height=6cm,keepaspectratio]{figuras/#1}%
+		}{%
+			\fbox{\parbox[c][4.5cm][c]{#2}{\centering\small\sffamily
+				Imagem a inserir\\[2pt]\texttt{figuras/\detokenize{#1}}}}%
+		}
+		\legend{Fonte: #5.}
+	\end{figure}%
+}
