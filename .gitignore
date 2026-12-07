@@ -1,0 +1,6 @@
+.pio/
+.vscode/
+.claude/
+.vexp/
+modelo-latex/
+*.synctex.gz
