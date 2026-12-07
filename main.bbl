@@ -19,11 +19,6 @@
   \url{https://www.bosch-sensortec.com/products/smart-sensor-systems/bno055/}.
   Acesso em: 28 out. 2026.}
 
-\bibitem[Camacho e Bordons 2007]{camacho2007}
-\abntrefinfo{Camacho e Bordons}{CAMACHO; BORDONS}{2007}
-{CAMACHO, E.~F.; BORDONS, C. \emph{Model Predictive Control}. 2. ed. London:
-  Springer, 2007.}
-
 \bibitem[Cytron Technologies 2026]{cytronmd10c}
 \abntrefinfo{Cytron Technologies}{CYTRON TECHNOLOGIES}{2026}
 {CYTRON TECHNOLOGIES. \emph{{MD10C} {R3}: User's Manual}.
@@ -31,29 +26,18 @@
   \url{https://www.cytron.io/p-10amp-5v-30v-dc-motor-driver}. Acesso em: 28
   out. 2026.}
 
-\bibitem[Flynn 2026]{bno055ros}
-\abntrefinfo{Flynn}{FLYNN}{2026}
-{FLYNN, E. \emph{bno055: {ROS} 2 driver for the {Bosch} {BNO055} {IMU}}.
-[S.l.], 2026. Dispon{\'\i}vel em: \url{https://github.com/flynneva/bno055}.
-  Acesso em: 28 out. 2026.}
+\bibitem[Espressif Systems 2026]{esp32}
+\abntrefinfo{Espressif Systems}{ESPRESSIF SYSTEMS}{2026}
+{ESPRESSIF SYSTEMS. \emph{{ESP32} Series -- Datasheet}.
+[S.l.], 2026. Dispon{\'\i}vel em:
+  \url{https://www.espressif.com/en/products/socs/esp32}. Acesso em: 4 dez.
+  2026.}
 
 \bibitem[Helbling Technik 2026]{helmoro}
 \abntrefinfo{Helbling Technik}{HELBLING TECHNIK}{2026}
 {HELBLING TECHNIK. \emph{{HelMoRo}: Helbling Mobile Robot}.
 [S.l.], 2026. Dispon{\'\i}vel em:
   \url{https://helbling-technik.github.io/HelMoRo/}. Acesso em: 28 out. 2026.}
-
-\bibitem[Joan 2026]{pigpio}
-\abntrefinfo{Joan}{JOAN}{2026}
-{JOAN. \emph{pigpio library}.
-[S.l.], 2026. Dispon{\'\i}vel em: \url{https://abyz.me.uk/rpi/pigpio/}. Acesso
-  em: 28 out. 2026.}
-
-\bibitem[Kennedy e Eberhart 1995]{kennedy1995pso}
-\abntrefinfo{Kennedy e Eberhart}{KENNEDY; EBERHART}{1995}
-{KENNEDY, J.; EBERHART, R. Particle swarm optimization. In:  \emph{Proceedings
-  of ICNN'95 -- International Conference on Neural Networks}. [S.l.: s.n.],
-  1995. v.~4, p. 1942--1948.}
 
 \bibitem[Macenski et al. 2022]{macenski2022ros2}
 \abntrefinfo{Macenski et al.}{MACENSKI et al.}{2022}
@@ -79,17 +63,23 @@ Eabm6074.}
   for the {Robot Operating System}. In:  \emph{Intelligent Autonomous Systems
   13}. [S.l.]: Springer, 2016. p. 335--348.}
 
+\bibitem[NVIDIA 2026]{jetsonorin}
+\abntrefinfo{NVIDIA}{NVIDIA}{2026}
+{NVIDIA. \emph{Jetson Orin Nano: documentação e especificações}.
+[S.l.], 2026. Dispon{\'\i}vel em:
+  \url{https://developer.nvidia.com/embedded/jetson-orin}. Acesso em: 4 dez.
+  2026.}
+
+\bibitem[Ogata 2010]{ogata2010}
+\abntrefinfo{Ogata}{OGATA}{2010}
+{OGATA, K. \emph{Engenharia de controle moderno}. 5. ed. São Paulo: Pearson
+  Prentice Hall, 2010.}
+
 \bibitem[Orbbec 2026]{orbbecastra}
 \abntrefinfo{Orbbec}{ORBBEC}{2026}
 {ORBBEC. \emph{Astra Series: especificações}.
 [S.l.], 2026. Dispon{\'\i}vel em: \url{https://www.orbbec.com/}. Acesso em: 28
   out. 2026.}
-
-\bibitem[Raspberry Pi Ltd 2026]{raspberrypi}
-\abntrefinfo{Raspberry Pi Ltd}{RASPBERRY PI LTD}{2026}
-{RASPBERRY PI LTD. \emph{Raspberry Pi 3 Model B: documentação}.
-[S.l.], 2026. Dispon{\'\i}vel em:
-  \url{https://www.raspberrypi.com/documentation/}. Acesso em: 28 out. 2026.}
 
 \bibitem[Siegwart, Nourbakhsh e Scaramuzza 2011]{siegwart2011}
 \abntrefinfo{Siegwart, Nourbakhsh e Scaramuzza}{SIEGWART; NOURBAKHSH;
@@ -102,5 +92,13 @@ Eabm6074.}
 {SLAMTEC. \emph{{RPLIDAR} {C1}: datasheet}.
 [S.l.], 2026. Dispon{\'\i}vel em: \url{https://www.slamtec.com/en/C1}. Acesso
   em: 28 out. 2026.}
+
+\bibitem[Texas Instruments 2026]{ina240}
+\abntrefinfo{Texas Instruments}{TEXAS INSTRUMENTS}{2026}
+{TEXAS INSTRUMENTS. \emph{{INA240}: $-4$-{V} to 80-{V}, Bidirectional,
+  Ultra-Precise Current Sense Amplifier With Enhanced {PWM} Rejection --
+  Datasheet}.
+[S.l.], 2026. Dispon{\'\i}vel em: \url{https://www.ti.com/product/INA240}.
+  Acesso em: 4 dez. 2026.}
 
 \end{thebibliography}

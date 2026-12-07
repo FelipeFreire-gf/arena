@@ -1,8 +1,8 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.12.3)  3 DEC 2026 23:52
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.12.3)  4 DEC 2026 11:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**main.tex
+**main
 (./main.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1356,123 +1356,125 @@ LaTeX Font Info:    Font shape `T1/qhv/b/n' will be
 (Font)              scaled to size 13.24796pt on input line 13.
  [3
 
-]) (./editaveis/agradecimentos.tex
-Overfull \hbox (3.56847pt too wide) in paragraph at lines 9--10
-[]\T1/stix2/b/n/12 Caso não de-seje uti-li-zar os agra-de-ci-men-tos, dei-xar t
-oda este ar-quivo em branco\T1/stix2/m/n/12 .
- []
+]) (./editaveis/agradecimentos.tex [4
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 9--10
-
- []
-
-[4
-
-
-]) (./editaveis/epigrafe.tex [5
+]) (./editaveis/epigrafe.tex
+[5
 
 ]) (./editaveis/resumo.tex [6
 
-])
-(./editaveis/abstract.tex [7
+]) (./editaveis/abstract.tex [7
 
-]) (./fixos/listasautomaticas.tex (./main.lof)
-[8
+])
+(./fixos/listasautomaticas.tex (./main.lof) [8
 
 ] (./main.lot) [9
 
-]) (./editaveis/abreviaturas.tex [10
+])
+(./editaveis/abreviaturas.tex [10
 
 
 {/usr/share/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathrm.enc}] [11]) (./
-editaveis/simbolos.tex
-[12
+editaveis/simbolos.tex [12
 
 
-{/usr/share/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathit.enc}]
-[13{/usr/share/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathrm-bold.enc}])
-(./fixos/indiceautomatico.tex (./main.toc [14
+{/usr/share/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathit.enc}{/usr/share
+/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathscr.enc}] [13]) (./fixos/indi
+ceautomatico.tex
+(./main.toc [14
 
-]) [15])
-(./editaveis/introducao.tex
+]) [15]) (./editaveis/introducao.tex
 Cap\'{\i }tulo 1.
 [16
 
 
 ] [17]
-LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 10
+LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 11
 2.
  (/usr/share/texmf-dist/tex/latex/inconsolata/t1zi4.fd
 File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
 )
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 12.0pt on input line 102.
+(Font)              scaled to size 12.0pt on input line 112.
 )
-(./editaveis/hardware.tex [18{/usr/share/texmf-dist/fonts/enc/dvips/inconsolata
-/i4-t1-4.enc}]
+(./editaveis/fundamentacao.tex [18{/usr/share/texmf-dist/fonts/enc/dvips/incons
+olata/i4-t1-4.enc}]
 Cap\'{\i }tulo 2.
-[19
-
-]
 LaTeX Font Info:    Trying to load font information for TS1+stix2 on input line
- 89.
- (/usr/share/texmf-dist/tex/latex/stix2-type1/ts1stix2.fd
+ 45.
+(/usr/share/texmf-dist/tex/latex/stix2-type1/ts1stix2.fd
 File: ts1stix2.fd 2018/04/02 v2.0.0-latex stix2 TS1 font definitions
-) [20{/usr/share/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathscr.enc}{/usr
-/share/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-ts1.enc}] [21] [22])
-(./editaveis/software.tex [23] [24]
+) [19
+
+{/usr/share/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-ts1.enc}] [20] [21{/us
+r/share/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathcal.enc}{/usr/share/te
+xmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathex.enc}]
+<figuras/jetson-orin-nano.jpg, id=357, 2007.5pt x 1164.35pt>
+File: figuras/jetson-orin-nano.jpg Graphic file (type jpg)
+<use figuras/jetson-orin-nano.jpg>
+Package pdftex.def Info: figuras/jetson-orin-nano.jpg  used on input line 205.
+(pdftex.def)             Requested size: 256.05241pt x 148.51039pt.
+ [22 <./figuras/jetson-orin-nano.jpg>]
+<figuras/esp32.png, id=375, 837.3684pt x 361.8318pt>
+File: figuras/esp32.png Graphic file (type png)
+<use figuras/esp32.png>
+Package pdftex.def Info: figuras/esp32.png  used on input line 266.
+(pdftex.def)             Requested size: 395.0709pt x 170.71245pt.
+
+[23]
+LaTeX Font Info:    Font shape `T1/qhv/m/n' will be
+(Font)              scaled to size 10.07397pt on input line 302.
+LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
+(Font)              scaled to size 10.95pt on input line 302.
+ [24 <./figuras/esp32.png>] [25] [26] [27] [28] [29])
+(./editaveis/metodologia.tex [30]
 Cap\'{\i }tulo 3.
-[25
 
-]
-LaTeX Font Info:    Font shape `T1/zi4/b/n' will be
-(Font)              scaled to size 12.0pt on input line 55.
- [26] [27] [28{/usr/share/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathcal.
-enc}{/usr/share/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathsf.enc}]
-Overfull \hbox (2.1155pt too wide) in paragraph at lines 227--231
-[]\T1/stix2/m/n/12 Os co-man-dos de ve-lo-ci-dade po-dem vir do Nav2 ou da te-l
-e-o-pe-ra-ção. O pa-cote \T1/zi4/m/n/12 twist_mux
+Overfull \hbox (3.8423pt too wide) in paragraph at lines 40--42
+[]\T1/stix2/b/n/12 Mapeamento e na-ve-ga-ção\T1/stix2/m/n/12 : cons-tru-ção do 
+mapa e na-ve-ga-ção au-tô-noma até um ponto
  []
 
+[31
 
-Overfull \hbox (3.29169pt too wide) in paragraph at lines 260--265
-[]\T1/stix2/m/n/12 A ár-vore de trans-for-ma-ções se-gue a ca-deia \T1/zi4/m/n/
-12 map$\LS1/stix2sf/m/n/12 ™$\T1/zi4/m/n/12 odom$\LS1/stix2sf/m/n/12 ™$\T1/zi4/
-m/n/12 base_link$\LS1/stix2sf/m/n/12 ™$\T1/stix2/m/n/12 {\T1/zi4/m/n/12 laser\T
-1/stix2/m/n/12 , \T1/zi4/m/n/12 imu\T1/stix2/m/n/12 }. Cada
- []
+] [32]) (./editaveis/proposta.tex [33]
+Cap\'{\i }tulo 4.
+[34
 
-[29] [30] [31{/usr/share/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathex.en
-c}]) (./main.bbl (./main.brf)
+] [35] [36] [37] [38]) (./editaveis/resultados.tex [39]
+Cap\'{\i }tulo 5.
+) (./main.bbl (./main.brf)
 \tf@brf=\write6
 \openout6 = `main.brf'.
 
- [32]
-bibitemlist
-[33
+ [40
 
-]) (./editaveis/apendices.tex [34] [35
+]
+bibitemlist
+[41
+
+]) (./editaveis/apendices.tex [42] [43
 
 
 ]
 AP\^ENDICE A.
-[36
+[44
 
 ]
 AP\^ENDICE B.
-) (./editaveis/anexos.tex [37
+) (./editaveis/anexos.tex [45
 
-] [38
+] [46
 
 
 ]
 ANEXO A.
-[39
+[47
 
 ]
 ANEXO B.
-) (./main.ind) [40
+) (./main.ind) [48
 
 ]
 \tf@lof=\write7
@@ -1493,28 +1495,27 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `main.brf' has not changed.
-(rerunfilecheck)             Checksum: 84BEDFDD02CFBF4023F0E3956D57A03F;1076.
+(rerunfilecheck)             Checksum: B683A530A45385A03E8390F4C21D25E0;1573.
  ) 
 Here is how much of TeX's memory you used:
- 31766 strings out of 469416
- 556694 string characters out of 5467573
- 946450 words of memory out of 5000000
- 59652 multiletter control sequences out of 15000+600000
- 746581 words of font info for 133 fonts, out of 8000000 for 9000
+ 31919 strings out of 469416
+ 559013 string characters out of 5467573
+ 948526 words of memory out of 5000000
+ 59743 multiletter control sequences out of 15000+600000
+ 763793 words of font info for 136 fonts, out of 8000000 for 9000
  42 hyphenation exceptions out of 8191
- 104i,13n,110p,691b,865s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4b.pfb></
-usr/share/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb></usr/
-share/texmf-dist/fonts/type1/public/stix2-type1/STIX2Math.pfb></usr/share/texmf
--dist/fonts/type1/public/stix2-type1/STIX2Text-Bold.pfb></usr/share/texmf-dist/
-fonts/type1/public/stix2-type1/STIX2Text-Italic.pfb></usr/share/texmf-dist/font
-s/type1/public/stix2-type1/STIX2Text-Regular.pfb></usr/share/texmf-dist/fonts/t
-ype1/public/tex-gyre/qhvb.pfb></usr/share/texmf-dist/fonts/type1/public/tex-gyr
-e/qhvr.pfb>
-Output written on main.pdf (41 pages, 833556 bytes).
+ 104i,13n,110p,609b,865s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb></
+usr/share/texmf-dist/fonts/type1/public/stix2-type1/STIX2Math.pfb></usr/share/t
+exmf-dist/fonts/type1/public/stix2-type1/STIX2Text-Bold.pfb></usr/share/texmf-d
+ist/fonts/type1/public/stix2-type1/STIX2Text-Italic.pfb></usr/share/texmf-dist/
+fonts/type1/public/stix2-type1/STIX2Text-Regular.pfb></usr/share/texmf-dist/fon
+ts/type1/public/tex-gyre/qhvb.pfb></usr/share/texmf-dist/fonts/type1/public/tex
+-gyre/qhvr.pfb>
+Output written on main.pdf (49 pages, 1905688 bytes).
 PDF statistics:
- 711 PDF objects out of 1000 (max. 8388607)
- 644 compressed objects within 7 object streams
- 155 named destinations out of 1000 (max. 500000)
- 457 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 951 PDF objects out of 1000 (max. 8388607)
+ 849 compressed objects within 9 object streams
+ 211 named destinations out of 1000 (max. 500000)
+ 611 words of extra memory for PDF output out of 10000 (max. 10000000)
 
