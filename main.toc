@@ -16,53 +16,53 @@
 \contentsline {section}{\numberline {2.6}Componentes de hardware}{22}{section.2.6}%
 \contentsline {subsection}{\numberline {2.6.1}Computador embarcado: NVIDIA Jetson Orin Nano}{22}{subsection.2.6.1}%
 \contentsline {subsection}{\numberline {2.6.2}Microcontrolador: ESP32}{23}{subsection.2.6.2}%
-\contentsline {subsection}{\numberline {2.6.3}Motorredutor com encoder}{23}{subsection.2.6.3}%
-\contentsline {subsection}{\numberline {2.6.4}Driver de motor: Cytron MD10C}{24}{subsection.2.6.4}%
-\contentsline {subsection}{\numberline {2.6.5}Amplificador de corrente: INA240}{26}{subsection.2.6.5}%
-\contentsline {subsection}{\numberline {2.6.6}Unidade de medição inercial: BNO055}{27}{subsection.2.6.6}%
-\contentsline {subsection}{\numberline {2.6.7}Sensor LiDAR: RPLIDAR C1}{27}{subsection.2.6.7}%
-\contentsline {subsection}{\numberline {2.6.8}Câmera de profundidade: Orbbec Astra Pro}{28}{subsection.2.6.8}%
-\contentsline {section}{\numberline {2.7}ROS 2}{28}{section.2.7}%
-\contentsline {section}{\numberline {2.8}Localização, mapeamento e navegação}{29}{section.2.8}%
-\contentsline {chapter}{\chapternumberline {3}Metodologia}{31}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Abordagem}{31}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Etapas do trabalho}{31}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Ferramentas}{32}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Procedimentos de ensaio}{32}{section.3.4}%
-\contentsline {section}{\numberline {3.5}Registro de dados}{33}{section.3.5}%
-\contentsline {section}{\numberline {3.6}Segurança}{33}{section.3.6}%
-\contentsline {chapter}{\chapternumberline {4}Proposta de Solução}{34}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Visão geral}{34}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Requisitos}{34}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Arquitetura de hardware}{35}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Computador embarcado: NVIDIA Jetson Orin Nano}{35}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.3.2}Microcontrolador de baixo nível}{35}{subsection.4.3.2}%
-\contentsline {subsection}{\numberline {4.3.3}Chassi, motores e encoders}{36}{subsection.4.3.3}%
-\contentsline {subsection}{\numberline {4.3.4}Drivers de motor}{36}{subsection.4.3.4}%
-\contentsline {subsection}{\numberline {4.3.5}Medição de corrente}{36}{subsection.4.3.5}%
-\contentsline {subsection}{\numberline {4.3.6}Unidade de medição inercial}{36}{subsection.4.3.6}%
-\contentsline {subsection}{\numberline {4.3.7}Sensor LiDAR}{37}{subsection.4.3.7}%
-\contentsline {subsection}{\numberline {4.3.8}Câmera de profundidade}{37}{subsection.4.3.8}%
-\contentsline {subsection}{\numberline {4.3.9}Alimentação}{37}{subsection.4.3.9}%
-\contentsline {subsection}{\numberline {4.3.10}Integração dos componentes}{37}{subsection.4.3.10}%
-\contentsline {section}{\numberline {4.4}Arquitetura de software}{38}{section.4.4}%
-\contentsline {subsection}{\numberline {4.4.1}Firmware do microcontrolador}{38}{subsection.4.4.1}%
-\contentsline {subsection}{\numberline {4.4.2}Nós do ROS 2 na Jetson}{38}{subsection.4.4.2}%
-\contentsline {section}{\numberline {4.5}Estratégia de controle}{39}{section.4.5}%
-\contentsline {section}{\numberline {4.6}Transferência para os robôs Pioneer}{39}{section.4.6}%
-\contentsline {chapter}{\chapternumberline {5}Resultados Parciais}{40}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Projeto mecânico}{40}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Validação dos componentes em bancada}{40}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Integração com o ROS 2}{40}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Próximos passos}{40}{section.5.4}%
+\contentsline {subsection}{\numberline {2.6.3}Motorredutor com encoder}{25}{subsection.2.6.3}%
+\contentsline {subsection}{\numberline {2.6.4}Driver de motor: Cytron MD10C}{26}{subsection.2.6.4}%
+\contentsline {subsection}{\numberline {2.6.5}Amplificador de corrente: INA240}{27}{subsection.2.6.5}%
+\contentsline {subsection}{\numberline {2.6.6}Unidade de medição inercial: BNO055}{28}{subsection.2.6.6}%
+\contentsline {subsection}{\numberline {2.6.7}Sensor LiDAR: RPLIDAR C1}{29}{subsection.2.6.7}%
+\contentsline {subsection}{\numberline {2.6.8}Câmera de profundidade: Orbbec Astra Pro}{30}{subsection.2.6.8}%
+\contentsline {section}{\numberline {2.7}ROS 2}{30}{section.2.7}%
+\contentsline {section}{\numberline {2.8}Localização, mapeamento e navegação}{31}{section.2.8}%
+\contentsline {chapter}{\chapternumberline {3}Metodologia}{32}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Abordagem}{32}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Etapas do trabalho}{32}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Ferramentas}{33}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Procedimentos de ensaio}{33}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Registro de dados}{34}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Segurança}{34}{section.3.6}%
+\contentsline {chapter}{\chapternumberline {4}Proposta de Solução}{35}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Visão geral}{35}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Requisitos}{35}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Arquitetura de hardware}{36}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Computador embarcado: NVIDIA Jetson Orin Nano}{36}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Microcontrolador de baixo nível}{36}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Chassi, motores e encoders}{37}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.3.4}Drivers de motor}{37}{subsection.4.3.4}%
+\contentsline {subsection}{\numberline {4.3.5}Medição de corrente}{37}{subsection.4.3.5}%
+\contentsline {subsection}{\numberline {4.3.6}Unidade de medição inercial}{37}{subsection.4.3.6}%
+\contentsline {subsection}{\numberline {4.3.7}Sensor LiDAR}{38}{subsection.4.3.7}%
+\contentsline {subsection}{\numberline {4.3.8}Câmera de profundidade}{38}{subsection.4.3.8}%
+\contentsline {subsection}{\numberline {4.3.9}Alimentação}{38}{subsection.4.3.9}%
+\contentsline {subsection}{\numberline {4.3.10}Integração dos componentes}{38}{subsection.4.3.10}%
+\contentsline {section}{\numberline {4.4}Arquitetura de software}{39}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Firmware do microcontrolador}{39}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Nós do ROS 2 na Jetson}{39}{subsection.4.4.2}%
+\contentsline {section}{\numberline {4.5}Estratégia de controle}{40}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Transferência para os robôs Pioneer}{40}{section.4.6}%
+\contentsline {chapter}{\chapternumberline {5}Resultados Parciais}{41}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Projeto mecânico}{41}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Validação dos componentes em bancada}{41}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Integração com o ROS 2}{41}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Próximos passos}{41}{section.5.4}%
 \vspace {\cftbeforepartskip }
-\contentsline {chapter}{Refer\^encias}{41}{chapter*.20}%
+\contentsline {chapter}{Refer\^encias}{42}{chapter*.20}%
 \renewcommand *{\cftappendixname }{AP\^ENDICE \space }
-\contentsline {part}{Ap\^endices}{43}{section*.21}%
-\contentsline {appendix}{\chapternumberline {A}Primeiro Apêndice}{44}{appendix.A}%
-\contentsline {appendix}{\chapternumberline {B}Segundo Apêndice}{45}{appendix.B}%
+\contentsline {part}{Ap\^endices}{44}{section*.21}%
+\contentsline {appendix}{\chapternumberline {A}Primeiro Apêndice}{45}{appendix.A}%
+\contentsline {appendix}{\chapternumberline {B}Segundo Apêndice}{46}{appendix.B}%
 \cftinsert {AAA}
 \renewcommand *{\cftappendixname }{ANEXO \space }
-\contentsline {part}{Anexos}{46}{section*.22}%
-\contentsline {appendix}{\chapternumberline {A}Primeiro Anexo}{47}{appendix.anexochapback.1}%
-\contentsline {appendix}{\chapternumberline {B}Segundo Anexo}{48}{appendix.anexochapback.2}%
+\contentsline {part}{Anexos}{47}{section*.22}%
+\contentsline {appendix}{\chapternumberline {A}Primeiro Anexo}{48}{appendix.anexochapback.1}%
+\contentsline {appendix}{\chapternumberline {B}Segundo Anexo}{49}{appendix.anexochapback.2}%

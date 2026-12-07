@@ -1,8 +1,9 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.12.3)  4 DEC 2026 11:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.12.3)  7 DEC 2026 19:14
 entering extended mode
  restricted \write18 enabled.
+ file:line:error style messages enabled.
  %&-line parsing enabled.
-**main
+**main.tex
 (./main.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -940,16 +941,24 @@ Package: eso-pic 2025/12/10 v3.0d eso-pic (RN)
 \ESO@tempdima=\dimen268
 \ESO@tempdimb=\dimen269
 )
+(/usr/share/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count377
+\float@exts=\toks35
+\float@box=\box59
+\@float@everytoks=\toks36
+\@floatcapt=\box60
+)
 (/usr/share/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
 (/usr/share/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
 (/usr/share/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
 (/usr/share/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
-\pgfutil@everybye=\toks35
+\pgfutil@everybye=\toks37
 \pgfutil@tempdima=\dimen270
 \pgfutil@tempdimb=\dimen271
 )
 (/usr/share/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
-\pgfutil@abb=\box59
+\pgfutil@abb=\box61
 )
 (/usr/share/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
 (/usr/share/texmf-dist/tex/generic/pgf/pgf.revision.tex)
@@ -963,12 +972,12 @@ Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
 Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
 
 (/usr/share/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
-\pgfkeys@pathtoks=\toks36
-\pgfkeys@temptoks=\toks37
+\pgfkeys@pathtoks=\toks38
+\pgfkeys@temptoks=\toks39
 
 (/usr/share/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.te
 x
-\pgfkeys@tmptoks=\toks38
+\pgfkeys@tmptoks=\toks40
 ))
 \pgf@x=\dimen272
 \pgf@y=\dimen273
@@ -982,14 +991,14 @@ x
 \pgf@yd=\dimen281
 \w@pgf@writea=\write4
 \r@pgf@reada=\read4
-\c@pgf@counta=\count377
-\c@pgf@countb=\count378
-\c@pgf@countc=\count379
-\c@pgf@countd=\count380
-\t@pgf@toka=\toks39
-\t@pgf@tokb=\toks40
-\t@pgf@tokc=\toks41
-\pgf@sys@id@count=\count381
+\c@pgf@counta=\count378
+\c@pgf@countb=\count379
+\c@pgf@countc=\count380
+\c@pgf@countd=\count381
+\t@pgf@toka=\toks41
+\t@pgf@tokb=\toks42
+\t@pgf@tokc=\toks43
+\pgf@sys@id@count=\count382
  (/usr/share/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
 File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
 )
@@ -1003,8 +1012,8 @@ File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
 )))
 (/usr/share/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfsyssoftpath@smallbuffer@items=\count382
-\pgfsyssoftpath@bigbuffer@items=\count383
+\pgfsyssoftpath@smallbuffer@items=\count383
+\pgfsyssoftpath@bigbuffer@items=\count384
 )
 (/usr/share/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
 File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
@@ -1016,11 +1025,11 @@ Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
 (/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
 (/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
 \pgfmath@dimen=\dimen282
-\pgfmath@count=\count384
-\pgfmath@box=\box60
-\pgfmath@toks=\toks42
-\pgfmath@stack@operand=\toks43
-\pgfmath@stack@operation=\toks44
+\pgfmath@count=\count385
+\pgfmath@box=\box62
+\pgfmath@toks=\toks44
+\pgfmath@stack@operand=\toks45
+\pgfmath@stack@operation=\toks46
 )
 (/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex)
 (/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex)
@@ -1034,7 +1043,7 @@ x) (/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex)
 (/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics
 .code.tex) (/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
 (/usr/share/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
-\c@pgfmathroundto@lastzeros=\count385
+\c@pgfmathroundto@lastzeros=\count386
 ))
 (/usr/share/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
 (/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
@@ -1065,10 +1074,10 @@ File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )
 (/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex
 File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfpic=\box61
-\pgf@hbox=\box62
-\pgf@layerbox@main=\box63
-\pgf@picture@serial@count=\count386
+\pgfpic=\box63
+\pgf@hbox=\box64
+\pgf@layerbox@main=\box65
+\pgf@picture@serial@count=\count387
 )
 (/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
 File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
@@ -1096,15 +1105,15 @@ File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 (/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
 File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@max=\dimen306
-\pgf@sys@shading@range@num=\count387
-\pgf@shadingcount=\count388
+\pgf@sys@shading@range@num=\count388
+\pgf@shadingcount=\count389
 )
 (/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
 File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )
 (/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
 File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfexternal@startupbox=\box64
+\pgfexternal@startupbox=\box66
 )
 (/usr/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex
 File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
@@ -1119,7 +1128,7 @@ File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )))
 (/usr/share/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
 File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfnodeparttextbox=\box65
+\pgfnodeparttextbox=\box67
 )
 (/usr/share/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
 File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
@@ -1141,8 +1150,8 @@ Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
 Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
 \pgffor@iter=\dimen309
 \pgffor@skip=\dimen310
-\pgffor@stack=\toks45
-\pgffor@toks=\toks46
+\pgffor@stack=\toks47
+\pgffor@toks=\toks48
 ))
 (/usr/share/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
 Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
@@ -1150,7 +1159,7 @@ Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
 (/usr/share/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.te
 x
 File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@plot@mark@count=\count389
+\pgf@plot@mark@count=\count390
 \pgfplotmarksize=\dimen311
 )
 \tikz@lastx=\dimen312
@@ -1161,21 +1170,21 @@ File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \tikz@lastmovetoy=\dimen317
 \tikzleveldistance=\dimen318
 \tikzsiblingdistance=\dimen319
-\tikz@figbox=\box66
-\tikz@figbox@bg=\box67
-\tikz@tempbox=\box68
-\tikz@tempbox@bg=\box69
-\tikztreelevel=\count390
-\tikznumberofchildren=\count391
-\tikznumberofcurrentchild=\count392
-\tikz@fig@count=\count393
+\tikz@figbox=\box68
+\tikz@figbox@bg=\box69
+\tikz@tempbox=\box70
+\tikz@tempbox@bg=\box71
+\tikztreelevel=\count391
+\tikznumberofchildren=\count392
+\tikznumberofcurrentchild=\count393
+\tikz@fig@count=\count394
  (/usr/share/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
 File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfmatrixcurrentrow=\count394
-\pgfmatrixcurrentcolumn=\count395
-\pgf@matrix@numberofcolumns=\count396
+\pgfmatrixcurrentrow=\count395
+\pgfmatrixcurrentcolumn=\count396
+\pgf@matrix@numberofcolumns=\count397
 )
-\tikz@expandcount=\count397
+\tikz@expandcount=\count398
 
 (/usr/share/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrary
 topaths.code.tex
@@ -1240,7 +1249,7 @@ File: ls2stix2.fd 2018/04/02 v2.0.0-latex stix2 LS2 font definitions
 LaTeX Font Info:    ... okay on input line 10.
 Package hyperref Info: Link coloring ON on input line 10.
 LaTeX Info: Redefining \degres on input line 10.
-\myptabbox=\box70
+\myptabbox=\box72
 \myptabboxwidth=\skip265
 
 (/usr/share/texmf-dist/tex/latex/upquote/upquote.sty
@@ -1249,17 +1258,17 @@ tim
 )
 (/usr/share/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count398
+\scratchcounter=\count399
 \scratchdimen=\dimen320
-\scratchbox=\box71
-\nofMPsegments=\count399
-\nofMParguments=\count400
-\everyMPshowfont=\toks47
-\MPscratchCnt=\count401
+\scratchbox=\box73
+\nofMPsegments=\count400
+\nofMParguments=\count401
+\everyMPshowfont=\toks49
+\MPscratchCnt=\count402
 \MPscratchDim=\dimen321
-\MPnumerator=\count402
-\makeMPintoPDFobject=\count403
-\everyMPtoPDFconversion=\toks48
+\MPnumerator=\count403
+\makeMPintoPDFobject=\count404
+\everyMPtoPDFconversion=\toks50
 ) (/usr/share/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
@@ -1410,25 +1419,152 @@ File: ts1stix2.fd 2018/04/02 v2.0.0-latex stix2 TS1 font definitions
 {/usr/share/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-ts1.enc}] [20] [21{/us
 r/share/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathcal.enc}{/usr/share/te
 xmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathex.enc}]
-<figuras/jetson-orin-nano.jpg, id=357, 2007.5pt x 1164.35pt>
+<figuras/jetson-orin-nano.jpg, id=355, 2007.5pt x 1164.35pt>
 File: figuras/jetson-orin-nano.jpg Graphic file (type jpg)
 <use figuras/jetson-orin-nano.jpg>
-Package pdftex.def Info: figuras/jetson-orin-nano.jpg  used on input line 205.
+Package pdftex.def Info: figuras/jetson-orin-nano.jpg  used on input line 197.
 (pdftex.def)             Requested size: 256.05241pt x 148.51039pt.
- [22 <./figuras/jetson-orin-nano.jpg>]
-<figuras/esp32.png, id=375, 837.3684pt x 361.8318pt>
+ [22
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.1}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.222 
+       <./figuras/jetson-orin-nano.jpg>]
+<figuras/esp32.png, id=373, 837.3684pt x 361.8318pt>
 File: figuras/esp32.png Graphic file (type png)
 <use figuras/esp32.png>
-Package pdftex.def Info: figuras/esp32.png  used on input line 266.
+Package pdftex.def Info: figuras/esp32.png  used on input line 244.
 (pdftex.def)             Requested size: 395.0709pt x 170.71245pt.
+ [23
+pdfTeX warning (ext4): destination with the same identifier (name{table.2.1}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.255 	\item \textbf
+                    {MCPWM} (\textit{Motor Control PWM}): m√≥dulo de PWM pr√...
 
-[23]
-LaTeX Font Info:    Font shape `T1/qhv/m/n' will be
-(Font)              scaled to size 10.07397pt on input line 302.
-LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 10.95pt on input line 302.
- [24 <./figuras/esp32.png>] [25] [26] [27] [28] [29])
-(./editaveis/metodologia.tex [30]
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.2}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.255 	\item \textbf
+                    {MCPWM} (\textit{Motor Control PWM}): m√≥dulo de PWM pr√...
+ <./figuras/esp32.png>] [24
+pdfTeX warning (ext4): destination with the same identifier (name{table.2.2}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.287 \needspace{13cm}
+                      ]
+<figuras/motor-jgb37-520.png, id=396, 399.4925pt x 305.14pt>
+File: figuras/motor-jgb37-520.png Graphic file (type png)
+<use figuras/motor-jgb37-520.png>
+Package pdftex.def Info: figuras/motor-jgb37-520.png  used on input line 304.
+(pdftex.def)             Requested size: 223.5131pt x 170.72357pt.
+ [25
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.3}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.324 \needspace{13cm}
+                      
+pdfTeX warning (ext4): destination with the same identifier (name{table.2.3}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.324 \needspace{13cm}
+                       <./figuras/motor-jgb37-520.png>]
+<figuras/md10c.png, id=414, 863.225pt x 863.225pt>
+File: figuras/md10c.png Graphic file (type png)
+<use figuras/md10c.png>
+Package pdftex.def Info: figuras/md10c.png  used on input line 340.
+(pdftex.def)             Requested size: 170.70569pt x 170.70569pt.
+ [26
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.4}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.363 \needspace{13cm}
+                      
+pdfTeX warning (ext4): destination with the same identifier (name{table.2.4}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.363 \needspace{13cm}
+                       <./figuras/md10c.png (PNG copy)>]
+<figuras/ina240.jpg, id=433, 1505.625pt x 1505.625pt>
+File: figuras/ina240.jpg Graphic file (type jpg)
+<use figuras/ina240.jpg>
+Package pdftex.def Info: figuras/ina240.jpg  used on input line 378.
+(pdftex.def)             Requested size: 170.6965pt x 170.6965pt.
+ [27
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.5}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.395 \needspace{13cm}
+                      
+pdfTeX warning (ext4): destination with the same identifier (name{table.2.5}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.395 \needspace{13cm}
+                       <./figuras/ina240.jpg>]
+<figuras/bno055.jpg, id=448, 1204.5pt x 904.37875pt>
+File: figuras/bno055.jpg Graphic file (type jpg)
+<use figuras/bno055.jpg>
+Package pdftex.def Info: figuras/bno055.jpg  used on input line 410.
+(pdftex.def)             Requested size: 170.70569pt x 128.17152pt.
+ [28
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.6}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.437 \needspace{13cm}
+                      
+pdfTeX warning (ext4): destination with the same identifier (name{table.2.6}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.437 \needspace{13cm}
+                       <./figuras/bno055.jpg>]
+<figuras/rplidar-c1.png, id=467, 641.39626pt x 641.39626pt>
+File: figuras/rplidar-c1.png Graphic file (type png)
+<use figuras/rplidar-c1.png>
+Package pdftex.def Info: figuras/rplidar-c1.png  used on input line 452.
+(pdftex.def)             Requested size: 170.713pt x 170.713pt.
+ [29
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.7}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.470 \needspace{13cm}
+                      
+pdfTeX warning (ext4): destination with the same identifier (name{table.2.7}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.470 \needspace{13cm}
+                       <./figuras/rplidar-c1.png>]
+<figuras/astra-pro.jpg, id=483, 803.0pt x 803.0pt>
+File: figuras/astra-pro.jpg Graphic file (type jpg)
+<use figuras/astra-pro.jpg>
+Package pdftex.def Info: figuras/astra-pro.jpg  used on input line 485.
+(pdftex.def)             Requested size: 170.71794pt x 170.71794pt.
+ [30
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2.8}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.515 
+      
+pdfTeX warning (ext4): destination with the same identifier (name{table.2.8}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.515 
+       <./figuras/astra-pro.jpg>]) (./editaveis/metodologia.tex [31]
 Cap\'{\i }tulo 3.
 
 Overfull \hbox (3.8423pt too wide) in paragraph at lines 40--42
@@ -1436,45 +1572,63 @@ Overfull \hbox (3.8423pt too wide) in paragraph at lines 40--42
 mapa e na-ve-ga-Á„o au-tÙ-noma atÈ um ponto
  []
 
-[31
+[32
 
-] [32]) (./editaveis/proposta.tex [33]
+] [33]) (./editaveis/proposta.tex [34]
 Cap\'{\i }tulo 4.
-[34
+[35
 
-] [35] [36] [37] [38]) (./editaveis/resultados.tex [39]
+] [36
+pdfTeX warning (ext4): destination with the same identifier (name{table.4.1}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.107 
+      ] [37] [38
+pdfTeX warning (ext4): destination with the same identifier (name{table.4.2}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.210 \subsection{Firmware do microcontrolador}
+                                               ] [39
+pdfTeX warning (ext4): destination with the same identifier (name{table.4.3}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.279 
+      ]) (./editaveis/resultados.tex [40]
 Cap\'{\i }tulo 5.
 ) (./main.bbl (./main.brf)
 \tf@brf=\write6
 \openout6 = `main.brf'.
 
- [40
+ [41
 
 ]
 bibitemlist
-[41
+[42
 
-]) (./editaveis/apendices.tex [42] [43
+]) (./editaveis/apendices.tex [43] [44
 
 
 ]
 AP\^ENDICE A.
-[44
+[45
 
 ]
 AP\^ENDICE B.
-) (./editaveis/anexos.tex [45
+) (./editaveis/anexos.tex [46
 
-] [46
+] [47
 
 
 ]
 ANEXO A.
-[47
+[48
 
 ]
 ANEXO B.
-) (./main.ind) [48
+) (./main.ind) [49
 
 ]
 \tf@lof=\write7
@@ -1495,16 +1649,16 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `main.brf' has not changed.
-(rerunfilecheck)             Checksum: B683A530A45385A03E8390F4C21D25E0;1573.
+(rerunfilecheck)             Checksum: 01C9F541BBCD40C6D5E682080F842BC7;1710.
  ) 
 Here is how much of TeX's memory you used:
- 31919 strings out of 469416
- 559013 string characters out of 5467573
- 948526 words of memory out of 5000000
- 59743 multiletter control sequences out of 15000+600000
- 763793 words of font info for 136 fonts, out of 8000000 for 9000
+ 32033 strings out of 469416
+ 561087 string characters out of 5467573
+ 950274 words of memory out of 5000000
+ 59852 multiletter control sequences out of 15000+600000
+ 760488 words of font info for 134 fonts, out of 8000000 for 9000
  42 hyphenation exceptions out of 8191
- 104i,13n,110p,609b,865s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 104i,13n,110p,613b,865s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb></
 usr/share/texmf-dist/fonts/type1/public/stix2-type1/STIX2Math.pfb></usr/share/t
 exmf-dist/fonts/type1/public/stix2-type1/STIX2Text-Bold.pfb></usr/share/texmf-d
@@ -1512,10 +1666,10 @@ ist/fonts/type1/public/stix2-type1/STIX2Text-Italic.pfb></usr/share/texmf-dist/
 fonts/type1/public/stix2-type1/STIX2Text-Regular.pfb></usr/share/texmf-dist/fon
 ts/type1/public/tex-gyre/qhvb.pfb></usr/share/texmf-dist/fonts/type1/public/tex
 -gyre/qhvr.pfb>
-Output written on main.pdf (49 pages, 1905688 bytes).
+Output written on main.pdf (50 pages, 2903543 bytes).
 PDF statistics:
- 951 PDF objects out of 1000 (max. 8388607)
- 849 compressed objects within 9 object streams
- 211 named destinations out of 1000 (max. 500000)
- 611 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 978 PDF objects out of 1000 (max. 8388607)
+ 862 compressed objects within 9 object streams
+ 214 named destinations out of 1000 (max. 500000)
+ 641 words of extra memory for PDF output out of 10000 (max. 10000000)
 

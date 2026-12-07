@@ -5,6 +5,20 @@
 \providecommand{\abntbstabout}[1]{}
 \abntbstabout{v-1.9.7 }
 
+\bibitem[Adafruit Industries 2026]{adafruitbno055}
+\abntrefinfo{Adafruit Industries}{ADAFRUIT INDUSTRIES}{2026}
+{ADAFRUIT INDUSTRIES. \emph{Adafruit {BNO055} Absolute Orientation Sensor}.
+[S.l.], 2026. Dispon{\'\i}vel em:
+  \url{https://learn.adafruit.com/adafruit-bno055-absolute-orientation-sensor}.
+  Acesso em: 7 dez. 2026.}
+
+\bibitem[ASLONG Motor 2026]{aslongjgb37}
+\abntrefinfo{ASLONG Motor}{ASLONG MOTOR}{2026}
+{ASLONG MOTOR. \emph{{JGB37-520} {DC} Gear Motor with Encoder --
+  Specifications}.
+[S.l.], 2026. Dispon{\'\i}vel em: \url{https://www.aslong-motor.com/}. Acesso
+  em: 7 dez. 2026.}
+
 \bibitem[{\AA}str{\"o}m e H{\"a}gglund 2006]{astrom2006}
 \abntrefinfo{{\AA}str{\"o}m e H{\"a}gglund}{{\AA}STR{\"O}M; H{\"A}GGLUND}{2006}
 {{\AA}STR{\"O}M, K.~J.; H{\"A}GGLUND, T. \emph{Advanced {PID} Control}.
