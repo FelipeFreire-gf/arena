@@ -1,18 +1,22 @@
 # TCC — Robô 4WD: registro de atualizações
 
-**Autor:** Felipe das Neves Freire — Engenharia de Software, UnB (FGA)
-**Atualizado em:** 28/10/2026
+**Autor:** Felipe das Neves Freire — Engenharia de Software, UnB (FCTE)
+**Orientador:** Prof. Dr. Renato Coral Sampaio — **Coorientador:** Prof. Dr. Daniel Mauricio Muñoz Arboleda
+**Atualizado em:** 04/12/2026
 
 ---
 
-## 1. Objetivo
+## 1. Objetivo (escopo revisto em 13/11/2026)
 
-Robô 4WD que **mapeia uma área com o LiDAR e a câmera de profundidade** e depois **vai sozinho até um ponto escolhido no mapa**, usando **ROS 2**.
+O ARENA passou a ser a **plataforma intermediária da modernização dos robôs Pioneer** do laboratório. Nos Pioneer, a placa controladora original vai sair e entram um microcontrolador (baixo nível) e um computador embarcado (alto nível: Jetson em um, Raspberry Pi 5 em outro). O ARENA valida essa arquitetura antes.
 
-- **Etapa 1 (atual):** mapeamento 2D com `slam_toolbox`.
-- **Etapa 2:** navegação autônoma até um ponto, com Nav2.
-- **Depois:** câmera de profundidade nos obstáculos.
-- **Plataforma de controle:** comparar vários algoritmos no mesmo robô e nas mesmas condições: PID clássico (referência), MPC, bioinspirados (PSO e outros) e outros (LQR, fuzzy, adaptativo...). Em dois níveis: velocidade das rodas (nó da base, no Pi, algoritmo escolhido por parâmetro) e seguimento de trajetória (controlador do Nav2, no notebook). No TCC: seção "Plataforma para comparação de algoritmos de controle" de `editaveis/software.tex`.
+- **Objetivo do TCC (revisto em 04/12/2026):** deixar o robô **pronto para navegação autônoma** com **PI de corrente** nos motores. O TCC **não** é um trabalho de testes/comparação de controladores: nada de MPC, bioinspirados (PSO) etc. no texto.
+- **Prioridade (Renato):** uma base sólida e confiável, com controle simples.
+- **Controle inicial:** **PI de corrente** em cada lado (sistema 2 entradas × 2 saídas), com a corrente medida por **INA240** + shunt. Detalhes na conversa do claude.ai (ainda não trazida para cá).
+- **Dados registrados (para avaliar controle e navegação):** comandos (PWM/referências), velocidade dos encoders, corrente dos motores, giroscópio e acelerômetro; gravação com `ros2 bag`.
+- **Navegação:** `slam_toolbox` + Nav2, agora a bordo da Jetson (notebook só para RViz/teleoperação).
+- **Interesses do Daniel citados na reunião (fora do escopo do TCC):** MPC, fuzzy, neural, PSO; identificação de sistemas com FROLS/IFROLS + PSO e PSO binário (doutorando Sérgio Cruz); controle de torque com carga (Pioneer transportando material); projeto SolarBot.
+- **No TCC:** capítulos `fundamentacao.tex`, `metodologia.tex`, `proposta.tex`, `resultados.tex`.
 
 ---
 
@@ -289,14 +293,14 @@ O HelMoRo tem sensores parecidos com os seus (LiDAR Slamtec, Astra Pro, BNO055, 
 - [ ] Esclarecer a distância entre as rodas esquerda e direita.
 - [ ] Confirmar que o `/scan` tem dados (`echo --no-daemon`).
 - [ ] Instalar o ROS Jazzy no notebook (distrobox) e ver o `/scan` no RViz.
-- [ ] Escrever o **nó da base** (Python): `cmd_vel` → PID por lado → MD10C, encoders → `/odom`, parada automática se o comando parar de chegar, ganhos prontos para o PSO.
+- [ ] Escrever o **nó da base** (Python): `cmd_vel` → PID por lado → MD10C, encoders → `/odom`, parada automática se o comando parar de chegar.
 - [ ] Driver do BNO055 (`bno055` flynneva, UART) → `/imu`.
 - [ ] Descrição do robô (URDF / TF estáticos `base_link → laser`, `base_link → imu`).
 - [ ] EKF (`robot_localization`) no notebook.
 - [ ] Primeiro mapa com o `slam_toolbox`.
 - [ ] Nav2: ir até um ponto do mapa.
 - [ ] Câmera de profundidade na ROS (320×240, 15 fps, só profundidade).
-- [ ] Ajustar o PID por PSO no robô físico.
+- [ ] Sintonizar o PI de corrente no robô físico.
 
 ---
 
@@ -322,3 +326,18 @@ sudo shutdown now            # desligar (depois desligue a SW2)
 ```
 
 Acesso: `ssh dasneves@10.74.1.113`. Para copiar arquivos: `scp arquivo dasneves@10.74.1.113:~/` (não esqueça o `:`).
+
+---
+
+## 13. Reunião de alinhamento (13/11/2026, Renato e Daniel)
+
+Gravação: `/home/snow/2026-11-13 10-13-23.mp4` (44 min).
+
+- **Jetson Orin Nano** emprestada pelo Daniel: usar no ARENA e, depois da defesa, instalar num Pioneer.
+- **Arquitetura:** ESP32 no baixo nível (trocado do STM32 em 04/12/2026) (drivers, encoders, corrente, IMU) ligado à Jetson por UART.
+- **Corrente:** o MD10C não informa corrente → shunt + amplificador. Usar a corrente também para **proteção** (desligar se o robô empurrar uma parede / roda travar).
+- **Botão de emergência** vermelho, como o do Pioneer.
+- **Driver:** os professores acharam o MD10C pequeno, sem dissipador; o Daniel tem drivers de até 30 A com saída de corrente.
+- **Alimentação:** bateria 12 V 9 Ah (igual à do Pioneer). Começar com **fonte de bancada** ("cordão umbilical") para não misturar problemas; depois separar bateria da lógica e dos motores.
+- **Pioneer:** um deles tem a IMU com defeito (saltos no giroscópio); os outros dois funcionam. O Mário Pastrano (doutorado termina dez/jan) vai treinar o Felipe e outro aluno nos Pioneer.
+- **Modelo CAD:** Fusion 360, `HEL-01-01000-02` (motores JGB37-520, bateria 12V9AH, Jetson, BNO055, display ER-TFTM1.54, voltímetro/amperímetro, chave, LiDAR no topo).
