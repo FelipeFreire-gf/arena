@@ -1,0 +1,6 @@
+# Arquivos temporarios do KiCad, do Python e do editor
+~*.lck
+*-backups/
+fp-info-cache
+__pycache__/
+.history/

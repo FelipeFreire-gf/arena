@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "placa")(type "KiCad")(uri "${KIPRJMOD}/placa.kicad_sym")(options "")(descr "Símbolos da placa unificadora"))
+)

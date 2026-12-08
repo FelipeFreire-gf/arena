@@ -1,0 +1,1246 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "6f81eca0-7cce-5c6a-a296-2efc7422d2d3")
+	(paper "A4")
+	(title_block
+		(title "Placa unificadora — visão geral")
+		(date "2026-12-08")
+		(rev "1")
+		(company "FCTE – UnB · TCC Engenharia de Software")
+		(comment 1 "Autor: Felipe das Neves Freire")
+		(comment 2 "Robô 4WD — placa unificadora (placa universal 7x9 cm)")
+	)
+	(lib_symbols)
+	(text "Borne de parafuso KF301 2 vias"
+		(exclude_from_sim no)
+		(at 58.42 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0adc6f51-e95a-5915-bb0b-7609da05e393")
+	)
+	(text "Resistor 1/4 W axial"
+		(exclude_from_sim no)
+		(at 190.5 140.335 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0d91d5a0-fe0b-54fe-9194-dc6a69671cc2")
+	)
+	(text "Capacitor cerâmico"
+		(exclude_from_sim no)
+		(at 58.42 103.505 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0e362448-fa5a-5f48-a190-d31c21d8cdb3")
+	)
+	(text "100 nF"
+		(exclude_from_sim no)
+		(at 30.48 92.456 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0e58cb54-e3d3-52d7-a7e8-997d6c9914e8")
+	)
+	(text "Peça / encapsulamento"
+		(exclude_from_sim no)
+		(at 190.5 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "0efe6cf4-bb45-5262-874e-6fcce52f1ce1")
+	)
+	(text "6 vias"
+		(exclude_from_sim no)
+		(at 162.56 107.188 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0f37f1d4-c923-5e32-9c65-30bba5a80b4a")
+	)
+	(text "Resistor 1/4 W axial"
+		(exclude_from_sim no)
+		(at 190.5 136.652 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "18127927-48c8-5320-b1ac-0cba0cc08840")
+	)
+	(text "Bornes de bateria, carregador,"
+		(exclude_from_sim no)
+		(at 27.94 48.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "18b8fe2e-6a00-5638-8594-82d26f4a6b74")
+	)
+	(text "10 µH ≥5 A"
+		(exclude_from_sim no)
+		(at 162.56 118.237 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "199c9e95-5a9e-58aa-9413-929a4786848b")
+	)
+	(text "Lista de materiais"
+		(exclude_from_sim no)
+		(at 20.32 78.74 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "19b9f40f-2c00-5f18-bd73-8f1edd8d62b8")
+	)
+	(text "R1"
+		(exclude_from_sim no)
+		(at 152.4 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1c651d05-87cc-54cc-92cb-7235593a52b4")
+	)
+	(text "10 vias"
+		(exclude_from_sim no)
+		(at 162.56 110.871 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1d1eb940-286d-50af-b893-c193e037f2f8")
+	)
+	(text "C5"
+		(exclude_from_sim no)
+		(at 20.32 103.505 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1fd1d4b5-ab8f-50e2-8222-e8d1536aa3fb")
+	)
+	(text "Bornes KF128 (2,54 mm) do ESP32"
+		(exclude_from_sim no)
+		(at 134.62 48.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "212097ad-07c1-51a8-8651-1748aab83dd1")
+	)
+	(text "Porta-fusível BLX-A 5x20 mm de PCI"
+		(exclude_from_sim no)
+		(at 58.42 114.554 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "23f38e12-20d4-5cec-95c5-f1bbb4440c53")
+	)
+	(text "Resistor 1/4 W axial"
+		(exclude_from_sim no)
+		(at 190.5 132.969 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2611e26d-586b-5fa1-94c0-adeeccb36630")
+	)
+	(text "Borne de parafuso KF128 6 vias"
+		(exclude_from_sim no)
+		(at 190.5 114.554 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "28d70824-8baf-5c98-821f-12f092d74212")
+	)
+	(text "Ref."
+		(exclude_from_sim no)
+		(at 20.32 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "2caf9b6e-113b-587f-ac19-2a67bf951de5")
+	)
+	(text "Placa unificadora — placa universal 7 x 9 cm (24 x 30 furos)"
+		(exclude_from_sim no)
+		(at 20.32 22.86 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "2d7d44f2-27f6-5e63-9650-b0726b5eedfa")
+	)
+	(text "Borne de parafuso KF301 3 vias"
+		(exclude_from_sim no)
+		(at 58.42 125.603 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "31554d6e-a01a-51c9-a468-093e45d6313f")
+	)
+	(text "R5"
+		(exclude_from_sim no)
+		(at 152.4 136.652 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "343aa283-a1b9-5a0b-918c-b06be166d5cc")
+	)
+	(text "100 nF"
+		(exclude_from_sim no)
+		(at 30.48 103.505 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "378d3853-7d30-5608-8b8d-9370aba8424d")
+	)
+	(text "C1"
+		(exclude_from_sim no)
+		(at 20.32 88.773 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "37ce2b84-9870-5e74-8bb0-faf50bf21015")
+	)
+	(text "J6"
+		(exclude_from_sim no)
+		(at 152.4 88.773 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "39720d73-7e14-51c5-b64a-14f79775cb91")
+	)
+	(text "C2"
+		(exclude_from_sim no)
+		(at 20.32 92.456 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3a019808-77f2-5f45-be33-a2971d53917b")
+	)
+	(text "Borne de parafuso KF301 3 vias"
+		(exclude_from_sim no)
+		(at 190.5 99.822 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3bc098b1-2384-5216-97a7-379fa58fb121")
+	)
+	(text "J7"
+		(exclude_from_sim no)
+		(at 152.4 92.456 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3df3b04d-4dbe-5b92-b32e-1f171c5397ac")
+	)
+	(text "Borne de parafuso KF301 2 vias"
+		(exclude_from_sim no)
+		(at 190.5 88.773 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3e6bf5a9-c658-5964-bdfa-0adf548adc93")
+	)
+	(text "C3"
+		(exclude_from_sim no)
+		(at 20.32 96.139 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3edd07f4-b81c-535c-a615-0b6cb2546252")
+	)
+	(text "Borne de parafuso KF301 2 vias"
+		(exclude_from_sim no)
+		(at 58.42 132.969 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3f9af2e6-d1e6-514e-b5e3-c29f2ba5e271")
+	)
+	(text "Valor"
+		(exclude_from_sim no)
+		(at 30.48 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "4122369a-8c24-5ed0-a771-6a9167973851")
+	)
+	(text "L1"
+		(exclude_from_sim no)
+		(at 152.4 118.237 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4392bb8c-c07e-573a-a75b-afead0574b2d")
+	)
+	(text "100 Ω"
+		(exclude_from_sim no)
+		(at 162.56 140.335 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "47849ebf-daef-5a4a-b559-ad9e13e577ac")
+	)
+	(text "Borne de parafuso KF301 2 vias"
+		(exclude_from_sim no)
+		(at 190.5 103.505 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "47b96bd5-bc34-5ab3-bf90-37240f89b83b")
+	)
+	(text "Capacitor cerâmico"
+		(exclude_from_sim no)
+		(at 58.42 92.456 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4a58498e-bf6a-5ab9-b06c-187ec5e22710")
+	)
+	(text "100 Ω"
+		(exclude_from_sim no)
+		(at 162.56 136.652 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4b3f3795-0dfb-50d7-895c-9d689edc1110")
+	)
+	(text "J8"
+		(exclude_from_sim no)
+		(at 152.4 96.139 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4ba927ed-8224-5525-88de-2eb3dd38519a")
+	)
+	(text "Borne de parafuso KF301 4 vias"
+		(exclude_from_sim no)
+		(at 58.42 129.286 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "50d2429f-2ef9-562b-8c4d-fc9f7645caac")
+	)
+	(text "3 A"
+		(exclude_from_sim no)
+		(at 30.48 114.554 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "57820d2b-8237-5876-a618-869cfeb49d48")
+	)
+	(text "J13"
+		(exclude_from_sim no)
+		(at 152.4 114.554 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "583d2a95-ffaf-5cb1-af7e-c50179d8e9fc")
+	)
+	(text "Resistor 1/4 W axial"
+		(exclude_from_sim no)
+		(at 190.5 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5aba72d2-1734-5f49-8997-82c0a210089a")
+	)
+	(text "Indutor radial Ø12 mm"
+		(exclude_from_sim no)
+		(at 190.5 118.237 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5bd62b56-5be9-561b-a9fd-912b21ee60bb")
+	)
+	(text "2 vias"
+		(exclude_from_sim no)
+		(at 30.48 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5de473ec-e94e-5609-9fb6-19b75cde81d8")
+	)
+	(text "100 nF"
+		(exclude_from_sim no)
+		(at 30.48 96.139 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "673692fb-48f7-54a5-bab8-eb56f6f939f8")
+	)
+	(text "e Jetson; F1, F2, F4; filtro LC"
+		(exclude_from_sim no)
+		(at 27.94 56.388 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "68b51441-5550-5e22-8016-02a697e45bc2")
+	)
+	(text "J2"
+		(exclude_from_sim no)
+		(at 20.32 125.603 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6b6cd82d-fa13-5247-8e31-299e006fc409")
+	)
+	(text "filtros RC e divisor VBAT"
+		(exclude_from_sim no)
+		(at 134.62 56.388 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6bc13ea9-6b52-5346-8679-26dc45881b2f")
+	)
+	(text "Diodo DO-201AD"
+		(exclude_from_sim no)
+		(at 58.42 107.188 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6c1a1e1e-08c9-531e-ae0f-8292dcfbb09f")
+	)
+	(text "Borne de parafuso KF128 6 vias"
+		(exclude_from_sim no)
+		(at 190.5 107.188 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7537918e-9f3e-5daf-a906-ecf10cbc8677")
+	)
+	(text "3 vias"
+		(exclude_from_sim no)
+		(at 30.48 125.603 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "77536023-d797-5e35-be3e-7742b3e6a473")
+	)
+	(text "J11"
+		(exclude_from_sim no)
+		(at 152.4 107.188 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "77f93527-1ce7-516a-b6b9-ab6571d3981b")
+	)
+	(text "10 kΩ"
+		(exclude_from_sim no)
+		(at 162.56 132.969 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7ae26eaa-1cab-5232-b744-cfd01666789c")
+	)
+	(text "J3"
+		(exclude_from_sim no)
+		(at 20.32 129.286 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7b48c22e-7507-525e-bbaa-4e875f5241d2")
+	)
+	(text "10 kΩ"
+		(exclude_from_sim no)
+		(at 162.56 129.286 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7d8bd4a3-b6b1-5021-a497-d9ca73adeaeb")
+	)
+	(text "6 vias"
+		(exclude_from_sim no)
+		(at 162.56 114.554 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7debd1db-b076-5c77-b6b8-2ee5a0483675")
+	)
+	(text "2 vias"
+		(exclude_from_sim no)
+		(at 162.56 88.773 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "80140149-89bc-5541-a9e3-87bf8602b2eb")
+	)
+	(text "Peça / encapsulamento"
+		(exclude_from_sim no)
+		(at 58.42 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "82409010-c43b-50d9-bf5a-0f0c771b83f8")
+	)
+	(text "D1"
+		(exclude_from_sim no)
+		(at 20.32 107.188 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8396ad6f-4601-5f76-8502-9a47b3dd1325")
+	)
+	(text "4 vias"
+		(exclude_from_sim no)
+		(at 30.48 129.286 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "850d6a9f-bbde-5c98-ac65-1ccaf5a895ab")
+	)
+	(text "3 vias"
+		(exclude_from_sim no)
+		(at 162.56 99.822 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8522ed3a-3629-570d-a66a-d2302e68afb5")
+	)
+	(text "Borne de parafuso KF301 4 vias"
+		(exclude_from_sim no)
+		(at 58.42 136.652 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "87f6ae30-5396-514a-b064-08de7c0739c2")
+	)
+	(text "J9"
+		(exclude_from_sim no)
+		(at 152.4 99.822 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8fe206ba-c21a-569c-a428-5926c56da8a1")
+	)
+	(text "Ref."
+		(exclude_from_sim no)
+		(at 152.4 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "9031e113-6314-51fe-ac58-3d4f0a6de185")
+	)
+	(text "Borne de parafuso KF301 4 vias"
+		(exclude_from_sim no)
+		(at 190.5 96.139 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "95226c8f-b4e3-5bba-b70a-0daeab67e77d")
+	)
+	(text "relés, chaves, motores, medidor"
+		(exclude_from_sim no)
+		(at 27.94 52.324 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "964da767-0afe-592b-a1b0-5c45a9b97754")
+	)
+	(text "2 vias"
+		(exclude_from_sim no)
+		(at 30.48 132.969 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9c06090f-eb1a-5b70-9ce8-8253cef3d171")
+	)
+	(text "J10"
+		(exclude_from_sim no)
+		(at 152.4 103.505 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9c156cdc-edf0-51f8-a5a6-53b42eda1f14")
+	)
+	(text "C4"
+		(exclude_from_sim no)
+		(at 20.32 99.822 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a94b349f-582f-5602-a97b-cea0e8c323df")
+	)
+	(text "18 kΩ"
+		(exclude_from_sim no)
+		(at 162.56 125.603 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b0d6c1a5-1cb4-5ee0-b935-ddfb1b3286e9")
+	)
+	(text "Resistor 1/4 W axial"
+		(exclude_from_sim no)
+		(at 190.5 125.603 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b40912a2-540c-5aa4-9be0-ca6a59160541")
+	)
+	(text "100 nF"
+		(exclude_from_sim no)
+		(at 30.48 99.822 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b71ca1b9-ee94-5834-bf8f-7bb498d4d8c0")
+	)
+	(text "100 kΩ"
+		(exclude_from_sim no)
+		(at 162.56 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b89a7270-8879-56cb-adcf-ddd05865f18d")
+	)
+	(text "F2"
+		(exclude_from_sim no)
+		(at 20.32 114.554 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ba542847-9543-5c4b-a33a-f18f25b51ccb")
+	)
+	(text "2 vias"
+		(exclude_from_sim no)
+		(at 162.56 103.505 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ba753add-a272-53c2-aa02-81dc381b4a79")
+	)
+	(text "4 vias"
+		(exclude_from_sim no)
+		(at 162.56 96.139 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bf256eb3-49de-55b8-9db3-0c3b670c7e42")
+	)
+	(text "3 A"
+		(exclude_from_sim no)
+		(at 30.48 118.237 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bf9fe80f-6370-5a02-a88d-4997b783748f")
+	)
+	(text "Capacitor cerâmico"
+		(exclude_from_sim no)
+		(at 58.42 99.822 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c3bcbf19-b20d-525a-b79b-3156c466f179")
+	)
+	(text "Borne de parafuso KF128 10 vias"
+		(exclude_from_sim no)
+		(at 190.5 110.871 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c9f31c85-ecd8-52eb-b38d-5ee9be1b20c3")
+	)
+	(text "J1"
+		(exclude_from_sim no)
+		(at 20.32 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ca456739-7e8d-54b5-ad41-0db046862238")
+	)
+	(text "J4"
+		(exclude_from_sim no)
+		(at 20.32 132.969 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cb29d020-01e2-5f79-b1e4-67a9067c1826")
+	)
+	(text "SB540"
+		(exclude_from_sim no)
+		(at 30.48 107.188 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cd3a537d-b1eb-52ed-8f7e-0a867668db36")
+	)
+	(text "R6"
+		(exclude_from_sim no)
+		(at 152.4 140.335 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d4baf919-91aa-5215-8f10-9e2f1a6b85b9")
+	)
+	(text "470 µF 35 V"
+		(exclude_from_sim no)
+		(at 30.48 88.773 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d4caf1cc-61da-5fb6-aa23-52bd5fd4a082")
+	)
+	(text "J5"
+		(exclude_from_sim no)
+		(at 20.32 136.652 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d52a05ad-767d-50c6-a564-a2ddbfd950c1")
+	)
+	(text "2 vias"
+		(exclude_from_sim no)
+		(at 162.56 92.456 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d8543f4a-20f0-5744-89a0-4a7bf3b56304")
+	)
+	(text "4 vias"
+		(exclude_from_sim no)
+		(at 30.48 136.652 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d8779118-1dac-5563-a9fd-89f5155866b7")
+	)
+	(text "Porta-fusível BLX-A 5x20 mm de PCI"
+		(exclude_from_sim no)
+		(at 58.42 118.237 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "de3660f6-26bf-511c-be8a-028c32614354")
+	)
+	(text "R3"
+		(exclude_from_sim no)
+		(at 152.4 129.286 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "df5efdf5-bc41-5217-9455-ddc01aa5723d")
+	)
+	(text "Capacitor eletrolítico Ø10 mm"
+		(exclude_from_sim no)
+		(at 58.42 88.773 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e3ae58e3-86cd-5668-884d-3ccadad41ff5")
+	)
+	(text "R4"
+		(exclude_from_sim no)
+		(at 152.4 132.969 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e3bdcfc2-8a28-516f-aed3-324f8e2c79b9")
+	)
+	(text "Capacitor cerâmico"
+		(exclude_from_sim no)
+		(at 58.42 96.139 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e477f6c6-9cea-5fcd-a2e8-791d35b7a879")
+	)
+	(text "Borne de parafuso KF301 2 vias"
+		(exclude_from_sim no)
+		(at 190.5 92.456 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e66e55f1-1955-5a95-a1a8-fda1fb5638ea")
+	)
+	(text "Resistor 1/4 W axial"
+		(exclude_from_sim no)
+		(at 190.5 129.286 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ecab3b28-5cf6-5492-80ad-46a6f93fc745")
+	)
+	(text "e dos lados esq./dir.; pull-downs,"
+		(exclude_from_sim no)
+		(at 134.62 52.324 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ed629767-5e17-5f53-b0a7-d153c5f3d93b")
+	)
+	(text "F1"
+		(exclude_from_sim no)
+		(at 20.32 110.871 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f040732d-f318-5f96-a0a4-453b987d5421")
+	)
+	(text "R2"
+		(exclude_from_sim no)
+		(at 152.4 125.603 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f0bd002a-0971-5335-85b1-000737b4114d")
+	)
+	(text "Concentra fusíveis, bornes de todas as ligações, filtro da Jetson, divisor da bateria, pull-downs e filtros dos INA240."
+		(exclude_from_sim no)
+		(at 20.32 29.21 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f133510d-f313-5c00-9093-49272832a0b9")
+	)
+	(text "J12"
+		(exclude_from_sim no)
+		(at 152.4 110.871 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f380415a-69c7-5e06-b41e-6f290ae05ad0")
+	)
+	(text "15 A"
+		(exclude_from_sim no)
+		(at 30.48 110.871 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f69506af-c4c7-549b-8050-5a081f3e2d7c")
+	)
+	(text "F4"
+		(exclude_from_sim no)
+		(at 20.32 118.237 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fc13e817-42a1-5674-bbda-d5b12cd7716e")
+	)
+	(text "Porta-fusível de lâmina ATO/ATC para PCI"
+		(exclude_from_sim no)
+		(at 58.42 110.871 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fd9dc213-89ea-57d7-ba1b-dc5a35e47e32")
+	)
+	(text "Valor"
+		(exclude_from_sim no)
+		(at 162.56 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "ff02ef77-e00b-5ef2-b6c4-2f0f8e592eb5")
+	)
+	(sheet
+		(at 25.4 40.64)
+		(size 76.2 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "6e83337e-be5c-5870-8f39-d83aee60b616")
+		(property "Sheetname" "2 · Potência e Jetson"
+			(at 25.4 39.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "potencia.kicad_sch"
+			(at 25.4 66.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "placa_unificadora"
+				(path "/6f81eca0-7cce-5c6a-a296-2efc7422d2d3"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 132.08 40.64)
+		(size 76.2 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "aaa6508f-4475-5132-9ea1-e074629cda14")
+		(property "Sheetname" "3 · Sinais (ESP32, MD10C, INA240)"
+			(at 132.08 39.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sinais.kicad_sch"
+			(at 132.08 66.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "placa_unificadora"
+				(path "/6f81eca0-7cce-5c6a-a296-2efc7422d2d3"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
