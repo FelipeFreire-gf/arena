@@ -1,0 +1,747 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "4a2e66d7-7b6b-58fe-a4f6-505d74ee69a9")
+	(paper "A4")
+	(title_block
+		(title "Robô 4WD — visão geral")
+		(date "2026-12-08")
+		(rev "2.6")
+		(company "FCTE – UnB · TCC Engenharia de Software")
+		(comment 1 "Autor: Felipe das Neves Freire")
+		(comment 2 "Robô 4WD autônomo — esquemático elétrico")
+	)
+	(lib_symbols)
+	(polyline
+		(pts
+			(xy 148.844 92.202) (xy 149.86 93.98) (xy 150.876 92.202)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "18951564-f93b-535c-84cb-808df4a58cdf")
+	)
+	(polyline
+		(pts
+			(xy 240.284 92.202) (xy 241.3 93.98) (xy 242.316 92.202)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "341dd23e-8733-5c13-b2de-40d7312c1b7f")
+	)
+	(polyline
+		(pts
+			(xy 201.422 52.324) (xy 203.2 53.34) (xy 201.422 54.356)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "58ceab8b-dbcf-538b-917b-737df1941678")
+	)
+	(polyline
+		(pts
+			(xy 58.42 71.12) (xy 58.42 107.95) (xy 116.84 107.95)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "5a597493-0cb3-5881-ac43-33e11d59c45c")
+	)
+	(polyline
+		(pts
+			(xy 115.062 52.324) (xy 116.84 53.34) (xy 115.062 54.356)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "79334034-de80-5575-8399-26a6f8f345bb")
+	)
+	(polyline
+		(pts
+			(xy 218.44 71.12) (xy 218.44 83.82) (xy 149.86 83.82) (xy 149.86 93.98)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "a8922629-f5bf-56e3-aef5-e6a4d6d59292")
+	)
+	(polyline
+		(pts
+			(xy 58.42 107.95) (xy 58.42 132.08) (xy 233.68 132.08) (xy 233.68 121.92)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "cfdf78eb-8b38-5513-bd1e-1b3e5b131a75")
+	)
+	(polyline
+		(pts
+			(xy 115.062 106.934) (xy 116.84 107.95) (xy 115.062 108.966)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "d0f55bc1-3c3c-5909-bbb1-d8f063160c14")
+	)
+	(polyline
+		(pts
+			(xy 232.664 123.698) (xy 233.68 121.92) (xy 234.696 123.698)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "fdf72e69-fc2e-55e9-88e7-fdd3d1115423")
+	)
+	(text "e divisor VBAT_SENSE"
+		(exclude_from_sim no)
+		(at 27.94 58.928 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "07b64cad-bfc9-530b-ac07-a6a8bee8df50")
+	)
+	(text "3 — Jetson e sensores  (jetson_sensores.kicad_sch)"
+		(exclude_from_sim no)
+		(at 20.32 153.543 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0983e470-9eb8-567c-9c3b-74b7d91f6d88")
+	)
+	(text "4 — ESP32  (esp32.kicad_sch)"
+		(exclude_from_sim no)
+		(at 20.32 157.226 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "09bd2205-5b86-5e9c-a454-dce3d2ef3969")
+	)
+	(text "5 V + serial"
+		(exclude_from_sim no)
+		(at 185.42 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "21876b2c-49f3-55bd-8e6d-d455bbf74c3c")
+	)
+	(text "RPLIDAR C1 e Astra Pro (USB)"
+		(exclude_from_sim no)
+		(at 119.38 58.928 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "229ee405-869c-51ce-8e91-a153497367ea")
+	)
+	(text "6 — Motores — lado direito  (motores_direito.kicad_sch)"
+		(exclude_from_sim no)
+		(at 20.32 164.592 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "22dc7115-bcad-502b-9841-ccdc4d42cf3d")
+	)
+	(text "SW1/SW3, carregador, medidor"
+		(exclude_from_sim no)
+		(at 27.94 54.864 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2c0951a5-5fda-5226-a963-782b14225e30")
+	)
+	(text "MD10C, INA240A1 e os 2"
+		(exclude_from_sim no)
+		(at 205.74 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3ba6cfca-a42c-5454-bb26-15fbc6164996")
+	)
+	(text "Ordem de ligação: SW1 (geral) → SW2 (Jetson) → SW3 (motores); desligar na ordem inversa."
+		(exclude_from_sim no)
+		(at 20.32 170.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3cd943ea-f94e-5f6e-bc6f-f0ef2a996008")
+	)
+	(text "esquerdo"
+		(exclude_from_sim no)
+		(at 119.38 109.728 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3ea6d418-40bf-563a-8138-8b53034e39ae")
+	)
+	(text "PWM, DIR / enc., I"
+		(exclude_from_sim no)
+		(at 243.84 82.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "56fd2288-bfdb-56ec-a483-80d5103e3328")
+	)
+	(text "Páginas"
+		(exclude_from_sim no)
+		(at 20.32 144.78 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "5d5bc616-fd43-53f7-8c4d-2941886a2c04")
+	)
+	(text "5 — Motores — lado esquerdo  (motores_esquerdo.kicad_sch)"
+		(exclude_from_sim no)
+		(at 20.32 160.909 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "69756d77-1ed1-51e1-a184-0155233006a3")
+	)
+	(text "Filtro LC simples de entrada, Jetson"
+		(exclude_from_sim no)
+		(at 119.38 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6be90be3-5bd5-541d-848a-07842aeeed75")
+	)
+	(text "Robô 4WD autônomo — visão geral do esquemático (rev 2.6)"
+		(exclude_from_sim no)
+		(at 20.32 22.86 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "813ec290-5609-5617-a5de-4dbf04b63b87")
+	)
+	(text "Bateria 12 V 9 Ah, F1, relés K1/K2,"
+		(exclude_from_sim no)
+		(at 27.94 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "83fc8659-c0c5-5435-9c0f-2d2b7fc78254")
+	)
+	(text "USB"
+		(exclude_from_sim no)
+		(at 189.23 52.07 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "857aa98c-57af-5859-8ad7-eca14db9bef3")
+	)
+	(text "VBUS"
+		(exclude_from_sim no)
+		(at 97.79 52.07 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "90bc3c55-0f44-504f-ba22-d3cbf239c41c")
+	)
+	(text "(SW2)"
+		(exclude_from_sim no)
+		(at 97.79 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9110a68f-1d23-5f7c-8b5f-d1c8da4ccdb4")
+	)
+	(text "ESP32-WROOM-32D DevKit,"
+		(exclude_from_sim no)
+		(at 205.74 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "91ce9a4b-eac5-5a43-a881-f0a48d85c93e")
+	)
+	(text "PWM, DIR ↓   encoders, corrente ↑"
+		(exclude_from_sim no)
+		(at 154.94 82.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a1e6ff4c-62ab-56a2-8774-5a8ff5aab05c")
+	)
+	(text "e PWR_FLAGs"
+		(exclude_from_sim no)
+		(at 205.74 58.928 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c5c856a2-e0ca-592f-8665-ac0d7cbe17ea")
+	)
+	(text "JGB37-520 do lado"
+		(exclude_from_sim no)
+		(at 119.38 105.664 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c9dc55c6-86a6-5b08-a178-aff07ce23347")
+	)
+	(text "2 — Alimentação  (alimentacao.kicad_sch)"
+		(exclude_from_sim no)
+		(at 20.32 149.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ca745964-0b05-5240-a108-37429a2efd83")
+	)
+	(text "Orin Nano, BNO055 (UART),"
+		(exclude_from_sim no)
+		(at 119.38 54.864 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e3387684-ebd6-5e51-a7b6-a7faa1d6f146")
+	)
+	(text "mapa de pinos, buzzer"
+		(exclude_from_sim no)
+		(at 205.74 54.864 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e3e0dc6d-ca2d-5c61-9eb8-53e5b110c5cb")
+	)
+	(text "MD10C, INA240A1 e os 2"
+		(exclude_from_sim no)
+		(at 119.38 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e460cfd8-0364-5c34-b404-47bd86dfc350")
+	)
+	(text "JGB37-520 do lado"
+		(exclude_from_sim no)
+		(at 205.74 105.664 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f058948b-9077-547c-97fb-dcc015b0d366")
+	)
+	(text "+BAT_MOT (K2)"
+		(exclude_from_sim no)
+		(at 60.96 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f2ad851d-1ecd-5890-81d6-1ce91c8bd3b0")
+	)
+	(text "Cada bloco abaixo é uma folha A4. Redes com o mesmo nome (rótulos e símbolos de alimentação) estão ligadas entre as folhas."
+		(exclude_from_sim no)
+		(at 20.32 29.21 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f2e81ca4-8f0a-5430-ab59-be6a5e90bd5c")
+	)
+	(text "direito"
+		(exclude_from_sim no)
+		(at 205.74 109.728 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fb76d63c-70c5-52f7-bb89-db9621969c22")
+	)
+	(polyline
+		(pts
+			(xy 241.3 71.12) (xy 241.3 93.98)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(uuid "c19857cb-ad1b-5b20-b4cf-5ac39e122d40")
+	)
+	(polyline
+		(pts
+			(xy 182.88 53.34) (xy 203.2 53.34)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(uuid "dd323ec9-ad67-5d92-96a9-bbf7002dfc1f")
+	)
+	(polyline
+		(pts
+			(xy 91.44 53.34) (xy 116.84 53.34)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(uuid "e1aec7d7-1c44-57dc-b748-aa66eb507dd6")
+	)
+	(sheet
+		(at 25.4 43.18)
+		(size 66.04 27.94)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "41548edf-3aa0-5b0d-b42f-b503feed670f")
+		(property "Sheetname" "2 · Alimentação"
+			(at 25.4 42.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "alimentacao.kicad_sch"
+			(at 25.4 71.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "robo4wd"
+				(path "/4a2e66d7-7b6b-58fe-a4f6-505d74ee69a9"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 203.2 93.98)
+		(size 60.96 27.94)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "687a8652-da97-5521-b791-3d7b8b006146")
+		(property "Sheetname" "6 · Motores — lado direito"
+			(at 203.2 93.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "motores_direito.kicad_sch"
+			(at 203.2 122.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "robo4wd"
+				(path "/4a2e66d7-7b6b-58fe-a4f6-505d74ee69a9"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 203.2 43.18)
+		(size 60.96 27.94)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "7ffd09a8-3b0c-5540-a721-f72c6f9760e6")
+		(property "Sheetname" "4 · ESP32"
+			(at 203.2 42.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "esp32.kicad_sch"
+			(at 203.2 71.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "robo4wd"
+				(path "/4a2e66d7-7b6b-58fe-a4f6-505d74ee69a9"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 116.84 93.98)
+		(size 66.04 27.94)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "ee198f72-8c68-547a-84c4-7284f1424ae3")
+		(property "Sheetname" "5 · Motores — lado esquerdo"
+			(at 116.84 93.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "motores_esquerdo.kicad_sch"
+			(at 116.84 122.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "robo4wd"
+				(path "/4a2e66d7-7b6b-58fe-a4f6-505d74ee69a9"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 116.84 43.18)
+		(size 66.04 27.94)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "f23f5420-563a-5f48-89f9-e91a47d4d0d1")
+		(property "Sheetname" "3 · Jetson e sensores"
+			(at 116.84 42.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.6 1.6)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "jetson_sensores.kicad_sch"
+			(at 116.84 71.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "robo4wd"
+				(path "/4a2e66d7-7b6b-58fe-a4f6-505d74ee69a9"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

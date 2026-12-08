@@ -1,0 +1,5 @@
+# Arquivos temporarios do KiCad e do editor
+~*.lck
+*-backups/
+fp-info-cache
+.history/

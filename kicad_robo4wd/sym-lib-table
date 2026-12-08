@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "tcc")(type "KiCad")(uri "${KIPRJMOD}/tcc.kicad_sym")(options "")(descr "Símbolos do robô 4WD do TCC"))
+)
