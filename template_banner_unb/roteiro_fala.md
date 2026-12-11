@@ -103,16 +103,22 @@ no fim de cada frame do `apresentacao.tex`.
 > por volta da roda é 4 × PPR × redução. A velocidade máxima teórica fica em
 > torno de 1,13 m/s.
 
-## 7. Motor CC e controle PI
+## 7. Motor CC, medição de corrente e controle PI
 
-> O modelo do motor tem uma parte elétrica e uma mecânica. O termo destacado
-> mostra que o torque é K_t vezes a corrente. Para a malha de corrente, a planta
-> é de primeira ordem, com constante de tempo de milissegundos, então a malha
-> precisa ser rápida.
+> A ideia central é que, no motor CC, o torque é proporcional à corrente.
+> Então controlar a corrente é controlar a força nas rodas. Para isso, a
+> corrente é medida por um resistor shunt e um amplificador dedicado, o INA240.
 >
-> O PI discreto está à direita. A parte integral zera o erro em regime, o
-> anti-windup para de integrar quando o PWM satura, e o arranjo usual é em
-> cascata: corrente por dentro, velocidade por fora.
+> O controlador é um PI: a parte proporcional reage ao erro, e a integral
+> elimina o erro que sobra em regime. É simples e fácil de sintonizar.
+>
+> Embaixo, o arranjo usual em motores, em cascata: a malha de corrente, rápida,
+> fica dentro da malha de velocidade, mais lenta.
+>
+> (Se a banca pedir o modelo: são as equações elétrica e mecânica do motor; a
+> malha de corrente é de primeira ordem, com constante de tempo de
+> milissegundos, e o PI tem anti-windup para não integrar com o PWM saturado.
+> Está no capítulo de fundamentação.)
 
 ## 8. ROS 2, SLAM e navegação *(pode pular)*
 

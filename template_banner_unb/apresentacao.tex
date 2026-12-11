@@ -237,6 +237,18 @@ Scale = MatchLowercase
   \end{minipage}%
 }
 
+% Bloco de mesma altura, para pôr ideias lado a lado: #1 título, #2 texto
+\newcommand{\Ideia}[2]{%
+  \begin{minipage}[t]{0.32\textwidth}
+    \vspace{0pt}
+    \begin{beamercolorbox}[wd=\linewidth,sep=1.5mm]{block title}
+      \usebeamerfont{block title}\strut#1
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=\linewidth,ht=14mm,sep=1.5mm,vmode]{block body}
+      \footnotesize #2
+    \end{beamercolorbox}
+  \end{minipage}}
+
 % Texto de abertura logo após o título (entre chaves viraria subtítulo)
 \newcommand{\Lead}[1]{\par\noindent\begin{minipage}{\linewidth}\small #1\end{minipage}\par}
 
@@ -458,44 +470,36 @@ Scale = MatchLowercase
 \end{frame}
 
 \begin{frame}{Motor CC, medição de corrente e controle PI}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.5\textwidth}
-      \begin{block}{Modelo do motor}
-        \footnotesize
-        Equações elétrica e mecânica~\cite{ogata2010}:
-        \[
-          v_a = R_a i_a + L_a \tfrac{di_a}{dt} + K_e \omega_m
-        \]
-        \[
-          J \tfrac{d\omega_m}{dt} = \underbrace{K_t\, i_a}_{\tau_m} - b\,\omega_m - \tau_L
-        \]
-        Malha de corrente: 1ª ordem, \(L_a/R_a\) de ms:
-        \(\;G_i(s) = \dfrac{1}{L_a s + R_a}\)
-      \end{block}
-    \end{column}
-    \begin{column}{0.47\textwidth}
-      \begin{block}{Controle PI discreto}
-        \footnotesize
-        \[
-          u[k] = K_p\, e[k] + K_i\, T_s \sum_{j=0}^{k} e[j]
-        \]
-        \begin{itemize}
-          \item Integral zera o erro em regime~\cite{astrom2006}.
-          \item \textit{Anti-windup}: não integra com o PWM saturado.
-          \item Usual: \textbf{cascata}, corrente (rápida) dentro da
-                velocidade (lenta).
-        \end{itemize}
-      \end{block}
-      \vspace{1mm}
-      {\scriptsize\color{UnBCinza}Corrente medida por \textit{shunt} e
-      amplificador: \(V_o = G_{amp} R_s\, i_a + V_{ref}\).\par}
-    \end{column}
-  \end{columns}
+  \Ideia{Motor CC}{O \textbf{torque} do motor é proporcional à
+    \textbf{corrente}: controlar a corrente é controlar a força nas
+    rodas~\cite{ogata2010}.}\hfill
+  \Ideia{Medição de corrente}{Um resistor \textit{shunt} em série com o motor
+    e um amplificador dedicado (INA240) entregam a corrente ao
+    microcontrolador.}\hfill
+  \Ideia{Controle PI}{O termo proporcional reage ao erro; o integral elimina o
+    erro que sobra em regime~\cite{astrom2006}. Simples de sintonizar.}
+  \vspace{4mm}
+
+  \centering
+  \begin{tikzpicture}[node distance=13mm]
+    \node[caixa] (vel) {Controle de\\velocidade};
+    \node[caixaverde,line width=1pt,right=of vel] (cor) {Controle PI\\de corrente};
+    \node[caixa,right=of cor] (mot) {Driver\\e motor};
+    \draw[seta] ($(vel.west)+(-15mm,0)$) -- node[rotulo,above]{velocidade\\desejada} (vel);
+    \draw[seta] (vel) -- node[rotulo,above]{corrente\\desejada} (cor);
+    \draw[seta] (cor) -- node[rotulo,above]{PWM} (mot);
+    \draw[seta] (mot.south) -- ++(0,-2.5mm) -| node[rotulo,pos=0.25,below]{corrente medida (malha rápida)} (cor.south);
+    \draw[seta] (mot.east) -- ++(4mm,0) |- ++(0,-12mm) -| node[rotulo,pos=0.25,below]{velocidade medida (malha lenta)} (vel.south);
+  \end{tikzpicture}
+  \vspace{1mm}
+
+  {\scriptsize\color{UnBCinza}Arranjo usual em motores: \textbf{cascata}, com a malha
+  de corrente (rápida) dentro da malha de velocidade (lenta).\par}
   \note{\begin{itemize}
-    \item Modelo: parte elétrica e mecânica. Termo destacado: torque \(= K_t \cdot i\).
-    \item Malha de corrente: 1ª ordem, constante de tempo de ms \(\Rightarrow\) malha rápida.
-    \item PI discreto: integral zera erro; \textit{anti-windup} para de integrar com PWM saturado.
-    \item Arranjo usual: cascata (corrente dentro, velocidade fora).
+    \item Ideia central: torque proporcional à corrente. Controlar corrente = controlar a força nas rodas.
+    \item A corrente é medida por um \textit{shunt} e um amplificador (INA240).
+    \item PI: proporcional reage ao erro; integral elimina o erro que sobra. Simples de sintonizar.
+    \item Diagrama: cascata. A malha de corrente, rápida, fica dentro da de velocidade, mais lenta.
   \end{itemize}}
 \end{frame}
 
