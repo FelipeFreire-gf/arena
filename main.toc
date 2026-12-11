@@ -1,68 +1,80 @@
 \changetocdepth {4}
 \babel@toc {brazil}{}\relax 
-\contentsline {chapter}{\chapternumberline {1}Introdução}{16}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Contextualização}{16}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Justificativa}{16}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Questões de pesquisa}{17}{section.1.3}%
-\contentsline {section}{\numberline {1.4}Objetivos}{17}{section.1.4}%
-\contentsline {subsection}{\numberline {1.4.1}Objetivo geral}{17}{subsection.1.4.1}%
-\contentsline {subsection}{\numberline {1.4.2}Objetivos específicos}{18}{subsection.1.4.2}%
-\contentsline {chapter}{\chapternumberline {2}Fundamentação Teórica}{19}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Cinemática de robôs móveis com rodas}{19}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Odometria e encoders em quadratura}{19}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Modelo do motor de corrente contínua}{20}{section.2.3}%
-\contentsline {section}{\numberline {2.4}Medição de corrente}{21}{section.2.4}%
-\contentsline {section}{\numberline {2.5}Controle PI}{21}{section.2.5}%
-\contentsline {section}{\numberline {2.6}Componentes de hardware}{22}{section.2.6}%
-\contentsline {subsection}{\numberline {2.6.1}Computador embarcado: NVIDIA Jetson Orin Nano}{22}{subsection.2.6.1}%
-\contentsline {subsection}{\numberline {2.6.2}Microcontrolador: ESP32}{23}{subsection.2.6.2}%
-\contentsline {subsection}{\numberline {2.6.3}Motorredutor com encoder}{25}{subsection.2.6.3}%
-\contentsline {subsection}{\numberline {2.6.4}Driver de motor: Cytron MD10C}{26}{subsection.2.6.4}%
-\contentsline {subsection}{\numberline {2.6.5}Amplificador de corrente: INA240}{27}{subsection.2.6.5}%
-\contentsline {subsection}{\numberline {2.6.6}Unidade de medição inercial: BNO055}{28}{subsection.2.6.6}%
-\contentsline {subsection}{\numberline {2.6.7}Sensor LiDAR: RPLIDAR C1}{29}{subsection.2.6.7}%
-\contentsline {subsection}{\numberline {2.6.8}Câmera de profundidade: Orbbec Astra Pro}{30}{subsection.2.6.8}%
-\contentsline {section}{\numberline {2.7}ROS 2}{30}{section.2.7}%
-\contentsline {section}{\numberline {2.8}Localização, mapeamento e navegação}{31}{section.2.8}%
-\contentsline {chapter}{\chapternumberline {3}Metodologia}{32}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Abordagem}{32}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Etapas do trabalho}{32}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Ferramentas}{33}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Procedimentos de ensaio}{33}{section.3.4}%
-\contentsline {section}{\numberline {3.5}Registro de dados}{34}{section.3.5}%
-\contentsline {section}{\numberline {3.6}Segurança}{34}{section.3.6}%
-\contentsline {chapter}{\chapternumberline {4}Proposta de Solução}{35}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Visão geral}{35}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Requisitos}{35}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Arquitetura de hardware}{36}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Computador embarcado: NVIDIA Jetson Orin Nano}{36}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.3.2}Microcontrolador de baixo nível}{36}{subsection.4.3.2}%
-\contentsline {subsection}{\numberline {4.3.3}Chassi, motores e encoders}{37}{subsection.4.3.3}%
-\contentsline {subsection}{\numberline {4.3.4}Drivers de motor}{37}{subsection.4.3.4}%
-\contentsline {subsection}{\numberline {4.3.5}Medição de corrente}{37}{subsection.4.3.5}%
-\contentsline {subsection}{\numberline {4.3.6}Unidade de medição inercial}{37}{subsection.4.3.6}%
-\contentsline {subsection}{\numberline {4.3.7}Sensor LiDAR}{38}{subsection.4.3.7}%
-\contentsline {subsection}{\numberline {4.3.8}Câmera de profundidade}{38}{subsection.4.3.8}%
-\contentsline {subsection}{\numberline {4.3.9}Alimentação}{38}{subsection.4.3.9}%
-\contentsline {subsection}{\numberline {4.3.10}Integração dos componentes}{38}{subsection.4.3.10}%
-\contentsline {section}{\numberline {4.4}Arquitetura de software}{39}{section.4.4}%
-\contentsline {subsection}{\numberline {4.4.1}Firmware do microcontrolador}{39}{subsection.4.4.1}%
-\contentsline {subsection}{\numberline {4.4.2}Nós do ROS 2 na Jetson}{39}{subsection.4.4.2}%
-\contentsline {section}{\numberline {4.5}Estratégia de controle}{40}{section.4.5}%
-\contentsline {section}{\numberline {4.6}Transferência para os robôs Pioneer}{40}{section.4.6}%
-\contentsline {chapter}{\chapternumberline {5}Resultados Parciais}{41}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Projeto mecânico}{41}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Validação dos componentes em bancada}{41}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Integração com o ROS 2}{41}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Próximos passos}{41}{section.5.4}%
+\contentsline {chapter}{\chapternumberline {1}Introdução}{17}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Contextualização}{17}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Justificativa}{17}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Questões de pesquisa}{18}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Objetivos}{18}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Objetivo geral}{18}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Objetivos específicos}{19}{subsection.1.4.2}%
+\contentsline {chapter}{\chapternumberline {2}Fundamentação Teórica}{20}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Cinemática de robôs móveis com rodas}{20}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Odometria e encoders em quadratura}{20}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Modelo do motor de corrente contínua}{21}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Medição de corrente}{22}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Controle PI}{22}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Componentes de hardware}{23}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Computador embarcado: NVIDIA Jetson Orin Nano}{23}{subsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.6.2}Microcontrolador: ESP32}{24}{subsection.2.6.2}%
+\contentsline {subsection}{\numberline {2.6.3}Motorredutor com encoder}{26}{subsection.2.6.3}%
+\contentsline {subsection}{\numberline {2.6.4}Driver de motor: Cytron MD10C}{27}{subsection.2.6.4}%
+\contentsline {subsection}{\numberline {2.6.5}Amplificador de corrente: INA240}{28}{subsection.2.6.5}%
+\contentsline {subsection}{\numberline {2.6.6}Unidade de medição inercial: BNO055}{29}{subsection.2.6.6}%
+\contentsline {subsection}{\numberline {2.6.7}Sensor LiDAR: RPLIDAR C1}{30}{subsection.2.6.7}%
+\contentsline {subsection}{\numberline {2.6.8}Câmera de profundidade: Orbbec Astra Pro}{31}{subsection.2.6.8}%
+\contentsline {section}{\numberline {2.7}ROS 2}{31}{section.2.7}%
+\contentsline {section}{\numberline {2.8}Localização, mapeamento e navegação}{32}{section.2.8}%
+\contentsline {chapter}{\chapternumberline {3}Metodologia}{33}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Abordagem}{33}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Etapas do trabalho}{33}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Priorização do backlog}{35}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Ferramentas}{36}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Procedimentos de ensaio}{36}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Registro de dados}{38}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Segurança}{39}{section.3.7}%
+\contentsline {chapter}{\chapternumberline {4}Proposta de Solução}{40}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Visão geral}{40}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Requisitos}{41}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Arquitetura de hardware}{42}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Computador embarcado: NVIDIA Jetson Orin Nano}{43}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Microcontrolador de baixo nível}{43}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Chassi, motores e encoders}{44}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.3.4}Drivers de motor}{44}{subsection.4.3.4}%
+\contentsline {subsection}{\numberline {4.3.5}Medição de corrente}{44}{subsection.4.3.5}%
+\contentsline {subsection}{\numberline {4.3.6}Unidade de medição inercial}{44}{subsection.4.3.6}%
+\contentsline {subsection}{\numberline {4.3.7}Sensor LiDAR}{44}{subsection.4.3.7}%
+\contentsline {subsection}{\numberline {4.3.8}Câmera de profundidade}{45}{subsection.4.3.8}%
+\contentsline {subsection}{\numberline {4.3.9}Alimentação}{45}{subsection.4.3.9}%
+\contentsline {subsection}{\numberline {4.3.10}Integração dos componentes}{45}{subsection.4.3.10}%
+\contentsline {section}{\numberline {4.4}Arquitetura de software}{45}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Firmware do microcontrolador}{46}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Nós do ROS 2 na Jetson}{46}{subsection.4.4.2}%
+\contentsline {section}{\numberline {4.5}Estratégia de controle}{47}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Transferência para os robôs Pioneer}{47}{section.4.6}%
+\contentsline {chapter}{\chapternumberline {5}Resultados Parciais}{48}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Projeto mecânico}{48}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Desenho de conjunto}{48}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Vistas e dimensões}{50}{subsection.5.1.2}%
+\contentsline {section}{\numberline {5.2}Projeto elétrico}{53}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Alimentação}{53}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Microcontrolador e sensores}{55}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Motores e medição de corrente}{57}{subsection.5.2.3}%
+\contentsline {section}{\numberline {5.3}Placa unificadora}{57}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Componentes}{65}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Bornes e ligações}{65}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Layout}{66}{subsection.5.3.3}%
+\contentsline {subsection}{\numberline {5.3.4}Projeto da placa descrito em código}{67}{subsection.5.3.4}%
+\contentsline {section}{\numberline {5.4}Montagem e validação em bancada}{68}{section.5.4}%
 \vspace {\cftbeforepartskip }
-\contentsline {chapter}{Refer\^encias}{42}{chapter*.20}%
+\contentsline {chapter}{Refer\^encias}{72}{chapter*.20}%
 \renewcommand *{\cftappendixname }{AP\^ENDICE \space }
-\contentsline {part}{Ap\^endices}{44}{section*.21}%
-\contentsline {appendix}{\chapternumberline {A}Primeiro Apêndice}{45}{appendix.A}%
-\contentsline {appendix}{\chapternumberline {B}Segundo Apêndice}{46}{appendix.B}%
+\contentsline {chapter}{Ap\^endices}{74}{section*.23}%
+\contentsline {appendix}{\chapternumberline {A}Repositório do projeto}{74}{appendix.A}%
+\contentsline {appendix}{\chapternumberline {B}Procedimento de operação do robô}{75}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Ligar e desligar}{75}{section.B.1}%
+\contentsline {section}{\numberline {B.2}Carga da bateria}{75}{section.B.2}%
+\contentsline {appendix}{\chapternumberline {C}Ligação dos motores e encoders}{77}{appendix.C}%
 \cftinsert {AAA}
 \renewcommand *{\cftappendixname }{ANEXO \space }
-\contentsline {part}{Anexos}{47}{section*.22}%
-\contentsline {appendix}{\chapternumberline {A}Primeiro Anexo}{48}{appendix.anexochapback.1}%
-\contentsline {appendix}{\chapternumberline {B}Segundo Anexo}{49}{appendix.anexochapback.2}%
+\contentsline {chapter}{Anexos}{78}{section*.26}%
+\contentsline {appendix}{\chapternumberline {A}Folha de dados do INA240}{78}{appendix.anexochapback.1}%

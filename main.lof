@@ -1,9 +1,30 @@
 \babel@toc {brazil}{}\relax 
-\contentsline {figure}{\numberline {2.1}{\ignorespaces Kit de desenvolvimento NVIDIA Jetson Orin Nano}}{22}{figure.2.1}%
-\contentsline {figure}{\numberline {2.2}{\ignorespaces Placa de desenvolvimento ESP32-DevKitC V4}}{23}{figure.2.2}%
-\contentsline {figure}{\numberline {2.3}{\ignorespaces Motorredutor JGB37-520 com encoder Hall: vistas e dimensões}}{25}{figure.2.3}%
-\contentsline {figure}{\numberline {2.4}{\ignorespaces Driver de motor Cytron MD10C}}{26}{figure.2.4}%
-\contentsline {figure}{\numberline {2.5}{\ignorespaces Amplificador de corrente INA240}}{27}{figure.2.5}%
-\contentsline {figure}{\numberline {2.6}{\ignorespaces Módulo com a IMU Bosch BNO055}}{28}{figure.2.6}%
-\contentsline {figure}{\numberline {2.7}{\ignorespaces Sensor LiDAR Slamtec RPLIDAR C1}}{29}{figure.2.7}%
-\contentsline {figure}{\numberline {2.8}{\ignorespaces Câmera de profundidade Orbbec Astra Pro}}{30}{figure.2.8}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Kit de desenvolvimento NVIDIA Jetson Orin Nano}}{23}{figure.2.1}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Placa de desenvolvimento ESP32-DevKitC V4}}{24}{figure.2.2}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Motorredutor JGB37-520 com encoder Hall: vistas e dimensões}}{26}{figure.2.3}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Driver de motor Cytron MD10C}}{27}{figure.2.4}%
+\contentsline {figure}{\numberline {2.5}{\ignorespaces Amplificador de corrente INA240}}{28}{figure.2.5}%
+\contentsline {figure}{\numberline {2.6}{\ignorespaces Módulo com a IMU Bosch BNO055}}{29}{figure.2.6}%
+\contentsline {figure}{\numberline {2.7}{\ignorespaces Sensor LiDAR Slamtec RPLIDAR C1}}{30}{figure.2.7}%
+\contentsline {figure}{\numberline {2.8}{\ignorespaces Câmera de profundidade Orbbec Astra Pro}}{31}{figure.2.8}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Arquitetura geral do ARENA}}{41}{figure.4.1}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Arquitetura de \textit {software} do ARENA}}{46}{figure.4.2}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Desenho de conjunto do ARENA, com a lista de peças (folha 1)}}{49}{figure.5.1}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Vistas externas do ARENA, com dimensões em mm (folha 2)}}{51}{figure.5.2}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Vistas internas do ARENA, sem a tampa, com dimensões em mm (folha 3)}}{52}{figure.5.3}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Esquemático elétrico, folha 1: visão geral}}{54}{figure.5.4}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Esquemático elétrico, folha 2: alimentação}}{56}{figure.5.5}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Esquemático elétrico, folha 3: Jetson e sensores}}{58}{figure.5.6}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Esquemático elétrico, folha 4: ESP32}}{59}{figure.5.7}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces Esquemático elétrico, folha 5: motores do lado esquerdo}}{60}{figure.5.8}%
+\contentsline {figure}{\numberline {5.9}{\ignorespaces Esquemático elétrico, folha 6: motores do lado direito}}{61}{figure.5.9}%
+\contentsline {figure}{\numberline {5.10}{\ignorespaces Placa unificadora, folha 1: visão geral e lista de materiais}}{62}{figure.5.10}%
+\contentsline {figure}{\numberline {5.11}{\ignorespaces Placa unificadora, folha 2: potência e Jetson}}{63}{figure.5.11}%
+\contentsline {figure}{\numberline {5.12}{\ignorespaces Placa unificadora, folha 3: sinais (ESP32, MD10C e INA240)}}{64}{figure.5.12}%
+\contentsline {figure}{\numberline {5.13}{\ignorespaces Placa unificadora no editor de placas do KiCad}}{67}{figure.5.13}%
+\contentsline {figure}{\numberline {5.14}{\ignorespaces Nível inferior do robô: bateria no compartimento central e módulos de relé nas laterais}}{68}{figure.5.14}%
+\contentsline {figure}{\numberline {5.15}{\ignorespaces Nível superior durante a montagem, com o robô na balança}}{69}{figure.5.15}%
+\contentsline {figure}{\numberline {5.16}{\ignorespaces Robô na bancada durante os ensaios, com os circuitos de teste em protoboard}}{70}{figure.5.16}%
+\contentsline {figure}{\numberline {A.1}{\ignorespaces Folha de dados do INA240: página inicial}}{79}{figure.anexochapback.1.1}%
+\contentsline {figure}{\numberline {A.2}{\ignorespaces Folha de dados do INA240: configuração dos pinos}}{80}{figure.anexochapback.1.2}%
+\contentsline {figure}{\numberline {A.3}{\ignorespaces Folha de dados do INA240: características elétricas}}{81}{figure.anexochapback.1.3}%

@@ -1,12 +1,33 @@
 \babel@toc {brazil}{}\relax 
-\contentsline {table}{\numberline {2.1}{\ignorespaces Características da Jetson Orin Nano}}{23}{table.2.1}%
-\contentsline {table}{\numberline {2.2}{\ignorespaces Características do ESP32}}{24}{table.2.2}%
-\contentsline {table}{\numberline {2.3}{\ignorespaces Características do motorredutor JGB37-520}}{25}{table.2.3}%
-\contentsline {table}{\numberline {2.4}{\ignorespaces Características do driver Cytron MD10C}}{26}{table.2.4}%
-\contentsline {table}{\numberline {2.5}{\ignorespaces Características do INA240}}{27}{table.2.5}%
-\contentsline {table}{\numberline {2.6}{\ignorespaces Características da IMU BNO055}}{28}{table.2.6}%
-\contentsline {table}{\numberline {2.7}{\ignorespaces Características do RPLIDAR C1}}{29}{table.2.7}%
-\contentsline {table}{\numberline {2.8}{\ignorespaces Características da Orbbec Astra Pro}}{30}{table.2.8}%
-\contentsline {table}{\numberline {4.1}{\ignorespaces Componentes de hardware do robô}}{36}{table.4.1}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Interfaces entre os componentes}}{38}{table.4.2}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Principais tópicos do sistema}}{39}{table.4.3}%
+\contentsline {table}{\numberline {2.1}{\ignorespaces Características da Jetson Orin Nano}}{24}{table.2.1}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Características do ESP32}}{25}{table.2.2}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces Características do motorredutor JGB37-520}}{26}{table.2.3}%
+\contentsline {table}{\numberline {2.4}{\ignorespaces Características do driver Cytron MD10C}}{27}{table.2.4}%
+\contentsline {table}{\numberline {2.5}{\ignorespaces Características do INA240}}{28}{table.2.5}%
+\contentsline {table}{\numberline {2.6}{\ignorespaces Características da IMU BNO055}}{29}{table.2.6}%
+\contentsline {table}{\numberline {2.7}{\ignorespaces Características do RPLIDAR C1}}{30}{table.2.7}%
+\contentsline {table}{\numberline {2.8}{\ignorespaces Características da Orbbec Astra Pro}}{31}{table.2.8}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Etapas da fase de concepção e preparação}}{34}{table.3.1}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Etapas da fase de implementação e validação}}{34}{table.3.2}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces \textit {Backlog} priorizado do ARENA, com o tipo de requisito (funcional ou de qualidade) e a prioridade MoSCoW}}{35}{table.3.3}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Ferramentas de software utilizadas no desenvolvimento do ARENA}}{36}{table.3.4}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Procedimentos de ensaio do ARENA}}{37}{table.3.5}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Métricas de avaliação do controle e da navegação}}{38}{table.3.6}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces Dados registrados nos ensaios e na navegação}}{38}{table.3.7}%
+\contentsline {table}{\numberline {3.8}{\ignorespaces Riscos e medidas de segurança adotadas nos ensaios}}{39}{table.3.8}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Requisitos funcionais do ARENA}}{42}{table.4.1}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Requisitos não funcionais do ARENA}}{42}{table.4.2}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Componentes de hardware do robô}}{43}{table.4.3}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Interfaces entre os componentes}}{45}{table.4.4}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Principais tópicos do sistema}}{47}{table.4.5}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces Peças do desenho de conjunto, agrupadas por função}}{50}{table.5.1}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Folhas do esquemático elétrico}}{53}{table.5.2}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Chaves e proteções do circuito de alimentação}}{55}{table.5.3}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Mapa de pinos do ESP32}}{55}{table.5.4}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Componentes da placa unificadora}}{65}{table.5.5}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Bornes da placa unificadora}}{66}{table.5.6}%
+\contentsline {table}{\numberline {5.7}{\ignorespaces Validação dos componentes em bancada}}{71}{table.5.7}%
+\contentsline {table}{\numberline {A.1}{\ignorespaces \textit {Branches} do repositório do ARENA}}{74}{table.A.1}%
+\contentsline {table}{\numberline {B.1}{\ignorespaces Ordem de ligação das chaves}}{75}{table.B.1}%
+\contentsline {table}{\numberline {B.2}{\ignorespaces Parâmetros de carga da bateria}}{76}{table.B.2}%
+\contentsline {table}{\numberline {C.1}{\ignorespaces Cores e ligações do cabo do JGB37-520}}{77}{table.C.1}%
