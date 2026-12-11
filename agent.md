@@ -25,9 +25,9 @@ O ARENA passou a ser a **plataforma intermediária da modernização dos robôs 
 | Item | Modelo / detalhe |
 |---|---|
 | Computador | Raspberry Pi 3 (1 GB), Raspberry Pi OS **Trixie 64-bit** (aarch64), Python 3.13, usuário `dasneves` |
-| Chassi | Kit 4WD, 20 cm de largura × 21 cm de comprimento |
+| Chassi | 270,4 mm (comprimento) × 207 mm (largura) × 181,2 mm (altura com tampa), conforme o desenho arena-TCC-001 |
 | Motores | 4× JGB37-520 12 V, 333 rpm, com encoder Hall em quadratura (11 PPR no eixo do motor) |
-| Rodas | 8 cm de diâmetro, por dentro do chassi |
+| Rodas | 65 mm de diâmetro, por fora da caixa do chassi |
 | Drivers | 2× Cytron **MD10C** R3 (PWM + DIR), um por lado, dois motores em paralelo em cada |
 | IMU | Bosch **BNO055**, em UART |
 | LiDAR | Slamtec **RPLIDAR C1**, adaptador CP210x, 460800 baud |
@@ -275,8 +275,8 @@ O HelMoRo tem sensores parecidos com os seus (LiDAR Slamtec, Astra Pro, BNO055, 
 
 | Medida | Valor | Situação |
 |---|---|---|
-| Chassi | 20 cm (largura) × 21 cm (comprimento) | ok |
-| Diâmetro da roda | 8 cm | ok |
+| Chassi | 270,4 mm (comprimento) × 207 mm (largura) | conforme o desenho |
+| Diâmetro da roda | 65 mm | conforme o desenho |
 | Rodas para fora do chassi | não (por enquanto) | ok |
 | Distância entre o centro da roda esquerda e o da direita | ? | **falta esclarecer** o valor de "11,5 cm": é entre esquerda e direita, ou entre frente e trás? |
 | Posição do LiDAR | ~centro do chassi (8 cm até a frente, 7,5 cm até trás; ~0,25 cm à frente do centro), 10 cm do chão, lado do cabo para trás | conferir no RViz se a frente está certa (talvez seja preciso girar 180°) |

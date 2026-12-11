@@ -1,7 +1,26 @@
 \begin{resumo}[Abstract]
  \begin{otherlanguage*}{english}
-   This is the english abstract.
+   This work presents the development of ARENA, a four-wheel-drive mobile
+   robot that serves as an intermediate platform for the modernization of
+   the laboratory's Pioneer robots. The goal is to build a reliable base,
+   with PI current control of the motors, ready for mapping and autonomous
+   navigation with ROS~2, and to validate the architecture planned for
+   those robots: low-level control on an ESP32 microcontroller and
+   high-level tasks on an NVIDIA Jetson Orin Nano embedded computer. The
+   work was carried out incrementally, with functional and non-functional
+   requirements defined with the advisors and prioritized with the MoSCoW
+   technique, so that each layer of the system is integrated only after
+   being validated on the bench. The results include the mechanical design
+   in Autodesk Fusion 360, with a 270.4~mm by 207~mm robot and the battery
+   on the lower level; the hierarchical electrical schematic in KiCad, with
+   power distribution through relays and fuses, the Jetson input filter
+   and current sensing on each side with the INA240 amplifier; and a
+   unifying board that gathers all the robot's connections, whose design
+   is generated and automatically checked by Python scripts. Bench tests
+   validated the LiDAR, the depth camera and the motor drive, and revealed
+   the power and processing limits of the first version, based on a
+   Raspberry Pi 3, which led to the adoption of the Jetson.
 
-   \keywords{Latex; abnTeX; Text editing.}
+   \keywords{Mobile robotics. ROS 2. Autonomous navigation. PI current control. Embedded systems.}
  \end{otherlanguage*}
 \end{resumo}

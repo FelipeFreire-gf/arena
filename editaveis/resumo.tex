@@ -1,14 +1,25 @@
 \begin{resumo}
- O resumo deve ressaltar o objetivo, o método, os resultados e as conclusões 
- do documento. A ordem e a extensão
- destes itens dependem do tipo de resumo (informativo ou indicativo) e do
- tratamento que cada item recebe no documento original. O resumo deve ser
- precedido da referência do documento, com exceção do resumo inserido no
- próprio documento. (\ldots) As palavras-chave devem figurar logo abaixo do
- resumo, antecedidas da expressão Palavras-chave:, separadas entre si por
- ponto e finalizadas também por ponto. O texto pode conter no mínimo 150 e 
- no máximo 500 palavras, é aconselhável que sejam utilizadas 200 palavras. 
- E não se separa o texto do resumo em parágrafos.
+ Este trabalho apresenta o desenvolvimento do ARENA, um robô móvel de
+ tração nas quatro rodas que serve de plataforma intermediária para a
+ modernização dos robôs Pioneer do laboratório. O objetivo é construir uma
+ base confiável, com controle PI de corrente nos motores, pronta para o
+ mapeamento e a navegação autônoma com ROS~2, e validar a arquitetura
+ prevista para esses robôs: o controle de baixo nível em um
+ microcontrolador ESP32 e as tarefas de alto nível em um computador
+ embarcado NVIDIA Jetson Orin Nano. O trabalho foi conduzido de forma
+ incremental, com requisitos funcionais e não funcionais definidos com os
+ orientadores e priorizados pela técnica MoSCoW, de modo que cada camada
+ do sistema só é integrada depois de validada em bancada. Como resultados,
+ foram obtidos o projeto mecânico no Autodesk Fusion 360, com o robô de
+ 270,4~mm por 207~mm e a bateria no nível inferior; o esquemático elétrico
+ hierárquico no KiCad, com a distribuição de energia por relés e
+ fusíveis, o filtro de entrada da Jetson e a medição de corrente de cada
+ lado com o amplificador INA240; e uma placa unificadora que concentra as
+ ligações do robô, cujo projeto é gerado e verificado automaticamente por
+ \textit{scripts} em Python. Os ensaios de bancada validaram o LiDAR, a
+ câmera de profundidade e o acionamento dos motores, e mostraram o limite
+ de alimentação e de processamento da primeira versão, baseada em um
+ Raspberry Pi 3, o que motivou a adoção da Jetson.
 
- \palavraschave{Latex; abnTeX; Editoração de texto.}
+ \palavraschave{Robótica móvel. ROS 2. Navegação autônoma. Controle PI de corrente. Sistemas embarcados.}
 \end{resumo}

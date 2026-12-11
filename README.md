@@ -1,7 +1,7 @@
 # ARENA — texto do TCC (LaTeX)
 
-Texto do Trabalho de Conclusão de Curso **"ARENA: plataforma robótica móvel
-com controle PI de corrente para navegação autônoma em ROS 2"**, de Felipe das
+Texto do Trabalho de Conclusão de Curso **"ARENA: desenvolvimento de um robô 4WD
+com controle PI para navegação autônoma"**, de Felipe das
 Neves Freire (Engenharia de Software, UnB/FCTE), escrito com a classe
 [abnTeX2](https://www.abntex.net.br/) a partir do template da FGA.
 
