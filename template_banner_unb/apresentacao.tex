@@ -1,0 +1,422 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compilacao: xelatex apresentacao; bibtex apresentacao;
+%            xelatex apresentacao; xelatex apresentacao.
+% Template independente, inspirado nas diretrizes da UnB; nao e tema oficial.
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{template-unb}{Use XeLaTeX ou LuaLaTeX}{As fontes oficiais requerem fontspec.}
+\fi
+\usepackage{fontspec}
+\usepackage[brazilian]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{listings}
+\usefonttheme{professionalfonts}
+
+
+% =========================================================
+% FONTES OFICIAIS
+% Compilar com XeLaTeX.
+% Os nomes abaixo correspondem aos arquivos informados.
+% =========================================================
+
+\setsansfont{UnB Pro}[
+Path = fontes/,
+Extension = .otf,
+UprightFont = {UnB Pro_Regular},
+BoldFont = {UnB Pro_Bold},
+ItalicFont = {UnB Pro_Italic},
+BoldItalicFont = {UnB Pro_Bold Italic}
+]
+
+% # Se preferir usar UnB Office no corpo da apresentação, substitua apenas o comando \setsansfont acima por:
+
+% \setsansfont{UnB Office}[
+% Path = fontes/,
+% Extension = .ttf,
+% UprightFont = {UnB-Office_Regular},
+% BoldFont = {UnB-Office_Bold},
+% ItalicFont = {UnB-Office_Italic},
+% BoldItalicFont = {UnB-Office_Bold-Italic}
+% ]
+
+\renewcommand{\familydefault}{\sfdefault}
+
+% Código-fonte: não solicitar negrito evita o aviso de
+% ausência da variante bold de Latin Modern Mono.
+\setmonofont{Latin Modern Mono}[
+Scale = MatchLowercase
+]
+
+% As familias UnB nao fornecem fonte matematica completa.
+% A matematica permanece na fonte padrao do LaTeX (nao e uma fonte UnB).
+
+% CORES DO GUIA: RGB da paleta para monitores, nao conversao aritmetica CMYK.
+\definecolor{UnBAzul}{RGB}{0,58,122}
+\definecolor{UnBVerde}{RGB}{0,130,46}
+\definecolor{UnBAzulMedio}{RGB}{0,104,180}
+\definecolor{UnBVerdeEscuro}{RGB}{0,90,28}
+\definecolor{UnBPreto}{RGB}{29,29,29}
+\definecolor{UnBCinza}{RGB}{93,93,93}
+\definecolor{UnBCinzaClaro}{RGB}{238,238,238}
+\definecolor{UnBCinzaFundo}{RGB}{246,246,246}
+% Valores Web Safe tambem documentados no guia, mas nao usados no tema:
+\definecolor{UnBAzulWebSafe}{HTML}{003366}
+\definecolor{UnBVerdeWebSafe}{HTML}{006633}
+% Referencias de impressao: Azul Pantone 654, C100 M65 Y0 K35;
+% Verde Pantone 348, C100 M0 Y100 K20. O EPS original nao e recolorido.
+
+\usetheme{default}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamercolor{normal text}{fg=UnBPreto,bg=white}
+\setbeamercolor{structure}{fg=UnBAzul}
+\setbeamercolor{title}{fg=UnBAzul}
+\setbeamercolor{subtitle}{fg=UnBCinza}
+\setbeamercolor{frametitle}{fg=UnBAzul,bg=white}
+\setbeamercolor{headline}{fg=UnBCinza,bg=white}
+\setbeamercolor{footline}{fg=UnBCinza,bg=white}
+\setbeamercolor{block title}{fg=white,bg=UnBAzul}
+\setbeamercolor{block body}{fg=UnBPreto,bg=UnBCinzaFundo}
+\setbeamercolor{block title example}{fg=white,bg=UnBVerdeEscuro}
+\setbeamercolor{block body example}{fg=UnBPreto,bg=UnBCinzaFundo}
+\setbeamercolor{block title alerted}{fg=white,bg=UnBCinza}
+\setbeamercolor{block body alerted}{fg=UnBPreto,bg=UnBCinzaClaro}
+\setbeamercolor{alerted text}{fg=UnBVerdeEscuro}
+\setbeamercolor{section in toc}{fg=UnBAzul}
+\setbeamercolor{bibliography entry author}{fg=UnBPreto}
+\setbeamercolor{bibliography entry title}{fg=UnBAzul}
+\setbeamercolor{bibliography entry location}{fg=UnBPreto}
+\setbeamercolor{bibliography entry note}{fg=UnBCinza}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{footline}{size=\tiny}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\small\raisebox{0.15ex}{\(\blacktriangleright\)}}
+\setbeamertemplate{itemize subitem}{\scriptsize\(\bullet\)}
+\setbeamertemplate{blocks}[default]
+\setbeamertemplate{bibliography item}{\insertbiblabel}
+\hypersetup{colorlinks=true,linkcolor=UnBAzul,urlcolor=UnBAzulMedio,citecolor=UnBVerdeEscuro}
+
+% =========================================================
+% MARCAS: usar os EPS originais com XeLaTeX.
+% =========================================================
+
+\newsavebox{\CaixaMarca}
+\newlength{\ProtecaoMarca}
+
+% #1 = nome do arquivo, sem extensão
+% #2 = largura máxima
+% #3 = altura máxima
+\newcommand{\MarcaUnB}[3]{%
+	\begingroup
+	\sbox{\CaixaMarca}{%
+		\includegraphics[
+		width=#2,
+		height=#3,
+		keepaspectratio
+		]{fig/#1.eps}%
+	}%
+	
+	% Margem conservadora de proteção.
+	\setlength{\ProtecaoMarca}{%
+		\dimexpr\ht\CaixaMarca+\dp\CaixaMarca\relax
+	}%
+	\setlength{\ProtecaoMarca}{0.33334\ProtecaoMarca}%
+	
+	\setlength{\fboxsep}{\ProtecaoMarca}%
+	\colorbox{white}{\usebox{\CaixaMarca}}%
+	\endgroup
+}
+
+% DADOS EDITAVEIS
+\title[IA e processamento de sinais]{Inteligência artificial e processamento de sinais}
+\subtitle{Template de apresentações acadêmicas}
+\author[F. A. Soares]{Fabiano Araujo Soares}
+\institute[UnB]{Universidade de Brasília\\Faculdade de Ciências e Tecnologia em Engenharia}
+
+\date{\today}
+\newcommand{\UnidadeCurta}{Engenharia Eletrônica}
+% \newcommand{\UnidadeCurta}{Engenharia de Software}
+
+% =========================================================
+% CABEÇALHO
+% =========================================================
+\setbeamertemplate{headline}{%
+	\begin{beamercolorbox}[
+		wd=\paperwidth,
+		ht=16mm,
+		dp=1mm
+		]{headline}
+		\hbox to \paperwidth{%
+			\hspace{7mm}%
+			\raisebox{4mm}{%
+				\scriptsize\UnidadeCurta
+			}%
+			\hfill
+			\MarcaUnB{as_bas_cor}{35mm}{7mm}%
+			\hspace{7mm}%
+		}%
+	\end{beamercolorbox}%
+}
+
+% CAPA: assinatura completa, preservando a composicao original do EPS.
+\setbeamertemplate{title page}{%
+	\vspace*{1mm}
+	
+	\noindent
+	\MarcaUnB{as_comp_cor}{88mm}{8mm}
+	\par
+	
+	\vspace{5mm}
+	
+	{%
+		\raggedright
+		\usebeamerfont{title}%
+		\usebeamercolor[fg]{title}%
+		\inserttitle\par
+	}
+	
+	\vspace{2mm}
+	
+	{%
+		\raggedright
+		\usebeamerfont{subtitle}%
+		\usebeamercolor[fg]{subtitle}%
+		\insertsubtitle\par
+	}
+	
+	\vspace{3mm}
+	
+	{\color{UnBVerde}\rule{25mm}{1pt}\par}
+	
+	\vspace{3mm}
+	
+	{\normalsize\insertauthor\par}
+	
+	\vspace{1mm}
+	
+	{\small\insertinstitute\par}
+	
+	\vspace{4mm}
+	
+	{%
+		\small
+		\color{UnBCinza}
+		Brasília -- DF\hfill\insertdate\par
+	}
+}
+
+% CODIGO: exemplo ASCII para maxima compatibilidade com listings.
+\lstset{language=Python,basicstyle=\ttfamily\scriptsize,
+  commentstyle=\color{UnBVerdeEscuro},
+  stringstyle=\color{UnBAzulMedio},backgroundcolor=\color{UnBCinzaFundo},
+  frame=single,rulecolor=\color{UnBCinzaClaro},showstringspaces=false,
+  breaklines=true,columns=fullflexible,keepspaces=true,tabsize=4}
+
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Roteiro}
+  \tableofcontents
+\end{frame}
+
+\section{Introdução}
+\begin{frame}{Objetivos da apresentação}
+  \begin{itemize}
+    \item Apresentar um modelo reutilizável para aulas e seminários.
+    \item Demonstrar texto, equações, tabelas, diagramas e código.
+    \item Empregar citações numéricas com referências geradas por BibTeX.
+  \end{itemize}
+  \vspace{2mm}
+  \begin{block}{Exemplo de citação}
+    Uma referência para reconhecimento de padrões é o livro de
+    Bishop~\cite{bishop2006pattern}.
+  \end{block}
+\end{frame}
+
+
+\begin{frame}{Organização do conteúdo em duas colunas}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Conceitos}
+        \begin{itemize}
+          \item Representação dos dados.
+          \item Modelos e parâmetros.
+          \item Treinamento e avaliação.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Aplicação didática}
+        Organize a exposição em problema, método e avaliação.
+        Use o verde para destaques pontuais, mantendo o azul
+        como cor principal.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{2mm}
+  Leitura complementar: aprendizagem profunda~\cite{goodfellow2016deep}.
+\end{frame}
+
+\section{Exemplos técnicos}
+\begin{frame}{Equações e notação matemática}
+  \begin{block}{Exemplo: ajuste de um modelo por erro quadrático}
+    \[
+      \widehat{\boldsymbol{\theta}} =
+      \underset{\boldsymbol{\theta}}{\operatorname{arg\,min}}\;
+      \frac{1}{N}\sum_{i=1}^{N}
+      \left(y_i-f_{\boldsymbol{\theta}}(\mathbf{x}_i)\right)^2 .
+    \]
+  \end{block}
+  \begin{itemize}
+    \item \(\mathbf{x}_i\): vetor de entrada; \(y_i\): resposta desejada.
+    \item \(f_{\boldsymbol{\theta}}\): modelo parametrizado por \(\boldsymbol{\theta}\).
+    \item \(N\): quantidade de exemplos utilizados no ajuste.
+  \end{itemize}
+  {\small Contexto de estudo: reconhecimento de padrões~\cite{bishop2006pattern}.}
+\end{frame}
+
+\begin{frame}{Diagrama vetorial criado com TikZ}
+  \centering
+  \begin{tikzpicture}[
+    etapa/.style={draw=UnBAzul,fill=UnBCinzaFundo,rounded corners=1mm,
+      minimum width=28mm,minimum height=12mm,align=center,font=\small},
+    conexao/.style={-{Latex[length=2mm]},thick,UnBVerdeEscuro},
+    node distance=6mm]
+    \node[etapa] (dados) {Sinal\\de entrada};
+    \node[etapa,right=of dados] (prep) {Pré-\\processamento};
+    \node[etapa,right=of prep] (modelo) {Modelo\\de IA};
+    \node[etapa,right=of modelo] (saida) {Saída e\\avaliação};
+    \draw[conexao] (dados) -- (prep);
+    \draw[conexao] (prep) -- (modelo);
+    \draw[conexao] (modelo) -- (saida);
+  \end{tikzpicture}
+  \vspace{5mm}
+  \begin{exampleblock}{Uso em aulas}
+    Substitua os rótulos e acrescente as etapas do seu problema.
+    O diagrama não depende de imagens externas.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Inclusão de Figuras}
+	
+	\begin{figure}
+		\centering
+		
+		\includegraphics[
+		width=0.85\textwidth,
+		height=0.55\textheight,
+		keepaspectratio
+		]{fig/minha-figura.jpg}
+		
+		\caption{Descrição da figura apresentada.}
+		\label{fig:minha-figura}
+	\end{figure}
+	
+\end{frame}
+
+\begin{frame}{Tabela de resultados ilustrativos}
+  \centering
+  \begin{tabular}{lcc}
+    \toprule
+    {\color{UnBAzul}\bfseries Modelo} &
+    {\color{UnBAzul}\bfseries Acurácia (\%)} &
+    {\color{UnBAzul}\bfseries Tempo (ms)}\\
+    \midrule
+    Referência linear & 82,4 & 1,2\\
+    Rede compacta & 89,7 & 3,5\\
+    Rede profunda & 92,1 & 8,4\\
+    \bottomrule
+  \end{tabular}
+  \vspace{4mm}
+  \begin{alertblock}{Atenção}
+    Valores fictícios, usados somente para demonstrar a formatação.
+    Eles não representam resultados experimentais.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}[fragile]{Código de exemplo}
+\begin{lstlisting}
+import torch
+from torch import nn
+
+model = nn.Sequential(
+    nn.Linear(32, 64),
+    nn.ReLU(),
+    nn.Linear(64, 4),
+)
+x = torch.randn(8, 32)
+logits = model(x)
+print(logits.shape)  # torch.Size([8, 4])
+\end{lstlisting}
+  \vspace{1mm}
+  {\small Exemplo de composição visual de código, sem execução no \LaTeX.}
+\end{frame}
+
+\section{Identidade e bibliografia}
+\begin{frame}{Identidade visual utilizada neste template}
+	
+	\begin{itemize}
+		\item Assinaturas vetoriais originais:
+		completa na capa e básica horizontal no cabeçalho.
+		
+		\item Fundo branco e área livre de proteção
+		ao redor da marca.
+		
+		\item Azul e verde conforme a paleta RGB
+		do guia prático.
+		
+		\item Fonte institucional UnB Pro.
+	\end{itemize}
+	
+	\vspace{2mm}
+	
+	{\small
+		Orientações institucionais:
+		\cite{unbmarca,unbfontes}.
+	}
+	
+\end{frame}
+
+\begin{frame}{Citações numéricas no texto}
+  \begin{itemize}
+    \item Uma obra: Bishop~\cite{bishop2006pattern}.
+    \item Duas obras: \cite{bishop2006pattern,goodfellow2016deep}.
+    \item Outra referência: Sutton e Barto~\cite{sutton2018reinforcement}.
+  \end{itemize}
+  \begin{block}{Separação entre dados e estilo}
+    O arquivo \texttt{referencias.bib} armazena os dados.
+    O estilo \texttt{abntex2-num} determina a formatação da lista
+    e a numeração das referências.
+  \end{block}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Referências}
+  \footnotesize
+  \setlength{\emergencystretch}{2em}
+  \bibliographystyle{abntex2-num}
+  \bibliography{referencias}
+\end{frame}
+
+\begin{frame}{Síntese}
+  \begin{block}{Estrutura pronta para reutilização}
+    Edite os dados da capa e substitua estes exemplos pelo conteúdo
+    da aula, seminário ou apresentação de pesquisa.
+  \end{block}
+  \vspace{3mm}
+  \centering
+  {\large\color{UnBAzul}Obrigado pela atenção.}
+\end{frame}
+
+\end{document}

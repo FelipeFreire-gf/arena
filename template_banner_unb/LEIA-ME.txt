@@ -1,0 +1,102 @@
+TEMPLATE BEAMER UnB — LEIA-ME
+Atualizado em 20/11/2026
+
+Modelo independente, não homologado oficialmente pela UnB.
+Formato: 16:9, fonte-base de 10 pt, idioma português brasileiro.
+
+1. ARQUIVOS E PASTAS
+
+Mantenha na mesma pasta:
+  apresentacao.tex       Tema e slides de exemplo.
+  referencias.bib       Base bibliográfica.
+  fig/                  Marcas vetoriais originais:
+    as_bas_cor.eps        Cabeçalho.
+    as_comp_cor.eps       Capa.
+    as_vert_cor.eps       Opcional; não usado por padrão.
+  fontes/               Fontes oficiais com os nomes abaixo:
+    UnB Pro_Regular.otf
+    UnB Pro_Bold.otf
+    UnB Pro_Italic.otf
+    UnB Pro_Bold Italic.otf
+
+A configuração atual carrega UnB Pro diretamente de fontes/.
+Não há seleção automática de fontes substitutas. Os estilos Light e Black
+podem permanecer na pasta, mas não são utilizados pela configuração atual.
+A alternativa UnB Office está comentada no preâmbulo. Para ativá-la,
+substitua a configuração UnB Pro pela configuração Office e mantenha:
+  UnB-Office_Regular.ttf
+  UnB-Office_Bold.ttf
+  UnB-Office_Italic.ttf
+  UnB-Office_Bold-Italic.ttf
+
+2. REQUISITOS E COMPILAÇÃO
+
+Use XeLaTeX + BibTeX em MiKTeX ou TeX Live, com os pacotes usados no
+preâmbulo: beamer, iftex, fontspec, babel (português), graphicx, booktabs,
+amsmath, amssymb, tikz e listings. Instale também abntex2, que fornece
+abntex2-num.bst. Não use pdfLaTeX nem Biber neste projeto.
+
+As marcas são chamadas diretamente como EPS. A conversão interna depende
+do suporte do driver do XeLaTeX/Ghostscript no ambiente. Não é necessário
+executar pdfcrop ou converter manualmente os EPS para PDF. Os PDFs das
+marcas, caso existam, não são utilizados pela macro atual.
+
+Execute na pasta que contém apresentacao.tex:
+  xelatex -interaction=nonstopmode -halt-on-error apresentacao.tex
+  bibtex apresentacao
+  xelatex -interaction=nonstopmode -halt-on-error apresentacao.tex
+  xelatex -interaction=nonstopmode -halt-on-error apresentacao.tex
+
+No editor, selecione XeLaTeX como compilador e BibTeX para a bibliografia.
+
+3. PERSONALIZAÇÃO
+
+Edite no preâmbulo:
+  \title, \subtitle, \author, \institute, \date e \UnidadeCurta.
+Os argumentos opcionais entre colchetes definem as formas abreviadas.
+Substitua os frames de exemplo pelo seu conteúdo. Mantenha [fragile]
+nos frames que contêm lstlisting. Os números da tabela são fictícios.
+
+Marcas — chamadas atuais:
+  Cabeçalho: \MarcaUnB{as_bas_cor}{35mm}{7mm}
+  Capa:      \MarcaUnB{as_comp_cor}{88mm}{8mm}
+
+Os dois últimos argumentos são largura e altura MÁXIMAS; a proporção é
+preservada. Para diminuir a marca, reduza esses limites. O cabeçalho reserva
+ht=16mm e dp=1mm; ajuste esses valores somente se precisar alterar o espaço
+vertical. Preserve a margem de proteção acrescentada pela macro.
+
+Cores principais do tema:
+  Azul UnB:  RGB 0,58,122.
+  Verde UnB: RGB 0,130,46.
+As cores Web Safe também estão definidas, mas não são o padrão do tema.
+Os EPS mantêm suas cores originais. Código usa Latin Modern Mono;
+equações mantêm as fontes matemáticas padrão do LaTeX.
+
+4. BIBLIOGRAFIA
+
+Cadastre as referências em referencias.bib e cite com:
+  \cite{bishop2006pattern}
+  \cite{bishop2006pattern,goodfellow2016deep}
+
+A lista é gerada por:
+  \bibliographystyle{abntex2-num}
+  \bibliography{referencias}
+
+As citações são numéricas e a lista usa o estilo ABNT clássico do abnTeX2.
+O .bib armazena os dados; o estilo define sua apresentação. Para exigências
+normativas específicas, confira a saída. Não misture este fluxo com biblatex.
+
+5. PROBLEMAS COMUNS
+
+- Fonte não encontrada: confira os nomes, espaços, extensões e a pasta fontes/.
+- Erro ao converter EPS: confira o Ghostscript/configuração do MiKTeX.
+- abntex2-num.bst ausente: instale o pacote abntex2.
+- Citações indefinidas: execute BibTeX e depois XeLaTeX duas vezes.
+- .nav/.toc ausentes na primeira passagem: recompile após concluir sem erros.
+- Auxiliares inconsistentes: limpe .aux, .nav, .snm, .toc, .out e .vrb e recompile.
+
+
+Referências institucionais:
+  https://marca.unb.br/index.php
+  https://marca.unb.br/fontesunb.php
