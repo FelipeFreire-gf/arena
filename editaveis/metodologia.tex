@@ -21,113 +21,368 @@ inicialmente por uma fonte de bancada, para que os problemas de bateria
 não se misturem aos problemas de controle no início do desenvolvimento.
 
 \section{Etapas do trabalho}
+\label{sec:etapas}
 
-\begin{enumerate}
-	\item \textbf{Levantamento de requisitos} com os orientadores, a
-	partir das necessidades da modernização dos robôs Pioneer: controle
-	dos motores, segurança e integração com o computador embarcado;
-	\item \textbf{Projeto mecânico e elétrico}: modelagem do robô em CAD,
-	com a posição de cada componente, e desenho do esquemático elétrico;
-	\item \textbf{Validação dos componentes em bancada}: motores, encoders,
-	LiDAR e câmera, cada um testado isoladamente, com programas próprios;
-	\item \textbf{Firmware de baixo nível}: acionamento dos drivers,
-	leitura dos encoders e da corrente, controlador PI de corrente e
-	proteção contra sobrecorrente no microcontrolador;
-	\item \textbf{Integração com o ROS~2}: comunicação entre o
-	microcontrolador e o computador embarcado, odometria, IMU e LiDAR;
-	\item \textbf{Sintonia do controle}: ajuste das malhas de corrente e
-	da conversão dos comandos de velocidade em referências de corrente;
-	\item \textbf{Mapeamento e navegação}: construção do mapa e navegação
-	autônoma até um ponto do mapa;
-	\item \textbf{Documentação}: registro dos procedimentos, do código e
-	dos dados, para a transferência da arquitetura aos robôs Pioneer.
-\end{enumerate}
+O desenvolvimento do ARENA foi dividido em duas fases. A primeira, de
+concepção e preparação, reúne o levantamento de requisitos, o projeto
+mecânico e elétrico do robô e a validação de cada componente em
+bancada; seu resultado é um conjunto de peças conhecidas e testadas,
+sobre o qual o controle pode ser construído. A segunda, de implementação
+e validação, reúne o firmware de baixo nível, a integração com o ROS~2,
+a sintonia do controle e a navegação autônoma, e termina com a
+documentação necessária para levar a arquitetura aos robôs Pioneer.
+
+As etapas de cada fase seguem a ordem das camadas do sistema: uma etapa
+só começa quando a anterior foi validada, de modo que cada falha possa
+ser atribuída a uma única camada. As Tabelas~\ref{tab:etapas-concepcao}
+e~\ref{tab:etapas-implementacao} descrevem as etapas das duas fases e o
+objetivo principal de cada uma.
+
+\begin{table}[H]
+	\centering
+	\caption{Etapas da fase de concepção e preparação}
+	\label{tab:etapas-concepcao}
+	\small
+	\begin{tabular}{L{3.3cm} L{6.2cm} L{5.2cm}}
+		\cabecalhotabela \textbf{Etapa} & \textbf{Descrição} &
+		\textbf{Objetivo principal} \\ \fimcabecalhotabela
+		Levantamento de requisitos &
+		Reuniões com os orientadores, a partir das necessidades da
+		modernização dos robôs Pioneer: controle dos motores, segurança e
+		integração com o computador embarcado &
+		Definir o escopo do trabalho e os critérios para a escolha dos
+		componentes e da estratégia de controle \\ \midrule
+		Projeto mecânico &
+		Modelagem do robô em CAD, com a posição de cada componente sobre o
+		chassi &
+		Garantir que os componentes caibam no chassi e que o LiDAR tenha
+		campo de visão livre \\ \midrule
+		Projeto elétrico &
+		Desenho do esquemático das ligações entre a alimentação, os
+		drivers, os sensores e os controladores &
+		Documentar as ligações e evitar erros de montagem antes de energizar
+		o robô \\ \midrule
+		Validação dos componentes em bancada &
+		Teste isolado dos motores, encoders, IMU, LiDAR e câmera, cada um
+		com um programa próprio &
+		Confirmar o funcionamento e levantar os parâmetros de cada
+		componente antes da integração \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\caption{Etapas da fase de implementação e validação}
+	\label{tab:etapas-implementacao}
+	\small
+	\begin{tabular}{L{3.3cm} L{6.2cm} L{5.2cm}}
+		\cabecalhotabela \textbf{Etapa} & \textbf{Descrição} &
+		\textbf{Objetivo principal} \\ \fimcabecalhotabela
+		Firmware de baixo nível &
+		Acionamento dos drivers, leitura dos encoders e da corrente,
+		controlador PI de corrente e proteção contra sobrecorrente no
+		microcontrolador &
+		Controlar o esforço de cada lado do robô com segurança e em tempo
+		real \\ \midrule
+		Integração com o ROS~2 &
+		Comunicação entre o microcontrolador e o computador embarcado,
+		odometria, IMU e LiDAR &
+		Disponibilizar no ROS~2 os comandos de velocidade e os dados dos
+		sensores \\ \midrule
+		Sintonia do controle &
+		Ajuste dos ganhos das malhas de corrente e da conversão dos
+		comandos de velocidade em referências de corrente, com o robô
+		suspenso e depois no chão &
+		Fazer a velocidade medida seguir a comandada, com pouco sobressinal
+		e erro em regime pequeno \\ \midrule
+		Mapeamento e navegação &
+		Construção do mapa do ambiente e navegação autônoma até um ponto do
+		mapa, desviando dos obstáculos &
+		Demonstrar o robô navegando de forma autônoma sobre a base de
+		controle validada \\ \midrule
+		Documentação &
+		Registro dos procedimentos, do código, dos dados dos ensaios e
+		deste texto &
+		Permitir a reprodução dos resultados e a transferência da
+		arquitetura aos robôs Pioneer \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
+
+\section{Priorização do backlog}
+\label{sec:backlog}
+
+Os requisitos da Seção~\ref{sec:requisitos} foram desdobrados em um
+\textit{backlog}, isto é, uma lista organizada das funcionalidades e
+atributos esperados do robô. Cada item foi classificado quanto ao tipo,
+funcional (F) ou de qualidade (Q), e quanto à prioridade, pela técnica
+MoSCoW: \textit{Must Have} reúne o que é indispensável para o objetivo
+do trabalho; \textit{Should Have}, o que é importante, mas pode ser
+adiado sem comprometê-lo; \textit{Could Have}, o que é desejável caso
+sobre tempo; e \textit{Won't Have}, o que fica fora do escopo deste
+trabalho. A Tabela~\ref{tab:backlog} apresenta o \textit{backlog}
+priorizado.
+
+\begin{table}[H]
+	\centering
+	\caption{\textit{Backlog} priorizado do ARENA, com o tipo de requisito
+		(funcional ou de qualidade) e a prioridade MoSCoW}
+	\label{tab:backlog}
+	\small
+	\begin{tabular}{L{2.4cm} C{1cm} L{11.3cm}}
+		\cabecalhotabela \textbf{Prioridade} & \textbf{Tipo} &
+		\textbf{Requisito} \\ \fimcabecalhotabela
+		\textit{Must Have} & F & Controlar a corrente de cada lado do robô
+		com um controlador PI, executado no microcontrolador. \\
+		\textit{Must Have} & F & Ler os encoders e a corrente dos motores
+		para o controle, a odometria e a proteção. \\
+		\textit{Must Have} & Q & Desligar os motores por sobrecorrente, por
+		falta de comandos e pela chave dos motores. \\
+		\textit{Must Have} & F & Receber comandos de velocidade e publicar a
+		odometria e os dados dos sensores no ROS~2. \\
+		\textit{Must Have} & F & Mapear o ambiente com o LiDAR e navegar de
+		forma autônoma até um ponto do mapa. \\ \midrule
+		\textit{Should Have} & F & Registrar de forma sincronizada os
+		comandos, a velocidade, a corrente e as leituras da IMU. \\
+		\textit{Should Have} & F & Combinar a odometria dos encoders com a
+		IMU para melhorar a estimativa da orientação. \\
+		\textit{Should Have} & Q & Separar o controle de baixo nível e o de
+		alto nível, para a transferência aos robôs Pioneer. \\ \midrule
+		\textit{Could Have} & F & Usar a câmera de profundidade para detectar
+		obstáculos fora do plano do LiDAR. \\
+		\textit{Could Have} & Q & Alimentar o robô pela bateria, com a lógica
+		separada dos motores. \\ \midrule
+		\textit{Won't Have} & F & Comparar estratégias de controle avançadas,
+		como MPC, \textit{fuzzy} ou algoritmos bioinspirados. \\
+		\textit{Won't Have} & F & Controlar o torque com o robô transportando
+		carga. \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
+
+Além de delimitar o escopo, a classificação orienta a ordem de
+implementação: os itens \textit{Must Have} formam a base do robô e são
+feitos primeiro, seguindo as etapas da Seção~\ref{sec:etapas}; os itens
+\textit{Should Have} e \textit{Could Have} entram conforme o tempo
+disponível; e os itens \textit{Won't Have} ficam como trabalhos futuros,
+a serem desenvolvidos sobre a base validada.
 % TODO: incluir o cronograma (etapas x meses de TCC 1 e TCC 2).
 
 \section{Ferramentas}
+\label{sec:ferramentas}
 
-\begin{itemize}
-	\item \textbf{Autodesk Fusion 360}: modelagem mecânica do robô e
-	posicionamento dos componentes;
-	\item \textbf{Proteus}: esquemático elétrico das ligações;
-	\item \textbf{Python e C}: programas de teste de bancada, firmware do
-	microcontrolador e nós do ROS~2;
-	\item \textbf{ROS~2}: integração dos sensores, odometria, mapeamento,
-	navegação e gravação de dados (\texttt{ros2 bag});
-	\item \textbf{RViz}: visualização dos dados e do mapa a partir de um
-	notebook;
-	\item \textbf{Git e GitHub}: versionamento do código e do texto, com uma
-	\textit{branch} para cada parte do projeto;
-	\item \textbf{\LaTeX}: escrita deste documento.
-\end{itemize}
+As ferramentas foram escolhidas para cobrir todas as etapas da
+Seção~\ref{sec:etapas}, do projeto do robô à escrita deste texto. Sempre
+que possível, foram usadas ferramentas livres e de uso comum na
+robótica, para que o trabalho possa ser reproduzido e continuado nos
+robôs Pioneer. A Tabela~\ref{tab:ferramentas} apresenta cada ferramenta,
+sua finalidade e as etapas em que é usada.
+
+\begin{table}[H]
+	\centering
+	\caption{Ferramentas de software utilizadas no desenvolvimento do ARENA}
+	\label{tab:ferramentas}
+	\small
+	\begin{tabular}{L{3.3cm} L{6.6cm} L{4.8cm}}
+		\cabecalhotabela \textbf{Ferramenta} & \textbf{Finalidade} &
+		\textbf{Etapas} \\ \fimcabecalhotabela
+		Autodesk Fusion 360 &
+		Modelagem mecânica do robô e posicionamento dos componentes &
+		Projeto mecânico \\ \midrule
+		KiCad &
+		Esquemático elétrico das ligações, em folhas hierárquicas &
+		Projeto elétrico \\ \midrule
+		Python e C &
+		Programas de teste de bancada, \textit{firmware} do
+		microcontrolador e nós do ROS~2 &
+		Validação dos componentes, \textit{firmware}, integração com o
+		ROS~2 \\ \midrule
+		ROS~2 &
+		Integração dos sensores, odometria, mapeamento, navegação e
+		gravação de dados (\texttt{ros2 bag}) &
+		Integração com o ROS~2, sintonia, mapeamento e navegação \\ \midrule
+		RViz &
+		Visualização dos dados e do mapa a partir de um notebook &
+		Integração com o ROS~2, mapeamento e navegação \\ \midrule
+		Git e GitHub &
+		Versionamento do código e do texto, com uma \textit{branch} para
+		cada parte do projeto &
+		Todas \\ \midrule
+		\LaTeX &
+		Escrita deste documento &
+		Documentação \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
 
 \section{Procedimentos de ensaio}
 \label{sec:ensaios}
 
-Os ensaios dos motores são feitos com o robô suspenso, com as rodas sem
-contato com o chão, e repetidos com o robô no chão quando o
-comportamento suspenso estiver validado:
+Os ensaios seguem a mesma ordem das camadas do sistema: primeiro os
+sensores e os atuadores, depois o modelo dos motores e, por fim, as
+malhas de controle. Os ensaios dos motores são feitos com o robô
+suspenso, com as rodas sem contato com o chão, e repetidos com o robô no
+chão quando o comportamento suspenso estiver validado. A
+Tabela~\ref{tab:ensaios} descreve cada ensaio, seu objetivo principal e
+a condição em que é feito.
 
-\begin{itemize}
-	\item \textbf{Encoders}: cada roda é girada à mão um número conhecido
-	de voltas, para medir o número de contagens por volta
-	(Eq.~\ref{eq:cpr}) e conferir o sentido de contagem;
-	\item \textbf{Sentido de giro}: cada lado é acionado separadamente,
-	nos dois sentidos, para conferir se o giro e o encoder concordam com o
-	comando;
-	\item \textbf{Varredura}: o ciclo de trabalho é aumentado em passos,
-	para levantar a zona morta e a curva de velocidade em regime de cada
-	lado;
-	\item \textbf{Degrau}: um degrau de tensão é aplicado e a resposta é
-	amostrada, para estimar a constante de tempo do modelo da
-	Eq.~(\ref{eq:planta});
-	\item \textbf{Malha de corrente}: degraus de referência de corrente,
-	para ajustar os ganhos do controlador PI e verificar o tempo de
-	resposta e o erro em regime;
-	\item \textbf{Seguimento de velocidade}: comandos de velocidade
-	enviados pelo ROS~2, com o robô no chão, para verificar se a velocidade
-	medida segue a comandada.
-\end{itemize}
+\begin{table}[H]
+	\centering
+	\caption{Procedimentos de ensaio do ARENA}
+	\label{tab:ensaios}
+	\small
+	\begin{tabular}{L{2.7cm} L{5.2cm} L{4.3cm} L{2cm}}
+		\cabecalhotabela \textbf{Ensaio} & \textbf{Procedimento} &
+		\textbf{Objetivo principal} & \textbf{Condição} \\
+		\fimcabecalhotabela
+		Encoders &
+		Cada roda é girada à mão um número conhecido de voltas &
+		Medir o número de contagens por volta (Eq.~\ref{eq:cpr}) e conferir
+		o sentido de contagem &
+		Suspenso \\ \midrule
+		Sentido de giro &
+		Cada lado é acionado separadamente, nos dois sentidos &
+		Conferir se o giro e o encoder concordam com o comando &
+		Suspenso \\ \midrule
+		Varredura &
+		O ciclo de trabalho é aumentado em passos &
+		Levantar a zona morta e a curva de velocidade em regime de cada
+		lado &
+		Suspenso e no chão \\ \midrule
+		Degrau &
+		Um degrau de tensão é aplicado e a resposta é amostrada &
+		Estimar a constante de tempo do modelo da Eq.~(\ref{eq:planta}) &
+		Suspenso e no chão \\ \midrule
+		Malha de corrente &
+		Degraus de referência de corrente são aplicados a cada lado &
+		Ajustar os ganhos do controlador PI e verificar o tempo de resposta
+		e o erro em regime &
+		Suspenso e no chão \\ \midrule
+		Seguimento de velocidade &
+		Comandos de velocidade são enviados pelo ROS~2 &
+		Verificar se a velocidade medida segue a comandada &
+		No chão \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
 
-O desempenho do controle é avaliado pelo erro de seguimento, medido pela
-integral do erro absoluto (IAE), pelo sobressinal, pelo tempo de
-acomodação e pelo esforço de controle. A navegação é avaliada pelo erro
-entre a posição final do robô e o destino e pela ocorrência de colisões.
+Os resultados dos ensaios são avaliados pelas métricas da
+Tabela~\ref{tab:metricas}. As métricas de controle medem a qualidade do
+seguimento das referências; as de navegação, se o robô chega ao destino
+com segurança.
+
+\begin{table}[H]
+	\centering
+	\caption{Métricas de avaliação do controle e da navegação}
+	\label{tab:metricas}
+	\small
+	\begin{tabular}{L{3.6cm} L{8.1cm} L{3cm}}
+		\cabecalhotabela \textbf{Métrica} & \textbf{O que avalia} &
+		\textbf{Aplicação} \\ \fimcabecalhotabela
+		Integral do erro absoluto (IAE) &
+		Erro de seguimento acumulado ao longo do ensaio &
+		Controle \\ \midrule
+		Sobressinal &
+		Quanto a resposta ultrapassa a referência após um degrau &
+		Controle \\ \midrule
+		Tempo de acomodação &
+		Tempo até a resposta ficar perto da referência &
+		Controle \\ \midrule
+		Esforço de controle &
+		Amplitude e variação do ciclo de trabalho aplicado aos drivers &
+		Controle \\ \midrule
+		Erro de posição final &
+		Distância entre a posição final do robô e o destino &
+		Navegação \\ \midrule
+		Colisões &
+		Ocorrência de contato do robô com obstáculos no percurso &
+		Navegação \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
 % TODO: definir os percursos de teste da navegacao.
 
 \section{Registro de dados}
 \label{sec:coleta}
 
-Para avaliar o controle e a navegação e diagnosticar falhas, em todos os
-ensaios e durante a navegação são registradas de forma sincronizada:
+Para avaliar o controle e a navegação e diagnosticar falhas, os dados
+são registrados de forma sincronizada em todos os ensaios e durante a
+navegação. Os dados de baixo nível são amostrados no microcontrolador
+com marca de tempo e enviados ao computador embarcado, onde todos os
+tópicos são gravados com o \texttt{ros2 bag}. A
+Tabela~\ref{tab:registro} apresenta os grupos de dados registrados, a
+origem de cada um e sua finalidade.
 
-\begin{itemize}
-	\item as \textbf{entradas}: o ciclo de trabalho aplicado a cada driver e
-	as referências de corrente e de velocidade;
-	\item as \textbf{saídas}: a velocidade de cada lado, medida pelos
-	encoders, e a corrente de cada lado;
-	\item os \textbf{sensores inerciais}: velocidade angular e aceleração
-	medidas pela IMU;
-	\item os \textbf{dados de navegação}: varreduras do LiDAR, odometria e
-	comandos de velocidade.
-\end{itemize}
-
-Os dados de baixo nível são amostrados no microcontrolador com marca de
-tempo e enviados ao computador embarcado, onde todos os tópicos são
-gravados com o \texttt{ros2 bag}.
+\begin{table}[H]
+	\centering
+	\caption{Dados registrados nos ensaios e na navegação}
+	\label{tab:registro}
+	\small
+	\begin{tabular}{L{2.6cm} L{5cm} L{2.9cm} L{3.8cm}}
+		\cabecalhotabela \textbf{Grupo} & \textbf{Grandezas} &
+		\textbf{Origem} & \textbf{Finalidade} \\ \fimcabecalhotabela
+		Entradas &
+		Ciclo de trabalho aplicado a cada driver; referências de corrente
+		e de velocidade &
+		Microcontrolador e ROS~2 &
+		Relacionar a resposta do robô ao comando \\ \midrule
+		Saídas &
+		Velocidade de cada lado, medida pelos encoders; corrente de cada
+		lado &
+		Encoders e INA240 &
+		Avaliar o seguimento e identificar o modelo dos motores \\ \midrule
+		Sensores inerciais &
+		Velocidade angular e aceleração &
+		IMU (BNO055) &
+		Avaliar a rotação do robô e corrigir a odometria \\ \midrule
+		Navegação &
+		Varreduras do LiDAR, odometria e comandos de velocidade &
+		LiDAR e ROS~2 &
+		Avaliar o mapa, o percurso e a chegada ao destino \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
 % TODO: definir as taxas de amostragem de cada grandeza.
 
 \section{Segurança}
 \label{sec:seguranca}
 
-\begin{itemize}
-	\item Nos ensaios iniciais, o robô é alimentado por uma fonte de
-	bancada com limite de corrente, e as rodas ficam suspensas;
-	\item O robô tem um botão de emergência, que corta a alimentação dos
-	motores;
-	\item O firmware desliga os motores quando a corrente medida passa de
-	um limite, o que cobre situações como o robô empurrando uma parede ou
-	uma roda travada;
-	\item O robô para sozinho se os comandos de velocidade deixam de
-	chegar, o que cobre falhas de comunicação.
-\end{itemize}
+Como os ensaios envolvem motores em movimento e correntes elevadas, cada
+risco identificado recebeu uma medida de proteção. As medidas combinam
+proteções físicas, que não dependem do software, com proteções no
+\textit{firmware}, que atuam mesmo quando o computador embarcado falha.
+A Tabela~\ref{tab:seguranca} relaciona os riscos às medidas adotadas.
+
+\begin{table}[H]
+	\centering
+	\caption{Riscos e medidas de segurança adotadas nos ensaios}
+	\label{tab:seguranca}
+	\small
+	\begin{tabular}{L{3.6cm} L{6.2cm} L{4.9cm}}
+		\cabecalhotabela \textbf{Risco} & \textbf{Medida} &
+		\textbf{Objetivo principal} \\ \fimcabecalhotabela
+		Falha nos primeiros acionamentos &
+		Alimentação por fonte de bancada com limite de corrente e rodas
+		suspensas &
+		Limitar os danos enquanto o controle ainda não foi validado \\
+		\midrule
+		Comportamento inesperado do robô &
+		Chave dos motores (SW3), que desliga o relé K2 e corta a
+		alimentação só dos motores &
+		Parar o robô sem depender do software e sem desligar a Jetson \\
+		\midrule
+		Curto-circuito na fiação &
+		Fusíveis na saída da bateria (15~A), na entrada da Jetson (3~A) e
+		no carregador (3~A) &
+		Proteger a bateria, a fiação e o computador embarcado \\ \midrule
+		Sobrecorrente (robô empurrando uma parede ou roda travada) &
+		O \textit{firmware} desliga os motores quando a corrente medida
+		passa de um limite &
+		Proteger os motores, os drivers e a alimentação \\ \midrule
+		Falha de comunicação &
+		O robô para sozinho se os comandos de velocidade deixam de chegar &
+		Evitar que o robô siga em movimento sem supervisão \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}

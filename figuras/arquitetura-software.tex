@@ -1,0 +1,52 @@
+% Arquitetura de software do ARENA, em camadas.
+% Incluida em editaveis/proposta.tex com \input{figuras/arquitetura-software}.
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+		font=\sffamily,
+		camada/.style={draw, rounded corners=3pt, line width=0.8pt,
+			minimum width=3.1cm, minimum height=2.2cm, align=center},
+		titulo/.style={font=\sffamily\bfseries\small},
+		papel/.style={font=\sffamily\small},
+		seta/.style={-{Stealth[length=2.6mm]}, line width=0.7pt},
+		rotulo/.style={font=\sffamily\bfseries\scriptsize, align=center},
+		sensores/.style={draw, rounded corners=3pt, line width=0.6pt,
+			dashed, minimum width=3.2cm, minimum height=1.1cm, align=center},
+	]
+	% camadas
+	\node[camada] (c1) at (0,0)
+		{\textbf{ESP32}\\[2pt]{\scriptsize \textit{firmware} em C}\\{\scriptsize PI de corrente}};
+	\node[camada] (c2) at (6.4,0)
+		{\textbf{NÓ DA BASE}\\[2pt]{\scriptsize ROS 2 (Jetson)}\\{\scriptsize cinemática e odometria}};
+	\node[camada] (c3) at (12.8,0)
+		{\textbf{LOCALIZAÇÃO}\\\textbf{E NAVEGAÇÃO}\\[2pt]{\scriptsize EKF, \texttt{slam\_toolbox}}\\{\scriptsize e Nav2 (Jetson)}};
+	\node[camada] (c4) at (19.2,0)
+		{\textbf{VISUALIZAÇÃO}\\[2pt]{\scriptsize RViz e teleoperação}\\{\scriptsize (notebook)}};
+
+	% titulos e papeis
+	\foreach \n/\t/\p in {c1/Camada 1/Controle de baixo nível,
+			c2/Camada 2/Interface com o ROS 2,
+			c3/Camada 3/Navegação,
+			c4/Camada 4/Supervisão} {
+		\node[titulo, above=3pt of \n] {\t};
+		\node[papel, below=3pt of \n] {\p};
+	}
+
+	% setas entre as camadas (ida em cima, volta embaixo)
+	\draw[seta] ([yshift=4.5mm]c1.east) -- node[rotulo, above] {Envia medidas\\(encoders,\\corrente e PWM)} ([yshift=4.5mm]c2.west);
+	\draw[seta] ([yshift=-4.5mm]c2.west) -- node[rotulo, below] {Envia referências\\de corrente} ([yshift=-4.5mm]c1.east);
+	\node[font=\sffamily\scriptsize, fill=white, inner sep=1pt] at ($(c1.east)!0.5!(c2.west)$) {USB (serial)};
+
+	\draw[seta] ([yshift=4.5mm]c2.east) -- node[rotulo, above] {Publica \texttt{/odom}} ([yshift=4.5mm]c3.west);
+	\draw[seta] ([yshift=-4.5mm]c3.west) -- node[rotulo, below] {Publica \texttt{/cmd\_vel}} ([yshift=-4.5mm]c2.east);
+	\node[font=\sffamily\scriptsize, fill=white, inner sep=1pt] at ($(c2.east)!0.5!(c3.west)$) {tópicos};
+
+	\draw[seta] ([yshift=4.5mm]c3.east) -- node[rotulo, above] {Envia mapa, pose\\e trajetória} ([yshift=4.5mm]c4.west);
+	\draw[seta] ([yshift=-4.5mm]c4.west) -- node[rotulo, below] {Envia destino\\e comandos} ([yshift=-4.5mm]c3.east);
+	\node[font=\sffamily\scriptsize, fill=white, inner sep=1pt] at ($(c3.east)!0.5!(c4.west)$) {Wi-Fi};
+
+	% drivers dos sensores, ligados direto a camada 3
+	\node[sensores] (sens) at (12.8,-3.8)
+		{\textbf{\small DRIVERS DOS SENSORES}\\{\scriptsize LiDAR, IMU e câmera (Jetson)}};
+	\draw[seta] (sens.north) -- node[rotulo, right] {Publica \texttt{/scan}\\e \texttt{/imu}} ([yshift=-6mm]c3.south);
+\end{tikzpicture}%
+}

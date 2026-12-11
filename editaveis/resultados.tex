@@ -1,26 +1,522 @@
 \chapter[Resultados Parciais]{Resultados Parciais}
 \label{cap:resultados}
 
-Este capítulo reúne os resultados obtidos até o momento.
-% TODO: escrever com os detalhes que serao enviados.
+Este capítulo reúne os resultados obtidos até o momento: o projeto
+mecânico e a montagem do robô, o projeto elétrico, a placa unificadora e
+a validação dos componentes em bancada.
 
 \section{Projeto mecânico}
-% TODO: figura do modelo no Fusion 360 (HEL-01-01000-02) e descricao da
-% posicao dos componentes.
+\label{sec:res-mecanica}
 
-\section{Validação dos componentes em bancada}
-% Registros ja existentes (agent.md), feitos na primeira versao, com
-% Raspberry Pi 3:
-% - teste_motores.py: modos encoder, direcao, varredura, degrau, girar,
-%   com rampa e protecao contra motor travado;
-% - teste_encoders.py: niveis, bordas por canal e posicao de cada encoder;
-% - RPLIDAR C1 com o sllidar_ros2: firmware 1.02, hardware rev. 18, saude
-%   OK, modo Standard, 5 kHz, 10 Hz;
-% - Astra Pro com o SDK OpenNI2: ~30 fps, ~1044 mm no centro, sem medida
-%   abaixo de ~0,6 m; leitura por programa em C (astra_depth.c).
+O robô foi modelado no Autodesk Fusion 360 antes da montagem, com todos
+os componentes posicionados no modelo. O modelo serviu para verificar se
+os componentes cabiam no chassi, para definir a posição dos furos de
+fixação e para gerar as peças impressas em 3D. A partir dele foi
+produzido o conjunto de desenhos técnicos arena-TCC-001, na revisão 8.1,
+do qual são apresentadas aqui três folhas: o desenho de conjunto, as
+vistas externas e as vistas internas.
 
-\section{Integração com o ROS 2}
-% TODO
+\subsection{Desenho de conjunto}
 
-\section{Próximos passos}
-% TODO
+A Figura~\ref{fig:desenho-conjunto} mostra o desenho de conjunto, em
+perspectiva, com a lista de peças. A Tabela~\ref{tab:pecas} agrupa as
+peças da lista pela função que cumprem no robô.
+
+\folharetrato{desenho-conjunto.pdf}{}{Desenho de conjunto do ARENA, com a lista de peças (folha 1)}{fig:desenho-conjunto}{Elaborada pelo autor}
+
+\begin{table}[H]
+	\centering
+	\caption{Peças do desenho de conjunto, agrupadas por função}
+	\label{tab:pecas}
+	\small
+	\begin{tabular}{L{2.2cm} L{5.6cm} L{6.9cm}}
+		\cabecalhotabela \textbf{Itens} & \textbf{Peça} &
+		\textbf{Função} \\ \fimcabecalhotabela
+		1, 23 & Chassi e base do chassi &
+		Estrutura do robô: caixa inferior e placa superior de
+		montagem \\ \midrule
+		3, 12, 14 & Motorredutores JGB37-520 &
+		Tração das quatro rodas \\ \midrule
+		11, 13, 17 & Rodas de 65~mm &
+		Contato com o chão \\ \midrule
+		6 & Bateria de 12~V e 9~Ah &
+		Alimentação do robô \\ \midrule
+		15, 16 & Relés e base dos relés &
+		Comando da alimentação geral e da alimentação dos motores \\
+		\midrule
+		2, 10, 18 & Chave, volt-amperímetro e conector de alimentação &
+		Painel: ligar o robô, acompanhar tensão e corrente e conectar o
+		carregador \\ \midrule
+		9 & Jetson Orin Nano &
+		Computador embarcado (alto nível) \\ \midrule
+		19 & ESP32 em placa adaptadora com bornes &
+		Microcontrolador (baixo nível) \\ \midrule
+		20 & Cytron MD10C R3 &
+		Drivers dos motores \\ \midrule
+		8 & BNO055 &
+		IMU \\ \midrule
+		4 & RPLIDAR C1 &
+		LiDAR para mapeamento e navegação \\ \midrule
+		5 & Orbbec Astra Pro &
+		Câmera de profundidade \\ \midrule
+		7, 21 & Placa perfurada de 7~$\times$~9~cm e protoboard &
+		Circuitos auxiliares e de teste \\ \midrule
+		22 & Bolha &
+		% TODO: confirmar a funcao da peca "Bolha".
+		Peça de acabamento do chassi \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
+
+\subsection{Vistas e dimensões}
+
+A Figura~\ref{fig:desenho-vistas} mostra as vistas externas do robô
+fechado. O robô tem 270,4~mm de comprimento, 207~mm de largura e
+181,2~mm de altura com a tampa. A vista frontal mostra o painel com as
+chaves, o conector de alimentação e o volt-amperímetro, além das
+aberturas de ventilação; as rodas ficam por fora da caixa do chassi, nos
+quatro cantos.
+
+\folharetrato{desenho-vistas.pdf}{}{Vistas externas do ARENA, com dimensões em mm (folha 2)}{fig:desenho-vistas}{Elaborada pelo autor}
+
+A Figura~\ref{fig:desenho-internas} mostra o robô sem a tampa. Sem ela,
+a altura é de 135,58~mm. Os componentes ficam em dois níveis. No nível
+inferior, dentro da caixa do chassi, ficam os motores, nos cantos, e a
+bateria, no centro, entre as rodas, o que mantém baixo o centro de
+massa. No nível superior, sobre a placa de montagem, ficam a Jetson, o
+ESP32, os dois drivers, a IMU, a placa perfurada e a protoboard. A IMU
+fica perto do centro da placa, próxima do eixo de rotação do robô.
+
+\folharetrato{desenho-vistas-internas.pdf}{}{Vistas internas do ARENA, sem a tampa, com dimensões em mm (folha 3)}{fig:desenho-internas}{Elaborada pelo autor}
+
+\section{Projeto elétrico}
+\label{sec:res-eletrica}
+
+O esquemático elétrico foi desenhado no KiCad e está na revisão 2.6. Ele
+é hierárquico: cada bloco do robô ocupa uma folha A4, e as redes com o
+mesmo nome estão ligadas entre as folhas. A Tabela~\ref{tab:folhas}
+lista as folhas, e a Figura~\ref{fig:esquematico-geral} mostra a folha de
+visão geral.
+
+\begin{table}[H]
+	\centering
+	\caption{Folhas do esquemático elétrico}
+	\label{tab:folhas}
+	\small
+	\begin{tabular}{L{1.2cm} L{3.6cm} L{9.9cm}}
+		\cabecalhotabela \textbf{Folha} & \textbf{Bloco} &
+		\textbf{Conteúdo} \\ \fimcabecalhotabela
+		1 & Visão geral &
+		Blocos do sistema e ligações entre as folhas \\ \midrule
+		2 & Alimentação &
+		Bateria, fusíveis, relés, chaves, carregador, volt-amperímetro e
+		divisor de tensão da bateria \\ \midrule
+		3 & Jetson e sensores &
+		Filtro de entrada da Jetson, IMU BNO055, RPLIDAR C1 e Astra Pro \\
+		\midrule
+		4 & ESP32 &
+		Microcontrolador, mapa de pinos e \textit{buzzer} \\ \midrule
+		5 & Motores (esquerdo) &
+		Driver MD10C, medição de corrente com INA240 e os dois motores do
+		lado esquerdo \\ \midrule
+		6 & Motores (direito) &
+		Os mesmos circuitos da folha 5, para o lado direito \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
+
+\folhapaisagem{esquematico-robo4wd.pdf}{page=1}{Esquemático elétrico, folha 1: visão geral}{fig:esquematico-geral}{Elaborada pelo autor}
+
+\subsection{Alimentação}
+
+A bateria de 12~V e 9~Ah é protegida por um fusível de 15~A, dimensionado
+para o fio de 16~AWG, e alimenta o robô por dois relés de 30~A. O relé
+geral, K1, é comandado pela chave geral (SW1) e liga a bateria ao
+barramento principal, VBUS. O relé dos motores, K2, é comandado pela
+chave dos motores (SW3) e liga o VBUS à alimentação dos drivers. As
+chaves só acionam as bobinas dos relés, de modo que a corrente dos
+motores não passa por elas. Com a chave geral desligada, a bateria fica
+ligada apenas ao conector do carregador, protegido por um fusível de
+3~A, e o resto do robô fica isolado.
+
+A Jetson é ligada ao VBUS por uma chave própria (SW2), um fusível de 3~A,
+um diodo Schottky contra inversão de polaridade e um filtro LC, com
+frequência de corte de cerca de 2,3~kHz, que atenua o ruído do
+chaveamento dos motores. A Jetson aceita de 9 a 20~V na entrada, faixa
+que cobre a tensão da bateria durante a carga e a descarga. O ESP32 é
+alimentado pela USB da Jetson, que também serve de canal de comunicação
+entre os dois.
+
+Um volt-amperímetro no painel mostra a tensão e a corrente da bateria, e
+um divisor resistivo de 100~k$\Omega$ e 18~k$\Omega$ leva ao ADC do ESP32
+uma amostra da tensão do VBUS (14,4~V correspondem a cerca de 2,2~V),
+para que o \textit{firmware} acompanhe a carga da bateria. Todas as
+cargas voltam ao negativo da bateria por um ponto de terra comum
+(\textit{GND} estrela). A Tabela~\ref{tab:protecoes} resume as
+proteções do circuito de alimentação, e a ordem de ligação é SW1, SW2 e
+SW3, desligando-se na ordem inversa.
+
+\begin{table}[H]
+	\centering
+	\caption{Chaves e proteções do circuito de alimentação}
+	\label{tab:protecoes}
+	\small
+	\begin{tabular}{L{2.4cm} L{5.4cm} L{6.9cm}}
+		\cabecalhotabela \textbf{Elemento} & \textbf{Especificação} &
+		\textbf{Função} \\ \fimcabecalhotabela
+		SW1 e K1 & Chave geral e relé de 30~A &
+		Liga o robô; desligada, deixa a bateria só no carregador \\
+		\midrule
+		SW2 & Chave da Jetson &
+		Liga o computador embarcado \\ \midrule
+		SW3 e K2 & Chave dos motores e relé de 30~A &
+		Liga e corta a alimentação dos drivers, sem desligar a Jetson \\
+		\midrule
+		F1 & Fusível de 15~A &
+		Protege a bateria e a fiação principal \\ \midrule
+		F2 & Fusível de 3~A &
+		Protege a entrada da Jetson \\ \midrule
+		F4 & Fusível de 3~A &
+		Protege o circuito do carregador \\ \midrule
+		D1, L1, C2, C3 & Diodo SB540 e filtro LC (10~$\mu$H, 470~$\mu$F) &
+		Protege a Jetson contra inversão de polaridade e ruído dos
+		motores \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
+
+\folhapaisagem{esquematico-robo4wd.pdf}{page=2}{Esquemático elétrico, folha 2: alimentação}{fig:esquematico-alimentacao}{Elaborada pelo autor}
+
+\subsection{Microcontrolador e sensores}
+
+A Tabela~\ref{tab:pinos-esp32} mostra o mapa de pinos do ESP32. Os
+encoders são lidos pelo contador de pulsos (PCNT), em hardware, e as
+saídas dos INA240 e o divisor da bateria, pelo ADC1. As entradas de PWM
+dos drivers têm resistores de 10~k$\Omega$ para o terra, que mantêm os
+motores parados enquanto o ESP32 inicializa.
+
+\begin{table}[H]
+	\centering
+	\caption{Mapa de pinos do ESP32}
+	\label{tab:pinos-esp32}
+	\small
+	\begin{tabular}{L{2.2cm} L{3.4cm} L{9.1cm}}
+		\cabecalhotabela \textbf{GPIO} & \textbf{Sinal} &
+		\textbf{Ligação} \\ \fimcabecalhotabela
+		25 / 26 & PWM\_E / DIR\_E & MD10C esquerdo: PWM e direção \\
+		\midrule
+		27 / 13 & PWM\_D / DIR\_D & MD10C direito: PWM e direção \\
+		\midrule
+		18 / 19 & ENC\_E\_A / ENC\_E\_B & Encoder dianteiro esquerdo:
+		canais A e B \\ \midrule
+		22 / 23 & ENC\_D\_A / ENC\_D\_B & Encoder dianteiro direito:
+		canais A e B \\ \midrule
+		34 & I\_E & Saída do INA240 esquerdo (ADC1) \\ \midrule
+		35 & I\_D & Saída do INA240 direito (ADC1) \\ \midrule
+		32 & VBAT\_SENSE & Divisor de tensão da bateria (ADC1) \\
+		\midrule
+		4 & BUZZER & Base do transistor do \textit{buzzer} \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
+
+A Figura~\ref{fig:esquematico-jetson} mostra a folha da Jetson e dos
+sensores. A IMU BNO055 foi ligada à UART da Jetson, em modo UART, e o
+RPLIDAR C1 e a Astra Pro, às portas USB da Jetson. Nessa folha também
+está o filtro de entrada da Jetson, descrito na seção anterior.
+
+\folhapaisagem{esquematico-robo4wd.pdf}{page=3}{Esquemático elétrico, folha 3: Jetson e sensores}{fig:esquematico-jetson}{Elaborada pelo autor}
+
+A Figura~\ref{fig:esquematico-esp32} mostra a folha do ESP32. O ESP32 é
+alimentado pela USB da Jetson, e o \textit{buzzer}, usado para avisos
+sonoros, é acionado por um transistor BC548.
+
+\folhapaisagem{esquematico-robo4wd.pdf}{page=4}{Esquemático elétrico, folha 4: ESP32}{fig:esquematico-esp32}{Elaborada pelo autor}
+
+\subsection{Motores e medição de corrente}
+
+Em cada lado, os dois motores são ligados em paralelo na saída do
+MD10C, e só o encoder do motor dianteiro é lido. A alimentação de cada
+driver tem um capacitor eletrolítico de 2200~$\mu$F e 25~V, que fornece
+os picos de corrente dos motores. A corrente de cada lado é medida por um
+\textit{shunt} de 10~m$\Omega$ em série com os motores e por um INA240A1,
+de ganho 20~V/V, alimentado em 3,3~V. A saída do INA240 é
+\begin{equation}
+	\label{eq:ina240-saida}
+	V_{OUT} = 1{,}65~\mathrm{V} + 0{,}2~\mathrm{V/A} \cdot I,
+\end{equation}
+centrada em 1,65~V para medir corrente nos dois sentidos, e passa por um
+filtro RC de 100~$\Omega$ e 100~nF antes do ADC.
+
+Um ponto de atenção é a faixa linear do ADC do ESP32, de cerca de 0,15 a
+2,45~V. Pela Eq.~(\ref{eq:ina240-saida}), ela corresponde a correntes de
+$-7{,}5$ a $+4$~A, enquanto a saída do INA240 cobre cerca de $\pm 8$~A.
+As leituras de corrente e da bateria serão, por isso, calibradas com
+multímetro, e o limite de corrente positiva será verificado nos ensaios
+com os motores.
+
+As Figuras~\ref{fig:esquematico-motor-esq} e~\ref{fig:esquematico-motor-dir}
+mostram as folhas dos dois lados, que são iguais. Cada folha traz também
+a tabela de cores do cabo do JGB37-520 e a ligação de cada fio.
+
+\folhapaisagem{esquematico-robo4wd.pdf}{page=5}{Esquemático elétrico, folha 5: motores do lado esquerdo}{fig:esquematico-motor-esq}{Elaborada pelo autor}
+
+\folhapaisagem{esquematico-robo4wd.pdf}{page=6}{Esquemático elétrico, folha 6: motores do lado direito}{fig:esquematico-motor-dir}{Elaborada pelo autor}
+
+\section{Placa unificadora}
+\label{sec:res-placa}
+
+Nos primeiros ensaios, as ligações foram feitas com fios \textit{jumper}
+e protoboard (Figura~\ref{fig:foto-bancada}). Essa montagem é prática
+para testar, mas tem mau contato, ocupa espaço e torna difícil encontrar
+um fio solto. Para a versão definitiva, os circuitos do esquemático que
+não pertencem a nenhum módulo pronto foram reunidos em uma única placa,
+a placa unificadora. Ela concentra os fusíveis, os bornes de todas as
+ligações, o filtro de entrada da Jetson, o divisor de tensão da bateria,
+os resistores de \textit{pull-down} dos PWM e os filtros RC das saídas
+dos INA240. Assim, todo fio do robô termina em um borne parafusado da
+placa, e os módulos (ESP32, drivers, INA240, relés e Jetson) podem ser
+trocados sem solda.
+
+A placa foi montada em uma placa universal de 7~$\times$~9~cm, com
+24~$\times$~30 furos no passo de 2,54~mm: a mesma placa perfurada
+prevista no modelo mecânico (item 7 da Tabela~\ref{tab:pecas}). O
+projeto está na revisão 1 e tem três folhas de esquemático: a visão
+geral, com a lista de materiais
+(Figura~\ref{fig:placa-esquematico-geral}); a parte de potência e da
+Jetson (Figura~\ref{fig:placa-esquematico-potencia}); e a parte de
+sinais (Figura~\ref{fig:placa-esquematico-sinais}).
+
+\folhapaisagem{placa-esquematico.pdf}{page=1}{Placa unificadora, folha 1: visão geral e lista de materiais}{fig:placa-esquematico-geral}{Elaborada pelo autor}
+
+\folhapaisagem{placa-esquematico.pdf}{page=2}{Placa unificadora, folha 2: potência e Jetson}{fig:placa-esquematico-potencia}{Elaborada pelo autor}
+
+\folhapaisagem{placa-esquematico.pdf}{page=3}{Placa unificadora, folha 3: sinais (ESP32, MD10C e INA240)}{fig:placa-esquematico-sinais}{Elaborada pelo autor}
+
+\subsection{Componentes}
+
+A Tabela~\ref{tab:placa-componentes} agrupa os componentes da placa pela
+função. Os valores são os mesmos do esquemático do robô
+(Seção~\ref{sec:res-eletrica}); a placa é a implementação física desses
+circuitos.
+
+\begin{table}[H]
+	\centering
+	\caption{Componentes da placa unificadora}
+	\label{tab:placa-componentes}
+	\small
+	\begin{tabular}{L{2.6cm} L{5.8cm} L{6.3cm}}
+		\cabecalhotabela \textbf{Referências} & \textbf{Valor} &
+		\textbf{Função} \\ \fimcabecalhotabela
+		F1 & Fusível de lâmina ATO de 15~A &
+		Proteção da bateria e da fiação principal \\ \midrule
+		F2, F4 & Fusíveis de vidro 5~$\times$~20~mm de 3~A &
+		Proteção da entrada da Jetson (F2) e do carregador (F4) \\
+		\midrule
+		D1, L1, C1, C2 & Diodo SB540; indutor de 10~$\mu$H e 5~A;
+		capacitores de 470~$\mu$F e 35~V e de 100~nF &
+		Filtro de entrada da Jetson e proteção contra inversão de
+		polaridade \\ \midrule
+		R1, R2, C3 & 100~k$\Omega$, 18~k$\Omega$ e 100~nF &
+		Divisor de tensão da bateria (VBAT\_SENSE) \\ \midrule
+		R3, R4 & 10~k$\Omega$ &
+		\textit{Pull-down} dos PWM: motores parados enquanto o ESP32
+		inicializa \\ \midrule
+		R5, C4 e R6, C5 & 100~$\Omega$ e 100~nF &
+		Filtros RC das saídas dos INA240, com corte em cerca de
+		16~kHz \\ \midrule
+		J1 a J10 & Bornes KF301, passo de 5,08~mm &
+		Ligações de potência \\ \midrule
+		J11 a J13 & Bornes KF128, passo de 2,54~mm &
+		Ligações de sinal \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
+
+\subsection{Bornes e ligações}
+
+Os bornes ficam nas bordas da placa, para que os fios entrem sem passar
+por cima dos componentes. Os de potência, maiores, ocupam as bordas de
+cima e das laterais; os de sinal, menores, ocupam a borda de baixo. Com
+isso, a potência fica na metade de cima da placa e os sinais, na metade
+de baixo. A Tabela~\ref{tab:placa-bornes} lista os bornes e o que se
+liga em cada um.
+
+\begin{table}[H]
+	\centering
+	\caption{Bornes da placa unificadora}
+	\label{tab:placa-bornes}
+	\small
+	\begin{tabular}{L{1.3cm} L{1.2cm} L{3.4cm} L{8.2cm}}
+		\cabecalhotabela \textbf{Borne} & \textbf{Vias} & \textbf{Bloco} &
+		\textbf{Ligações} \\ \fimcabecalhotabela
+		J1 & 2 & Bateria & BAT+ e BAT$-$ \\ \midrule
+		J6 & 2 & Carregador & Positivo (por F4) e negativo \\ \midrule
+		J2 & 3 & Relé K1 & Contatos NC, COM e NO \\ \midrule
+		J4 & 2 & Relé K2 & Contatos COM e NO \\ \midrule
+		J8 & 4 & Drivers MD10C & Alimentação VB+ e VB$-$ dos dois
+		drivers \\ \midrule
+		J7 & 2 & Volt-amperímetro & Ligações de terra do medidor \\
+		\midrule
+		J3 & 4 & SW1 e K1 & Chave geral e bobina do relé K1 \\ \midrule
+		J9 & 3 & SW2 e medidor & Chave da Jetson e tensão do medidor \\
+		\midrule
+		J5 & 4 & SW3 e K2 & Chave dos motores e bobina do relé K2 \\
+		\midrule
+		J10 & 2 & Jetson & Entrada de alimentação filtrada \\ \midrule
+		J11 & 6 & Lado esquerdo & MD10C (GND, PWM, DIR) e INA240 (GND,
+		saída, alimentação) \\ \midrule
+		J12 & 10 & ESP32 & GPIO 25, 26, 27, 13, 34, 35 e 32, GND e dois
+		pinos de 3,3~V \\ \midrule
+		J13 & 6 & Lado direito & Mesmas ligações do J11, para o lado
+		direito \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
+
+As ligações são feitas por baixo da placa, com trilhas de solda. As
+trilhas de potência são reforçadas com fio de cobre de 1,5~mm$^2$
+(16~AWG) soldado em todas as ilhas do caminho, para suportar a corrente
+dos motores. Por cima, três fios isolados completam as ligações que não
+podem ser feitas por baixo sem cruzar outras trilhas: a ligação entre o
+terra de potência e o terra de sinal, feita em um único ponto, ao lado do
+F2, para que a corrente dos motores não circule pelo terra dos sinais;
+uma ponte de terra sobre a trilha do VBAT\_SENSE; e a ligação entre as
+alimentações de 3,3~V dos dois INA240.
+
+\subsection{Layout}
+
+A Figura~\ref{fig:placa-fisica} mostra a placa no editor de placas do
+KiCad, com a posição de cada componente e de cada borne na grade de
+furos da placa universal.
+
+\begin{figure}[H]
+	\centering
+	\caption{Placa unificadora no editor de placas do KiCad}
+	\label{fig:placa-fisica}
+	\includegraphics[viewport=160 245 435 465,clip,width=\textwidth]{figuras/placa-fisica.pdf}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{figure}
+
+\subsection{Projeto da placa descrito em código}
+
+O projeto da placa não foi desenhado à mão no KiCad: ele é gerado por
+\textit{scripts} em Python a partir de uma única descrição. O arquivo
+\texttt{layout.py} define a posição de cada componente na grade de furos,
+as trilhas de solda e os fios por cima. A partir dele, o
+\texttt{gerar\_placa.py} gera o esquemático e a placa no KiCad, e o
+\texttt{render.py} gera imagens de referência para a soldagem. Como o
+esquemático, a placa e as imagens saem da mesma descrição, eles não
+podem divergir.
+
+Antes de gerar os arquivos, uma rotina de verificação percorre o modelo e
+aponta erros que, em uma placa universal, só apareceriam depois da
+solda: dois pinos no mesmo furo, componentes sobrepostos ou com pinos de
+outro componente por baixo, trilhas de redes diferentes passando pelo
+mesmo furo (curto-circuito), trilhas passando por pinos de outra rede,
+fios por cima sem trilha correspondente e redes desconectadas. Essa
+abordagem aplica ao projeto de hardware práticas da engenharia de
+\textit{software}: a placa é versionada como código, no repositório do
+projeto, e cada alteração é verificada automaticamente antes de chegar à
+bancada.
+% TODO: registrar a montagem da placa (fotos) e os testes de continuidade
+% quando a placa for soldada.
+
+\section{Montagem e validação em bancada}
+\label{sec:res-montagem}
+
+As peças estruturais foram impressas em 3D e montadas conforme o
+modelo. A Figura~\ref{fig:foto-bateria} mostra o nível inferior: a
+bateria ocupa o compartimento central da caixa, e os dois módulos de
+relé, um para a alimentação geral e outro para a dos motores, ficam nas
+placas laterais, ao lado das rodas. Os cabos dos motores sobem pelas
+laterais até o nível superior.
+
+\begin{figure}[H]
+	\centering
+	\caption{Nível inferior do robô: bateria no compartimento central e
+		módulos de relé nas laterais}
+	\label{fig:foto-bateria}
+	\includegraphics[height=11cm,keepaspectratio]{figuras/foto-bateria-reles.jpeg}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{figure}
+
+A Figura~\ref{fig:foto-pesagem} mostra o nível superior durante a
+montagem. Os dois drivers MD10C foram empilhados com espaçadores, o que
+economiza espaço na placa, e o ESP32 foi montado em uma placa adaptadora
+com bornes, o que facilita trocar as ligações durante os ensaios. Junto
+dos drivers estão os capacitores eletrolíticos da alimentação dos
+motores (Seção~\ref{sec:res-eletrica}). Nessa montagem, o robô foi
+pesado e a balança indicou 3,70~kg.
+% TODO: confirmar quais componentes estavam montados na pesagem (bateria,
+% Jetson, LiDAR, camera) e incluir a massa do robo completo.
+
+\begin{figure}[H]
+	\centering
+	\caption{Nível superior durante a montagem, com o robô na balança}
+	\label{fig:foto-pesagem}
+	\includegraphics[width=0.85\textwidth,keepaspectratio]{figuras/foto-pesagem.jpeg}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{figure}
+
+A Figura~\ref{fig:foto-bancada} mostra o robô na bancada, durante os
+primeiros ensaios. Os circuitos ainda em teste foram montados em
+protoboard, sobre a placa superior, para que pudessem ser alterados
+antes de passarem para uma placa definitiva.
+
+\begin{figure}[H]
+	\centering
+	\caption{Robô na bancada durante os ensaios, com os circuitos de teste
+		em protoboard}
+	\label{fig:foto-bancada}
+	\includegraphics[height=12cm,keepaspectratio]{figuras/foto-montagem-bancada.jpeg}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{figure}
+
+Os componentes foram validados um a um, cada um com um programa de teste
+próprio, antes de qualquer integração. A maior parte desses ensaios foi
+feita na primeira versão do robô, que usava um Raspberry Pi 3 como
+computador embarcado; o teste de locomoção já foi feito com o ESP32. A
+Tabela~\ref{tab:validacao} resume os ensaios e os resultados obtidos, e
+os programas estão no repositório do projeto (Apêndice~\ref{ap:repositorio}).
+
+\begin{table}[H]
+	\centering
+	\caption{Validação dos componentes em bancada}
+	\label{tab:validacao}
+	\small
+	\begin{tabular}{L{2.6cm} L{5.6cm} L{6.5cm}}
+		\cabecalhotabela \textbf{Componente} & \textbf{Ensaio} &
+		\textbf{Resultado} \\ \fimcabecalhotabela
+		Motores e encoders &
+		Programas de teste com os modos encoder, direção, varredura, degrau
+		e giro, com rampa de aceleração e proteção contra motor travado &
+		Programas prontos para verificar o sentido de giro e de contagem e
+		os níveis e bordas de cada canal; o número de contagens por volta
+		ainda será medido \\ \midrule
+		ESP32 e MD10C &
+		Teste de locomoção, com comandos pelo monitor serial ou por
+		Bluetooth, com as rodas suspensas &
+		Acionamento dos dois lados pelo ESP32, com os pinos da
+		Tabela~\ref{tab:pinos-esp32} \\ \midrule
+		RPLIDAR C1 &
+		Leitura em Python e pelo driver \texttt{sllidar\_ros2} do ROS~2 &
+		Sensor reconhecido (\textit{firmware} 1.02, \textit{hardware} rev.
+		18), saúde normal, modo Standard, 5~kHz de amostragem e 10~Hz de
+		varredura \\ \midrule
+		Astra Pro &
+		Leitura da profundidade por um programa em C, contra o SDK OpenNI2
+		do fabricante &
+		Cerca de 30 quadros por segundo; cerca de 1044~mm medidos no
+		centro; sem medida abaixo de cerca de 0,6~m \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
+
+Os ensaios da primeira versão também mostraram um limite do Raspberry
+Pi 3: com o LiDAR, a câmera e o Wi-Fi ligados ao mesmo tempo, o sistema
+registrou subtensão na alimentação, com redução da frequência do
+processador e desconexões dos dispositivos USB. Esse resultado, somado à
+falta de capacidade para executar o mapeamento e a navegação a bordo,
+levou à troca pela Jetson Orin Nano, alimentada direto pela bateria com
+filtro próprio (Seção~\ref{sec:res-eletrica}).

@@ -1,12 +1,147 @@
 \begin{apendicesenv}
 
-\partapendices
-\chapter{Primeiro Apêndice}
+\titulodivisao{\apendicesname}{Repositório do projeto}
+\label{ap:repositorio}
 
-Texto do primeiro apêndice.
+Todo o material desenvolvido neste trabalho está no repositório
+\url{https://github.com/FelipeFreire-gf/arena}. Cada parte do projeto fica
+em uma \textit{branch} própria, para que o código de teste, os projetos
+elétricos e o texto evoluam de forma independente. A
+Tabela~\ref{tab:branches} descreve as \textit{branches}.
 
-\chapter{Segundo Apêndice}
+\begin{table}[H]
+	\centering
+	\caption{\textit{Branches} do repositório do ARENA}
+	\label{tab:branches}
+	\small
+	\begin{tabular}{L{3.2cm} L{6.2cm} L{5.3cm}}
+		\cabecalhotabela \textbf{\textit{Branch}} & \textbf{Conteúdo} &
+		\textbf{Seção relacionada} \\ \fimcabecalhotabela
+		\texttt{main} &
+		Descrição do projeto e licença &
+		-- \\ \midrule
+		\texttt{latex} &
+		Texto deste trabalho, em \LaTeX &
+		Todo o documento \\ \midrule
+		\texttt{motorEncoders} &
+		Programas de teste dos motores e dos encoders &
+		Seção~\ref{sec:res-montagem} \\ \midrule
+		\texttt{lidar} &
+		Programas de leitura e visualização do LiDAR e da profundidade da
+		câmera &
+		Seção~\ref{sec:res-montagem} \\ \midrule
+		\texttt{testev1} &
+		Teste de locomoção do ESP32 com os dois MD10C (PlatformIO) &
+		Seção~\ref{sec:res-montagem} \\ \midrule
+		\texttt{eletricaArena} &
+		Esquemático elétrico do robô no KiCad &
+		Seção~\ref{sec:res-eletrica} \\ \midrule
+		\texttt{placaUnificadora} &
+		Projeto da placa unificadora no KiCad e \textit{scripts} que o
+		geram e verificam &
+		Seção~\ref{sec:res-placa} \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
 
-Texto do segundo apêndice.
+\chapter{Procedimento de operação do robô}
+\label{ap:operacao}
+
+Este apêndice reúne os procedimentos para ligar, desligar e carregar o
+robô, conforme o projeto elétrico da Seção~\ref{sec:res-eletrica}.
+
+\section{Ligar e desligar}
+
+A Tabela~\ref{tab:ligar} mostra a ordem de ligação das chaves. Para
+desligar, segue-se a ordem inversa: primeiro os motores, depois a
+Jetson e, por último, a chave geral. Antes de desligar a chave da
+Jetson, o sistema operacional deve ser encerrado.
+
+\begin{table}[H]
+	\centering
+	\caption{Ordem de ligação das chaves}
+	\label{tab:ligar}
+	\small
+	\begin{tabular}{L{1.2cm} L{3.6cm} L{9.9cm}}
+		\cabecalhotabela \textbf{Passo} & \textbf{Chave} &
+		\textbf{Efeito} \\ \fimcabecalhotabela
+		1 & SW1, geral (vermelha) &
+		Aciona o relé K1 e energiza o barramento principal; o carregador
+		fica sem tensão \\ \midrule
+		2 & SW2, Jetson (azul) &
+		Liga a Jetson, que alimenta o ESP32 pela USB \\ \midrule
+		3 & SW3, motores (amarela) &
+		Aciona o relé K2 e energiza os drivers dos motores \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
+
+Ligar os motores por último garante que o ESP32 já esteja em operação,
+com os PWM em zero, quando os drivers receberem alimentação. Nos ensaios
+iniciais, a bateria é substituída por uma fonte de bancada com limite de
+corrente, e as rodas ficam suspensas (Seção~\ref{sec:seguranca}).
+
+\section{Carga da bateria}
+
+Com a chave geral desligada, o relé K1 fica na posição de repouso e liga
+a bateria apenas ao conector do carregador, protegido pelo fusível F4; o
+resto do robô fica isolado. A bateria pode, assim, ser carregada sem ser
+retirada do robô. A Tabela~\ref{tab:carga} resume os parâmetros de carga
+da bateria de chumbo-ácido de 12~V e 9~Ah.
+
+\begin{table}[H]
+	\centering
+	\caption{Parâmetros de carga da bateria}
+	\label{tab:carga}
+	\small
+	\begin{tabular}{L{6cm} L{8.7cm}}
+		\cabecalhotabela \textbf{Parâmetro} & \textbf{Valor} \\
+		\fimcabecalhotabela
+		Tensão de carga & 14,4 a 14,7~V \\ \midrule
+		Corrente de carga recomendada & 0,9~A \\ \midrule
+		Corrente de carga máxima & 2,7~A \\ \midrule
+		Estado das chaves durante a carga & Todas desligadas \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
+
+\chapter{Ligação dos motores e encoders}
+\label{ap:motores}
+
+Cada motorredutor JGB37-520 tem um cabo de seis fios, que leva a
+alimentação do motor e os sinais do encoder. A
+Tabela~\ref{tab:cabo-motor} mostra a função de cada fio e onde ele é
+ligado. Os dois motores de cada lado são ligados em paralelo na saída do
+driver, mas só o encoder do motor dianteiro é lido; os fios de encoder
+dos motores traseiros ficam sem ligação.
+
+\begin{table}[H]
+	\centering
+	\caption{Cores e ligações do cabo do JGB37-520}
+	\label{tab:cabo-motor}
+	\small
+	\begin{tabular}{L{2cm} L{3.8cm} L{8.9cm}}
+		\cabecalhotabela \textbf{Cor} & \textbf{Função} &
+		\textbf{Ligação} \\ \fimcabecalhotabela
+		Branco & Motor (M+) &
+		Entrada IN$-$ do INA240, que leva ao \textit{shunt} \\ \midrule
+		Vermelho & Motor (M$-$) &
+		Saída MB do MD10C \\ \midrule
+		Azul & Alimentação do encoder &
+		3,3~V do ESP32 (só o motor dianteiro) \\ \midrule
+		Verde & Canal A do encoder &
+		GPIO~18 (esquerdo) ou GPIO~22 (direito) \\ \midrule
+		Amarelo & Canal B do encoder &
+		GPIO~19 (esquerdo) ou GPIO~23 (direito) \\ \midrule
+		Preto & Terra do encoder &
+		GND (só o motor dianteiro) \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
+
+Se um lado girar no sentido contrário ao comandado, basta inverter os
+fios M+ e M$-$ dos dois motores daquele lado. Se o sentido de contagem do
+encoder ficar invertido em relação ao giro, troca-se a ordem dos canais
+A e B no \textit{firmware}, sem mexer na fiação.
 
 \end{apendicesenv}

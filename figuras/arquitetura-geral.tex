@@ -1,0 +1,92 @@
+% Arquitetura geral do ARENA: componentes e ligacoes.
+% Incluida em editaveis/proposta.tex com \input{figuras/arquitetura-geral}.
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+		font=\sffamily,
+		nome/.style={font=\sffamily\bfseries\footnotesize, align=center},
+		rotulo/.style={font=\sffamily\bfseries\scriptsize, align=center},
+		seta/.style={-{Stealth[length=2.4mm]}, line width=0.7pt},
+		duasetas/.style={{Stealth[length=2.4mm]}-{Stealth[length=2.4mm]}, line width=0.7pt},
+		energia/.style={-{Stealth[length=2.4mm]}, line width=0.9pt, dashed, red!70!black},
+		painel/.style={font=\sffamily\large, text=black!80},
+	]
+	% ------------------------------------------------------------ paineis
+	\node[painel] at (3.2,11.0) {BAIXO NÍVEL};
+	\node[painel] at (10.0,11.0) {ALTO NÍVEL};
+	\node[painel] at (15.6,11.0) {ESTAÇÃO};
+	\draw[dotted, line width=0.8pt, black!50] (6.8,0) -- (6.8,10.6);
+	\draw[dashed, line width=0.8pt, black!60] (13.4,0) -- (13.4,11.4);
+	\node[font=\sffamily\scriptsize, text=black!60, align=center] at (10.0,10.45) {robô};
+	\node[font=\sffamily\scriptsize, text=black!60, align=center] at (3.2,10.45) {robô};
+
+	% ------------------------------------------------------------ baixo nivel
+	\node (esp) at (4.8,5.4) {\includegraphics[width=2.6cm]{figuras/arq-esp32.png}};
+	\node[nome, above=0pt of esp] {ESP32};
+
+	\node (md) at (1.2,8.3) {\includegraphics[height=1.6cm]{figuras/md10c.png}};
+	\node[nome, above=-2pt of md] {Cytron MD10C (2)};
+
+	\node (ina) at (1.2,5.4) {\includegraphics[height=1.3cm]{figuras/ina240.jpg}};
+	\node[nome, below=-2pt of ina] {INA240 + \textit{shunt} (2)};
+
+	\node (mot) at (1.2,1.7) {\includegraphics[height=1.6cm]{figuras/arq-motor.png}};
+	\node[nome, below=-1pt of mot] {JGB37-520 com\\encoder (4)};
+
+	\draw[seta] ([xshift=3mm]esp.north west) |- node[rotulo, right, pos=0.3] {PWM + DIR} ([yshift=-3mm]md.east);
+	\draw[seta] (md.south) -- node[rotulo, right] {tensão nos\\motores} ([yshift=3mm]ina.north);
+	\draw[seta] ([yshift=-7mm]ina.south) -- node[rotulo, right] {corrente\\medida} ([yshift=1mm]mot.north);
+	\draw[seta] (ina.east) -- node[rotulo, above] {corrente\\(ADC)} (esp.west);
+	\draw[seta] (mot.east) -- node[rotulo, sloped, below] {encoders A/B (PCNT)} ([xshift=3mm]esp.south west);
+
+	% ------------------------------------------------------------ alto nivel
+	\node (jet) at (10.0,5.4) {\includegraphics[width=2.9cm]{figuras/jetson-orin-nano.jpg}};
+	\node[nome, below=0pt of jet] {NVIDIA Jetson Orin Nano};
+	\node[rotulo, below=12pt of jet, font=\sffamily\scriptsize] {ROS 2: odometria, SLAM e Nav2};
+
+	\node (lid) at (8.4,8.7) {\includegraphics[height=1.4cm]{figuras/rplidar-c1.png}};
+	\node[nome, above=-2pt of lid] {RPLIDAR C1};
+	\node (ast) at (11.7,8.7) {\includegraphics[height=1.4cm]{figuras/astra-pro.jpg}};
+	\node[nome, above=-2pt of ast] {Orbbec Astra Pro};
+	\node (imu) at (10.0,1.4) {\includegraphics[height=1.2cm]{figuras/bno055.jpg}};
+	\node[nome, below=-1pt of imu] {IMU BNO055};
+
+	\draw[seta] (lid.south) -- node[rotulo, right] {USB} ([xshift=-6mm]jet.north);
+	\draw[seta] (ast.south) -- node[rotulo, left] {USB} ([xshift=6mm]jet.north);
+	\draw[seta] (imu.north) -- node[rotulo, right] {UART} ([yshift=-9mm]jet.south);
+
+	% ESP32 <-> Jetson
+	\draw[seta] ([yshift=4mm]esp.east) -- node[rotulo, above] {medidas} ([yshift=4mm]jet.west);
+	\draw[seta] ([yshift=-4mm]jet.west) -- node[rotulo, below] {referências} ([yshift=-4mm]esp.east);
+	\node[font=\sffamily\scriptsize, fill=white, inner sep=1pt] at ($(esp.east)!0.5!(jet.west)$) {USB (serial)};
+
+	% ------------------------------------------------------------ energia
+	\node[draw, rounded corners=3pt, line width=0.7pt, align=center,
+		font=\sffamily\scriptsize, minimum width=3.1cm] (bat) at (4.6,9.1)
+		{\textbf{Bateria 12 V 9 Ah}\\placa unificadora\\(fusíveis, relés e filtro)};
+	\draw[energia] (bat.west) -- node[rotulo, above, text=red!70!black] {12 V} ([yshift=4mm]md.east);
+	\draw[energia] (bat.east) -- (7.3,9.1) -- node[rotulo, left, text=red!70!black] {12 V\\filtrado} (7.3,7.1) -| ([xshift=-12mm]jet.north);
+
+	% ------------------------------------------------------------ estacao
+	% notebook desenhado
+	\begin{scope}[shift={(15.6,4.8)}]
+		\draw[line width=0.9pt, fill=blue!8, rounded corners=1.5pt] (-1.0,0) rectangle (1.0,1.25);
+		\draw[line width=0.6pt, fill=blue!35] (-0.85,0.15) rectangle (0.85,1.1);
+		\draw[line width=0.9pt, fill=black!15, rounded corners=1pt] (-1.25,-0.18) -- (1.25,-0.18) -- (1.05,0) -- (-1.05,0) -- cycle;
+		\node[nome] at (0,-0.55) {Notebook};
+		\node[rotulo, font=\sffamily\scriptsize] at (0,-0.9) {RViz e teleoperação};
+	\end{scope}
+	\coordinate (note) at (14.35,5.4);
+
+	% usuario desenhado
+	\begin{scope}[shift={(15.6,1.2)}]
+		\fill[black!85] (0,0.75) circle (0.28);
+		\fill[black!85] (-0.5,0) .. controls (-0.5,0.45) and (0.5,0.45) .. (0.5,0) -- cycle;
+		\node[nome] at (0,-0.3) {Usuário};
+	\end{scope}
+
+	\draw[seta] ([yshift=3mm]jet.east) -- node[rotulo, above] {mapa, pose\\e sensores} ([yshift=3mm]note);
+	\draw[seta] ([yshift=-3mm]note) -- node[rotulo, below] {destino e\\comandos} ([yshift=-3mm]jet.east);
+	\node[font=\sffamily\scriptsize, fill=white, inner sep=1pt] at ($(jet.east)!0.5!(note)$) {Wi-Fi};
+	\draw[seta] (15.6,2.25) -- node[rotulo, right] {define o\\destino} (15.6,3.75);
+\end{tikzpicture}%
+}

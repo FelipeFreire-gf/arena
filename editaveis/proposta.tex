@@ -22,6 +22,24 @@ para esses robôs. O controle é dividido em dois níveis:
 	Essas tarefas exigem processamento, mas toleram variações de tempo.
 \end{itemize}
 
+A Figura~\ref{fig:arquitetura-geral} mostra a arquitetura geral do
+sistema. No baixo nível, o ESP32 aciona os dois drivers MD10C e lê os
+encoders dos motores e a corrente de cada lado, medida pelos INA240. No
+alto nível, a Jetson recebe as medidas do ESP32 pela USB, lê o LiDAR, a
+câmera e a IMU e executa o ROS~2. A bateria alimenta os motores e a
+Jetson por meio da placa unificadora, que reúne os fusíveis, os relés e o
+filtro de entrada da Jetson. Fora do robô, um notebook ligado por Wi-Fi
+mostra o mapa e permite ao usuário definir o destino e teleoperar o
+robô.
+
+\begin{figure}[H]
+	\centering
+	\caption{Arquitetura geral do ARENA}
+	\label{fig:arquitetura-geral}
+	\input{figuras/arquitetura-geral}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{figure}
+
 A Jetson Orin Nano usada neste trabalho foi cedida pelo laboratório e,
 depois da conclusão do trabalho, será instalada em um dos robôs Pioneer,
 levando consigo a arquitetura e o software validados no ARENA.
@@ -29,21 +47,76 @@ levando consigo a arquitetura e o software validados no ARENA.
 \section{Requisitos}
 \label{sec:requisitos}
 
-Os requisitos a seguir foram definidos com os orientadores:
+Os requisitos foram definidos com os orientadores, a partir das
+necessidades da modernização dos robôs Pioneer, e divididos em dois
+grupos. Os requisitos funcionais (RF) descrevem o que o robô deve fazer:
+controlar os motores, navegar, registrar dados e se proteger. Os
+requisitos não funcionais (RNF) descrevem como o sistema deve ser
+construído: a divisão entre os níveis de controle, o tempo de resposta,
+a segurança independente do software e a possibilidade de transferência
+para os Pioneer. As Tabelas~\ref{tab:rf} e~\ref{tab:rnf} apresentam os
+dois grupos; a prioridade de cada um no desenvolvimento é definida no
+\textit{backlog} da Seção~\ref{sec:backlog}.
 
-\begin{enumerate}
-	\item Cada lado do robô deve ter um controlador PI de corrente, formando
-	um sistema de duas entradas e duas saídas;
-	\item O robô deve se movimentar e navegar de forma autônoma com ROS~2;
-	\item O controle de baixo nível deve rodar em um microcontrolador
-	dedicado, e o alto nível em um computador embarcado;
-	\item O robô deve ter botão de emergência e proteção contra
-	sobrecorrente;
-	\item O robô deve registrar, de forma sincronizada, os comandos, a
-	velocidade das rodas, a corrente dos motores e as leituras da IMU, para
-	a avaliação do controle e da navegação;
-	\item A arquitetura deve poder ser transferida para os robôs Pioneer.
-\end{enumerate}
+\begin{table}[H]
+	\centering
+	\caption{Requisitos funcionais do ARENA}
+	\label{tab:rf}
+	\small
+	\begin{tabular}{L{1.4cm} L{10.3cm} L{3cm}}
+		\cabecalhotabela \textbf{ID} & \textbf{Requisito} &
+		\textbf{Categoria} \\ \fimcabecalhotabela
+		RF01 & Controlar a corrente de cada lado do robô com um controlador
+		PI, formando um sistema de duas entradas e duas saídas. &
+		Controle \\ \midrule
+		RF02 & Receber comandos de velocidade do ROS~2 e convertê-los em
+		referências de corrente para cada lado. &
+		Controle \\ \midrule
+		RF03 & Publicar no ROS~2 a odometria e os dados da IMU, do LiDAR e
+		da câmera. &
+		Integração \\ \midrule
+		RF04 & Mapear o ambiente e navegar de forma autônoma até um ponto do
+		mapa, desviando dos obstáculos. &
+		Navegação \\ \midrule
+		RF05 & Registrar de forma sincronizada os comandos, a velocidade das
+		rodas, a corrente dos motores e as leituras da IMU. &
+		Registro de dados \\ \midrule
+		RF06 & Desligar os motores quando a corrente medida passar de um
+		limite. &
+		Segurança \\ \midrule
+		RF07 & Parar o robô quando os comandos de velocidade deixarem de
+		chegar. &
+		Segurança \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\caption{Requisitos não funcionais do ARENA}
+	\label{tab:rnf}
+	\small
+	\begin{tabular}{L{1.4cm} L{10.3cm} L{3cm}}
+		\cabecalhotabela \textbf{ID} & \textbf{Requisito} &
+		\textbf{Categoria} \\ \fimcabecalhotabela
+		RNF01 & Executar o controle de baixo nível em um microcontrolador
+		dedicado e o de alto nível em um computador embarcado. &
+		Arquitetura \\ \midrule
+		RNF02 & Executar a malha de corrente com período de amostragem fixo,
+		independente da carga de processamento do computador embarcado. &
+		Desempenho \\ \midrule
+		RNF03 & Permitir desligar os motores por uma chave física, sem
+		depender do software e sem desligar o computador embarcado. &
+		Segurança \\ \midrule
+		RNF04 & Permitir a transferência da arquitetura aos robôs Pioneer
+		apenas com ajustes de pinagem e de parâmetros. &
+		Portabilidade \\ \midrule
+		RNF05 & Usar componentes de custo acessível e \textit{software}
+		livre. &
+		Custo \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
 
 \section{Arquitetura de hardware}
 \label{sec:hardware}
@@ -58,7 +131,7 @@ A Tabela~\ref{tab:componentes} resume os componentes adotados.
 		\cabecalhotabela \textbf{Função} & \textbf{Componente} \\ \fimcabecalhotabela
 		Computador embarcado (alto nível) & NVIDIA Jetson Orin Nano \\
 		Microcontrolador (baixo nível) & ESP32 \\
-		Estrutura & Chassi 4WD de 20~cm $\times$ 21~cm \\
+		Estrutura & Chassi 4WD de 270,4~mm $\times$ 207~mm \\
 		Atuação & 4 motores JGB37-520 (12~V, 333~rpm) \\
 		Odometria & Encoders Hall em quadratura (11~PPR) \\
 		Acionamento & 2 drivers Cytron MD10C R3 \\
@@ -107,15 +180,16 @@ corrente.
 
 \subsection{Chassi, motores e encoders}
 
-A plataforma mecânica é um chassi 4WD \textit{skid-steer} de 20~cm de
-largura por 21~cm de comprimento, com rodas de 8~cm de diâmetro. Cada roda
+A plataforma mecânica é um robô 4WD \textit{skid-steer} de 270,4~mm de
+comprimento, 207~mm de largura e 181,2~mm de altura com a tampa
+(Seção~\ref{sec:res-mecanica}), com rodas de 65~mm de diâmetro. Cada roda
 é movida por um motorredutor JGB37-520 (Seção~\ref{sec:motorredutor}),
-de 12~V e 333~rpm no eixo de saída. Com rodas de 8~cm, a velocidade linear teórica sem
-carga é
+de 12~V e 333~rpm no eixo de saída. Com rodas de 65~mm, a velocidade
+linear teórica sem carga é
 \begin{equation}
 	\label{eq:vmax}
-	v_{max} = \pi D \frac{n}{60} = \pi \cdot 0{,}08 \cdot \frac{333}{60}
-	\approx 1{,}4~\mathrm{m/s},
+	v_{max} = \pi D \frac{n}{60} = \pi \cdot 0{,}065 \cdot \frac{333}{60}
+	\approx 1{,}13~\mathrm{m/s},
 \end{equation}
 em que $n$ é a velocidade do eixo em rpm. Os dois motores de cada lado
 recebem o mesmo comando, então medir uma roda por lado basta para estimar
@@ -150,8 +224,8 @@ um robô \textit{skid-steer}. Para medir a rotação de forma independente, o
 robô tem uma IMU Bosch BNO055 (Seção~\ref{sec:bno055}), que entrega a
 velocidade angular e a orientação já processadas pela fusão interna dos
 sensores. As leituras de aceleração e velocidade
-angular também fazem parte dos dados registrados.
-% TODO: confirmar a interface da IMU (I2C no ESP32 ou UART).
+angular também fazem parte dos dados registrados. A IMU é ligada à UART
+da Jetson, em modo UART, e lida por um \textit{driver} do ROS~2.
 
 \subsection{Sensor LiDAR}
 
@@ -177,9 +251,10 @@ iniciais, porém, a alimentação é feita por uma fonte de bancada, para
 separar os problemas de controle dos problemas de alimentação. Em uma
 etapa posterior, a alimentação da lógica e a dos motores serão separadas,
 para que os picos de corrente dos motores não afetem o computador
-embarcado. O robô tem ainda uma chave geral, medidores de tensão e de
-corrente e um botão de emergência que corta a alimentação dos motores.
-% TODO: definir o conversor que alimenta a Jetson e o ESP32.
+embarcado. O robô tem ainda uma chave geral, uma chave que corta a
+alimentação só dos motores e um medidor de tensão e de corrente
+(Seção~\ref{sec:res-eletrica}). A Jetson é alimentada direto pela
+bateria, por um filtro LC, e o ESP32, pela USB da Jetson.
 
 \subsection{Integração dos componentes}
 
@@ -194,18 +269,39 @@ A Tabela~\ref{tab:interfaces} mostra como os componentes se ligam.
 		MD10C (2) & ESP32 & PWM e DIR \\
 		Encoders dianteiros (2) & ESP32 & Quadratura (PCNT) \\
 		INA240 (2) & ESP32 & Analógica (ADC) \\
-		BNO055 & ESP32 & I$^2$C \\
-		ESP32 & Jetson & Serial (UART) \\
+		BNO055 & Jetson & Serial (UART) \\
+		ESP32 & Jetson & USB (serial) \\
 		RPLIDAR C1 & Jetson & USB (serial) \\
 		Astra Pro & Jetson & USB \\
 		Notebook (RViz) & Jetson & Wi-Fi \\
 	\end{tabular}
 	\legend{Fonte: Autor.}
 \end{table}
-% TODO: tabela de pinos do ESP32 quando a pinagem estiver definida.
+
+A pinagem do ESP32 está na Tabela~\ref{tab:pinos-esp32}, no capítulo de
+resultados.
 
 \section{Arquitetura de software}
 \label{sec:software}
+
+O \textit{software} é organizado em quatro camadas, mostradas na
+Figura~\ref{fig:arquitetura-software}. A primeira é o \textit{firmware} do
+ESP32, que executa o controle de corrente. A segunda é o nó da base, que
+liga o ESP32 ao ROS~2: converte os comandos de velocidade em referências
+de corrente e as medidas dos encoders em odometria. A terceira reúne a
+localização, o mapeamento e a navegação, que também recebem os dados dos
+\textit{drivers} dos sensores. A quarta é a visualização no notebook, por
+onde o usuário acompanha o robô e define o destino. Cada camada só
+conversa com as vizinhas, por interfaces bem definidas, o que permite
+trocar uma delas, como o controlador do ESP32, sem alterar as outras.
+
+\begin{figure}[H]
+	\centering
+	\caption{Arquitetura de \textit{software} do ARENA}
+	\label{fig:arquitetura-software}
+	\input{figuras/arquitetura-software}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{figure}
 
 \subsection{Firmware do microcontrolador}
 
@@ -218,7 +314,7 @@ marca de tempo, são enviadas à Jetson a cada período de comunicação.
 
 A comunicação com a Jetson usa um protocolo de mensagens sobre a serial,
 com mensagens de comando (referências e parâmetros do controlador) e
-de estado (contagens dos encoders, correntes, ciclos de trabalho, IMU e
+de estado (contagens dos encoders, correntes, ciclos de trabalho e
 indicadores de falha).
 % TODO: definir o formato das mensagens e as taxas.
 
@@ -233,6 +329,8 @@ indicadores de falha).
 	publica as medidas de baixo nível em tópicos próprios;
 	\item \textbf{Driver do LiDAR} (\texttt{sllidar\_ros2}): publica as
 	varreduras em \texttt{/scan};
+	\item \textbf{Driver da IMU} (\texttt{bno055}): lê a BNO055 pela UART
+	e publica as medidas em \texttt{/imu};
 	\item \textbf{Fusão de sensores} (\texttt{robot\_localization}): combina
 	a velocidade linear das rodas com a velocidade angular da IMU;
 	\item \textbf{Mapeamento} (\texttt{slam\_toolbox}) e \textbf{navegação}
@@ -253,7 +351,7 @@ A Tabela~\ref{tab:topicos} resume os principais tópicos.
 		\cabecalhotabela \textbf{Tópico} & \textbf{Tipo} & \textbf{Publicado por} & \textbf{Usado por} \\ \fimcabecalhotabela
 		\texttt{/cmd\_vel} & \texttt{Twist} & Nav2 ou teleoperação & nó da base \\
 		\texttt{/odom} & \texttt{Odometry} & nó da base & EKF \\
-		\texttt{/imu} & \texttt{Imu} & nó da base & EKF \\
+		\texttt{/imu} & \texttt{Imu} & driver da IMU & EKF \\
 		\texttt{/scan} & \texttt{LaserScan} & \texttt{sllidar\_node} & SLAM, Nav2 \\
 		\texttt{/odometry/filtered} & \texttt{Odometry} & EKF & Nav2 \\
 		\texttt{/map} & \texttt{OccupancyGrid} & \texttt{slam\_toolbox} & Nav2, RViz \\
