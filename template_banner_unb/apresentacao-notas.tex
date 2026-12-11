@@ -1,0 +1,12 @@
+% !TeX program = lualatex
+% Versão com as notas do apresentador, para o pdfpc: cada página tem o
+% slide à esquerda e as notas à direita.
+%
+% Compilar com LuaLaTeX (com o XeLaTeX, parte do texto sai branca):
+%   lualatex apresentacao-notas; bibtex apresentacao-notas;
+%   lualatex apresentacao-notas; lualatex apresentacao-notas
+%
+% Apresentar:
+%   pdfpc --notes=right apresentacao-notas.pdf
+\def\ComNotas{}
+\input{apresentacao}

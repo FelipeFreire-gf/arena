@@ -85,6 +85,28 @@ Scale = MatchLowercase
 \setbeamertemplate{blocks}[default]
 \setbeamertemplate{bibliography item}{\insertbiblabel}
 \setbeamertemplate{section in toc}[sections numbered]
+
+% NOTAS DO APRESENTADOR: o apresentacao-notas.tex define \ComNotas e gera
+% um PDF com o slide à esquerda e as notas à direita, para o pdfpc
+% (pdfpc --notes=right apresentacao-notas.pdf). Sem \ComNotas, as notas
+% ficam ocultas e o PDF sai normal. A versão com notas deve ser compilada
+% com LuaLaTeX: com o XeLaTeX, o texto sem cor explícita sai branco nas
+% páginas duplas.
+\ifdefined\ComNotas
+  \setbeameroption{show notes on second screen=right}
+\fi
+\setbeamertemplate{note page}{%
+  \vspace*{4mm}
+  {\small\bfseries\color{UnBAzul}\insertframetitle\par}
+  \vspace{2mm}
+  {\color{UnBVerde}\rule{\linewidth}{0.6pt}\par}
+  \vspace{2mm}
+  \begin{minipage}{\linewidth}
+    \normalsize
+    \setlength{\itemsep}{2mm}
+    \insertnote
+  \end{minipage}
+}
 \hypersetup{colorlinks=true,linkcolor=UnBAzul,urlcolor=UnBAzulMedio,citecolor=UnBVerdeEscuro}
 
 % =========================================================
@@ -216,13 +238,18 @@ Scale = MatchLowercase
 }
 
 % Texto de abertura logo após o título (entre chaves viraria subtítulo)
-\newcommand{\Lead}[1]{{\small #1\par}}
+\newcommand{\Lead}[1]{\par\noindent\begin{minipage}{\linewidth}\small #1\end{minipage}\par}
 
 \begin{document}
 
 % =========================================================
 \begin{frame}[plain,noframenumbering]
   \titlepage
+  \note{\begin{itemize}
+    \item Bom dia. Sou Felipe das Neves Freire, de Engenharia de Software.
+    \item Vou apresentar o TCC 1: o ARENA, robô 4WD com controle PI para navegação autônoma.
+    \item Orientador: prof. Renato Coral. Coorientador: prof. Daniel Muñoz.
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{Roteiro}
@@ -238,6 +265,11 @@ Scale = MatchLowercase
       \end{exampleblock}
     \end{column}
   \end{columns}
+  \note{\begin{itemize}
+    \item A apresentação segue a ordem do texto (ler as seções rapidamente).
+    \item Em uma frase: base robótica confiável, com PI de corrente, pronta para navegar com ROS~2.
+    \item E que valide a arquitetura da modernização dos Pioneer.
+  \end{itemize}}
 \end{frame}
 
 % =========================================================
@@ -275,6 +307,11 @@ Scale = MatchLowercase
       \end{tikzpicture}
     \end{column}
   \end{columns}
+  \note{\begin{itemize}
+    \item Pioneer: usados há anos; sem fabricação, sem suporte, eletrônica que não roda os algoritmos atuais.
+    \item Modernização: sai a placa controladora; entram microcontrolador (motores) e computador embarcado (navegação).
+    \item Apontar o diagrama: o ARENA fica no meio. Mesma arquitetura, escala menor, testada antes.
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{Justificativa}
@@ -310,6 +347,12 @@ Scale = MatchLowercase
   \vspace{1mm}
   {\footnotesize\color{UnBCinza}Engenharia de Software: arquitetura modular,
   com interfaces bem definidas entre o \textit{firmware} e os nós do ROS~2.\par}
+  \note{\begin{itemize}
+    \item Mexer num Pioneer é arriscado: se queimar, não há reposição. No ARENA o erro custa pouco.
+    \item Corrente: torque \(= K_t \cdot i\). Controlar corrente é controlar o esforço nas rodas.
+    \item Menos sensível à carga; a corrente denuncia roda travada ou parede: vira proteção.
+    \item PI: simples e conhecido. Foco de Software: arquitetura modular, interfaces bem definidas.
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{Questões de pesquisa}
@@ -326,6 +369,11 @@ Scale = MatchLowercase
           comandos de velocidade do Nav2 virem referências para as malhas de
           corrente de cada lado?
   \end{enumerate}
+  \note{\begin{itemize}
+    \item 1) Dá para construir, barato, a arquitetura de dois níveis?
+    \item 2) Um PI de corrente por lado basta para mover com estabilidade e segurança e navegar?
+    \item 3) Como ligar o baixo nível ao ROS~2: comandos do Nav2 viram referências de corrente.
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{Objetivos}
@@ -357,6 +405,10 @@ Scale = MatchLowercase
       \end{enumerate}
     \end{column}
   \end{columns}
+  \note{\begin{itemize}
+    \item Objetivo geral: ler o bloco rapidamente.
+    \item Específicos seguem as camadas: hardware, motores, \textit{firmware}, sintonia, ROS~2, navegação, documentação.
+  \end{itemize}}
 \end{frame}
 
 % =========================================================
@@ -397,6 +449,12 @@ Scale = MatchLowercase
       \end{exampleblock}
     \end{column}
   \end{columns}
+  \note{\begin{itemize}
+    \item \textit{Skid-steer}: rodas de cada lado juntas; o robô vira escorregando.
+    \item Inversa: \(v, \omega\) \(\to\) velocidade de cada lado. Direta: o contrário, para a odometria.
+    \item Escorregamento estraga o \(\omega\) dos encoders: entra o giroscópio da IMU.
+    \item Encoder: \(4 \times PPR \times R\) contagens por volta. \(v_{max} \approx 1{,}13\) m/s.
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{Motor CC, medição de corrente e controle PI}
@@ -433,6 +491,12 @@ Scale = MatchLowercase
       amplificador: \(V_o = G_{amp} R_s\, i_a + V_{ref}\).\par}
     \end{column}
   \end{columns}
+  \note{\begin{itemize}
+    \item Modelo: parte elétrica e mecânica. Termo destacado: torque \(= K_t \cdot i\).
+    \item Malha de corrente: 1ª ordem, constante de tempo de ms \(\Rightarrow\) malha rápida.
+    \item PI discreto: integral zera erro; \textit{anti-windup} para de integrar com PWM saturado.
+    \item Arranjo usual: cascata (corrente dentro, velocidade fora).
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{ROS~2, SLAM e navegação}
@@ -474,6 +538,12 @@ Scale = MatchLowercase
     \draw[seta] (base) -- node[rotulo,above]{\texttt{/odom}} (ekf);
     \draw[seta] (ekf.south) -- ++(0,-2.5mm) -| node[rotulo,pos=0.25,below]{\texttt{/odometry/filtered}} (nav.south);
   \end{tikzpicture}
+  \note{\begin{itemize}
+    \item (Pode passar rápido.) ROS~2: nós trocando mensagens por tópicos.
+    \item \texttt{robot\_localization}: Kalman juntando rodas e giroscópio.
+    \item \texttt{slam\_toolbox}: mapa com o LiDAR. Nav2: planeja e gera \texttt{/cmd\_vel}.
+    \item Mostrar o fluxo embaixo.
+  \end{itemize}}
 \end{frame}
 
 % =========================================================
@@ -529,6 +599,12 @@ Scale = MatchLowercase
     \node[titregiao,below=0.5mm of rb.south] {BAIXO NÍVEL: tempo real};
     \node[titregiao,below=0.5mm of ra.south] {ALTO NÍVEL: processamento};
   \end{tikzpicture}
+  \note{\begin{itemize}
+    \item SLIDE CENTRAL. Esquerda: ESP32 gera PWM, lê corrente (INA240) e encoders (PCNT). Tempo real.
+    \item Direita: Jetson recebe medidas pela USB, lê LiDAR, câmera e IMU, roda ROS~2.
+    \item Notebook por Wi-Fi: só mapa e destino.
+    \item Bateria alimenta motores e Jetson pela placa unificadora (fusíveis, relés, filtro).
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{Componentes de hardware}
@@ -544,7 +620,12 @@ Scale = MatchLowercase
   \Componente{astra-pro.jpg}{Orbbec Astra Pro}{profundidade, \(\approx\)30~fps}
   \\[2mm]
   {\scriptsize Chassi 4WD \textit{skid-steer} de 270,4\(\times\)207~mm, rodas de
-  65~mm e bateria de chumbo-ácido de 12~V e 9~Ah (a mesma dos Pioneer).}
+  65~mm e bateria de chumbo-ácido de 12~V e 9~Ah (a mesma dos Pioneer).\par}
+  \note{\begin{itemize}
+    \item (Pode passar rápido.) ESP32: periféricos de motor e dois núcleos.
+    \item INA240: mede corrente mesmo com o PWM chaveando o modo comum.
+    \item Bateria igual à dos Pioneer.
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{Requisitos}
@@ -578,6 +659,11 @@ Scale = MatchLowercase
       \end{block}
     \end{column}
   \end{columns}
+  \note{\begin{itemize}
+    \item Definidos com os orientadores.
+    \item Funcionais: controlar, publicar no ROS~2, navegar, registrar, se proteger.
+    \item Não funcionais: dois níveis separados, malha com período fixo, chave física, portabilidade.
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{\textit{Backlog} priorizado (MoSCoW)}
@@ -615,6 +701,11 @@ Scale = MatchLowercase
       \textit{Must have} vêm primeiro, camada por camada.}
     \end{column}
   \end{columns}
+  \note{\begin{itemize}
+    \item Requisitos viraram \textit{backlog} priorizado com MoSCoW.
+    \item \textit{Must have}: a base (PI, sensores, proteções, navegar até um ponto).
+    \item \textit{Won't have} deixa explícito o que NÃO faço: MPC, \textit{fuzzy}. Trabalho futuro.
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{Arquitetura de \textit{software} em camadas}
@@ -658,6 +749,11 @@ Scale = MatchLowercase
   \vspace{1mm}
   {\scriptsize\color{UnBCinza}Cada camada só conversa com as vizinhas: dá para
   trocar o controlador do ESP32 sem mexer no resto.}
+  \note{\begin{itemize}
+    \item Quatro camadas; cada uma só conversa com as vizinhas.
+    \item Exemplo: trocar o controlador do ESP32 sem mexer no resto.
+    \item Tabela: tópicos principais (não precisa ler tudo).
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{Estratégia de controle}
@@ -702,6 +798,11 @@ Scale = MatchLowercase
           \texttt{/cmd\_vel} (malha externa de velocidade), frequência da malha
           e método de sintonia.
   \end{itemize}
+  \note{\begin{itemize}
+    \item \texttt{/cmd\_vel} \(\to\) cinemática inversa \(\to\) referência de corrente (na Jetson).
+    \item No ESP32: PI compara com a corrente do INA240 e ajusta o PWM. Encoder volta para a odometria.
+    \item SER TRANSPARENTE: geração da referência, frequência e sintonia ficam para o TCC~2 (tendência: cascata).
+  \end{itemize}}
 \end{frame}
 
 % =========================================================
@@ -744,6 +845,12 @@ Scale = MatchLowercase
     \item Ferramentas livres e comuns na robótica: Fusion~360, KiCad, Python e C,
           ROS~2, RViz, Git/GitHub (uma \textit{branch} por parte do projeto) e \LaTeX.
   \end{itemize}
+  \note{\begin{itemize}
+    \item Incremental: etapa só começa quando a anterior foi validada em bancada.
+    \item Cada falha aponta para uma única camada.
+    \item Verde = fase 1, concluída no TCC~1. Azul = TCC~2.
+    \item Primeiros testes com fonte de bancada: não misturar bateria com controle.
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{Procedimentos de ensaio e métricas}
@@ -777,6 +884,11 @@ Scale = MatchLowercase
       \end{exampleblock}
     \end{column}
   \end{columns}
+  \note{\begin{itemize}
+    \item (Pode passar rápido.) Mesma ordem das camadas; primeiro suspenso, depois no chão.
+    \item Controle: IAE, sobressinal, acomodação, esforço. Navegação: erro final e colisões.
+    \item Tudo gravado com \texttt{ros2 bag}.
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{Segurança nos ensaios}
@@ -798,6 +910,11 @@ Scale = MatchLowercase
     Motores girando no \textit{boot} & \textit{Pull-down} de 10~k\(\Omega\) nos PWM & físico \\
     \bottomrule
   \end{tabular}
+  \note{\begin{itemize}
+    \item Cada risco tem uma medida.
+    \item Físicas (não dependem de software): chave que corta só os motores, fusíveis, \textit{pull-down}.
+    \item \textit{Firmware} (funciona mesmo se a Jetson travar): sobrecorrente e \textit{timeout} de comando.
+  \end{itemize}}
 \end{frame}
 
 % =========================================================
@@ -829,6 +946,11 @@ Scale = MatchLowercase
       \end{itemize}
     \end{column}
   \end{columns}
+  \note{\begin{itemize}
+    \item RESULTADOS. Tudo modelado no Fusion~360 antes de montar.
+    \item 270 \(\times\) 207 mm, dois níveis.
+    \item Embaixo: motores e bateria no centro (centro de massa baixo). Em cima: eletrônica, IMU perto do eixo.
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{Montagem}
@@ -849,6 +971,11 @@ Scale = MatchLowercase
     \includegraphics[height=0.62\textheight]{fig/tcc/foto-montagem-bancada.jpeg}\\[1mm]
     {\scriptsize Ensaios de bancada com circuitos em protoboard}
   \end{minipage}
+  \note{\begin{itemize}
+    \item Nível inferior: bateria e relés.
+    \item Nível superior: drivers empilhados; 3,70~kg nessa montagem.
+    \item Robô na bancada durante os ensaios.
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{Projeto elétrico (KiCad, revisão 2.6)}
@@ -874,6 +1001,12 @@ Scale = MatchLowercase
       \end{itemize}
     \end{column}
   \end{columns}
+  \note{\begin{itemize}
+    \item KiCad, seis folhas hierárquicas.
+    \item Chaves só acionam bobinas dos relés: corrente dos motores não passa por elas.
+    \item Chave dos motores corta os drivers sem desligar a Jetson.
+    \item Jetson: fusível, diodo contra inversão e filtro LC contra ruído dos motores.
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{Medição de corrente com o INA240}
@@ -915,6 +1048,11 @@ Scale = MatchLowercase
       \end{tikzpicture}
     \end{column}
   \end{columns}
+  \note{\begin{itemize}
+    \item \textit{Shunt} de 10~m\(\Omega\) + INA240 ganho 20, em 3,3~V, zero no meio da faixa.
+    \item APONTAR O GRÁFICO: faixa linear do ADC cobre só \(-7{,}5\) a \(+4\)~A.
+    \item Por isso: calibração com multímetro e verificar o limite positivo nos ensaios.
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{Placa unificadora}
@@ -942,6 +1080,11 @@ Scale = MatchLowercase
       \textbf{sem solda}.
     \end{column}
   \end{columns}
+  \note{\begin{itemize}
+    \item Jumpers e protoboard: mau contato, fio solto.
+    \item Placa unificadora: tudo que não é módulo pronto; todo fio em borne parafusado.
+    \item Destaque: terra de potência e de sinal unidos em UM ponto.
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{Placa descrita em código}
@@ -978,6 +1121,12 @@ Scale = MatchLowercase
       \end{exampleblock}
     \end{column}
   \end{columns}
+  \note{\begin{itemize}
+    \item AQUI ENTRA A ENGENHARIA DE SOFTWARE.
+    \item Placa descrita em Python; scripts geram esquemático, placa e imagens de soldagem.
+    \item Verificação acusa antes da solda erros como curto entre redes.
+    \item Mesma fonte: esquemático e placa não divergem.
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{Validação dos componentes em bancada}
@@ -1008,6 +1157,11 @@ Scale = MatchLowercase
     tinha folga para SLAM e Nav2 a bordo. Daí a troca pela Jetson, alimentada
     direto da bateria com filtro próprio.
   \end{alertblock}
+  \note{\begin{itemize}
+    \item Componentes validados um a um: motores (programas prontos), ESP32 acionou os dois lados, LiDAR 10~Hz, câmera \(\approx\)30~fps.
+    \item LIÇÃO: Raspberry Pi~3 com LiDAR + câmera + Wi-Fi teve subtensão, reduziu o clock e perdeu USB.
+    \item Não aguentaria SLAM e Nav2 a bordo: daí a Jetson.
+  \end{itemize}}
 \end{frame}
 
 % =========================================================
@@ -1050,6 +1204,11 @@ Scale = MatchLowercase
       \end{exampleblock}
     \end{column}
   \end{columns}
+  \note{\begin{itemize}
+    \item TCC~2: fechar o hardware (soldar placa, medir parâmetros).
+    \item \textit{Firmware} do PI e protocolo com a Jetson; sintonia.
+    \item Integração com ROS~2 até navegar; ensaios e documentação para os Pioneer.
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}{Considerações finais}
@@ -1067,6 +1226,11 @@ Scale = MatchLowercase
     \item Próximo passo: \textit{firmware} de controle e integração com o ROS~2,
           rumo à navegação autônoma.
   \end{itemize}
+  \note{\begin{itemize}
+    \item Escopo definido, arquitetura especificada, robô projetado e montado, componentes validados.
+    \item Próximo passo: controle e integração com o ROS~2.
+    \item Obrigado. Fico à disposição para perguntas.
+  \end{itemize}}
 \end{frame}
 
 \begin{frame}[allowframebreaks]{Referências}
@@ -1087,6 +1251,13 @@ Scale = MatchLowercase
   \vspace{6mm}
   {\small Felipe das Neves Freire}\par
   \vfill
+  \note{\begin{itemize}
+    \item Por que corrente? Torque proporcional; robustez à carga; proteção.
+    \item Por que ESP32? Jetson sem ADC e sem tempo real.
+    \item Dois encoders? Motores do lado em paralelo, mesmo comando.
+    \item ADC ruim? Filtro RC, amostra sincronizada ao PWM, calibração.
+    \item Sem MPC/fuzzy? Decisão de escopo; trocável pelas camadas.
+  \end{itemize}}
 \end{frame}
 
 \end{document}
