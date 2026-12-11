@@ -13,6 +13,28 @@ são os primeiros a sair. Os números são os do rodapé dos slides.
 | Resultados parciais | 18–24 | 5 min |
 | Próximos passos e fechamento | 25–26 | 1 min |
 
+## Como apresentar com as notas (pdfpc)
+
+As falas abaixo também estão dentro dos slides, como notas. O
+`apresentacao-notas.pdf` tem o slide à esquerda e as notas à direita; o pdfpc
+mostra o slide no projetor e as notas, o próximo slide e o cronômetro no
+notebook:
+
+```
+pdfpc --notes=right apresentacao-notas.pdf
+```
+
+- Ensaiar só no notebook: `pdfpc --notes=right -w both apresentacao-notas.pdf`.
+- Telas trocadas: acrescente `-s`.
+- Atalhos: setas (avançar e voltar), `B` (tela preta), `F` (congela o
+  projetor), `G` (ir para um slide), `Esc` (sair).
+- Sem pdfpc, use o `apresentacao.pdf` normal em qualquer leitor em tela cheia.
+
+Para gerar de novo a versão com notas, use **LuaLaTeX** (com o XeLaTeX parte do
+texto sai branca): `lualatex apresentacao-notas`, `bibtex apresentacao-notas` e
+mais duas vezes `lualatex apresentacao-notas`. As notas ficam em `\note{...}`
+no fim de cada frame do `apresentacao.tex`.
+
 ---
 
 ## Capa
