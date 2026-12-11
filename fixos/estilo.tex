@@ -71,6 +71,11 @@
 \setlength{\abovecaptionskip}{4pt}
 \setlength{\belowcaptionskip}{6pt}
 
+% --- Justificacao: folga extra para linhas com palavras que nao se
+% hifenizam (nomes de arquivos, termos em ingles), em vez de estourar a
+% margem ---
+\setlength{\emergencystretch}{2em}
+
 % --- Tabelas ---
 % Uso:
 %   \begin{tabular}{ll}
@@ -81,6 +86,9 @@
 \newcommand{\cabecalhotabela}{\rowcolor{verdetabela}}
 \newcommand{\fimcabecalhotabela}{%
 	\arrayrulecolor{verdeunb}\specialrule{0.8pt}{0pt}{0pt}\arrayrulecolor{black}}
+% Colunas de largura fixa: L{3cm} alinhada a esquerda, C{1cm} centralizada
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 
 % --- Palavras-chave do resumo e do abstract ---
 \newcommand{\palavraschave}[1]{%

@@ -137,3 +137,43 @@
 		\legend{Fonte: #5.}
 	\end{figure}%
 }
+
+% Titulo de Apendices ou Anexos no topo da pagina, como os capitulos sem
+% numero (Referencias), em vez da folha de divisao do abnTeX2 com o titulo
+% no meio. O primeiro apendice ou anexo comeca logo abaixo, na mesma pagina.
+% Uso, logo apos \begin{apendicesenv} ou \begin{anexosenv}:
+%   \titulodivisao{\apendicesname}{Titulo do primeiro apendice}
+\newcommand{\titulodivisao}[2]{%
+	\chapter*[#1]{#1}%
+	\phantomsection\addcontentsline{toc}{chapter}{#1}%
+	\let\clearforchaptersalvo\clearforchapter
+	\let\clearforchapter\relax
+	\chapter{#2}%
+	\let\clearforchapter\clearforchaptersalvo
+}
+
+% Folhas de desenho e de esquematico ocupando a pagina inteira. A figura
+% vai para uma pagina so dela ([p]) e o texto segue sem deixar espaco em
+% branco. O 2o argumento recebe opcoes do \includegraphics, como page=3
+% para escolher a pagina de um PDF (ou fica vazio).
+% \folharetrato{arquivo}{opcoes}{legenda}{rotulo}{fonte}   folha em pe
+% \folhapaisagem{arquivo}{opcoes}{legenda}{rotulo}{fonte}  folha deitada,
+%                                                           girada na pagina
+\newcommand{\folharetrato}[5]{%
+	\begin{figure}[p]
+		\centering
+		\caption{#3}
+		\label{#4}
+		\includegraphics[#2,width=\textwidth,height=21.5cm,keepaspectratio]{figuras/#1}
+		\legend{Fonte: #5.}
+	\end{figure}%
+}
+\newcommand{\folhapaisagem}[5]{%
+	\begin{sidewaysfigure}
+		\centering
+		\caption{#3}
+		\label{#4}
+		\includegraphics[#2,width=23.5cm,height=14.6cm,keepaspectratio]{figuras/#1}
+		\legend{Fonte: #5.}
+	\end{sidewaysfigure}%
+}
