@@ -2,7 +2,7 @@
 % !TeX encoding = UTF-8
 % Compilacao: xelatex apresentacao; bibtex apresentacao;
 %            xelatex apresentacao; xelatex apresentacao.
-% Template independente, inspirado nas diretrizes da UnB; nao e tema oficial.
+% Apresentacao do TCC 1 (ARENA) sobre o template independente da UnB.
 \documentclass[aspectratio=169,10pt]{beamer}
 
 \usepackage{iftex}
@@ -13,17 +13,15 @@
 \usepackage[brazilian]{babel}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{amsmath,amssymb}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric}
 \usepackage{listings}
 \usefonttheme{professionalfonts}
 
-
 % =========================================================
 % FONTES OFICIAIS
-% Compilar com XeLaTeX.
-% Os nomes abaixo correspondem aos arquivos informados.
 % =========================================================
 
 \setsansfont{UnB Pro}[
@@ -35,29 +33,13 @@ ItalicFont = {UnB Pro_Italic},
 BoldItalicFont = {UnB Pro_Bold Italic}
 ]
 
-% # Se preferir usar UnB Office no corpo da apresentação, substitua apenas o comando \setsansfont acima por:
-
-% \setsansfont{UnB Office}[
-% Path = fontes/,
-% Extension = .ttf,
-% UprightFont = {UnB-Office_Regular},
-% BoldFont = {UnB-Office_Bold},
-% ItalicFont = {UnB-Office_Italic},
-% BoldItalicFont = {UnB-Office_Bold-Italic}
-% ]
-
 \renewcommand{\familydefault}{\sfdefault}
 
-% Código-fonte: não solicitar negrito evita o aviso de
-% ausência da variante bold de Latin Modern Mono.
 \setmonofont{Latin Modern Mono}[
 Scale = MatchLowercase
 ]
 
-% As familias UnB nao fornecem fonte matematica completa.
-% A matematica permanece na fonte padrao do LaTeX (nao e uma fonte UnB).
-
-% CORES DO GUIA: RGB da paleta para monitores, nao conversao aritmetica CMYK.
+% CORES DO GUIA
 \definecolor{UnBAzul}{RGB}{0,58,122}
 \definecolor{UnBVerde}{RGB}{0,130,46}
 \definecolor{UnBAzulMedio}{RGB}{0,104,180}
@@ -66,11 +48,10 @@ Scale = MatchLowercase
 \definecolor{UnBCinza}{RGB}{93,93,93}
 \definecolor{UnBCinzaClaro}{RGB}{238,238,238}
 \definecolor{UnBCinzaFundo}{RGB}{246,246,246}
-% Valores Web Safe tambem documentados no guia, mas nao usados no tema:
 \definecolor{UnBAzulWebSafe}{HTML}{003366}
 \definecolor{UnBVerdeWebSafe}{HTML}{006633}
-% Referencias de impressao: Azul Pantone 654, C100 M65 Y0 K35;
-% Verde Pantone 348, C100 M0 Y100 K20. O EPS original nao e recolorido.
+% Cor de alerta usada só nos diagramas (energia, riscos).
+\definecolor{Energia}{RGB}{170,40,30}
 
 \usetheme{default}
 \setbeamersize{text margin left=8mm,text margin right=8mm}
@@ -103,6 +84,7 @@ Scale = MatchLowercase
 \setbeamertemplate{itemize subitem}{\scriptsize\(\bullet\)}
 \setbeamertemplate{blocks}[default]
 \setbeamertemplate{bibliography item}{\insertbiblabel}
+\setbeamertemplate{section in toc}[sections numbered]
 \hypersetup{colorlinks=true,linkcolor=UnBAzul,urlcolor=UnBAzulMedio,citecolor=UnBVerdeEscuro}
 
 % =========================================================
@@ -124,30 +106,30 @@ Scale = MatchLowercase
 		keepaspectratio
 		]{fig/#1.eps}%
 	}%
-	
-	% Margem conservadora de proteção.
 	\setlength{\ProtecaoMarca}{%
 		\dimexpr\ht\CaixaMarca+\dp\CaixaMarca\relax
 	}%
 	\setlength{\ProtecaoMarca}{0.33334\ProtecaoMarca}%
-	
 	\setlength{\fboxsep}{\ProtecaoMarca}%
 	\colorbox{white}{\usebox{\CaixaMarca}}%
 	\endgroup
 }
 
-% DADOS EDITAVEIS
-\title[IA e processamento de sinais]{Inteligência artificial e processamento de sinais}
-\subtitle{Template de apresentações acadêmicas}
-\author[F. A. Soares]{Fabiano Araujo Soares}
-\institute[UnB]{Universidade de Brasília\\Faculdade de Ciências e Tecnologia em Engenharia}
-
-\date{\today}
-\newcommand{\UnidadeCurta}{Engenharia Eletrônica}
-% \newcommand{\UnidadeCurta}{Engenharia de Software}
+% =========================================================
+% DADOS DA APRESENTAÇÃO
+% =========================================================
+\title[ARENA: robô 4WD com controle PI]{ARENA: desenvolvimento de um robô 4WD\\com controle PI para navegação autônoma}
+\subtitle{Trabalho de Conclusão de Curso 1}
+\author[F. N. Freire]{Felipe das Neves Freire}
+\institute[UnB]{%
+  Orientador: Prof. Dr. Renato Coral Sampaio\\
+  Coorientador: Prof. Dr. Daniel Mauricio Muñoz Arboleda\\[1mm]
+  Universidade de Brasília -- Faculdade de Ciências e Tecnologia em Engenharia}
+\date{Dezembro de 2026}
+\newcommand{\UnidadeCurta}{Engenharia de Software}
 
 % =========================================================
-% CABEÇALHO
+% CABEÇALHO E RODAPÉ
 % =========================================================
 \setbeamertemplate{headline}{%
 	\begin{beamercolorbox}[
@@ -167,46 +149,40 @@ Scale = MatchLowercase
 	\end{beamercolorbox}%
 }
 
-% CAPA: assinatura completa, preservando a composicao original do EPS.
+\setbeamertemplate{footline}{%
+	\begin{beamercolorbox}[wd=\paperwidth,ht=3.5mm,dp=2mm]{footline}%
+		\hspace{7mm}\insertshortauthor\enspace|\enspace\insertshorttitle
+		\hfill\insertframenumber\,/\,\inserttotalframenumber\hspace{7mm}%
+	\end{beamercolorbox}%
+}
+
+% CAPA
 \setbeamertemplate{title page}{%
 	\vspace*{1mm}
-	
 	\noindent
 	\MarcaUnB{as_comp_cor}{88mm}{8mm}
 	\par
-	
-	\vspace{5mm}
-	
+	\vspace{4mm}
 	{%
 		\raggedright
 		\usebeamerfont{title}%
 		\usebeamercolor[fg]{title}%
 		\inserttitle\par
 	}
-	
 	\vspace{2mm}
-	
 	{%
 		\raggedright
 		\usebeamerfont{subtitle}%
 		\usebeamercolor[fg]{subtitle}%
 		\insertsubtitle\par
 	}
-	
 	\vspace{3mm}
-	
 	{\color{UnBVerde}\rule{25mm}{1pt}\par}
-	
 	\vspace{3mm}
-	
 	{\normalsize\insertauthor\par}
-	
 	\vspace{1mm}
-	
-	{\small\insertinstitute\par}
-	
-	\vspace{4mm}
-	
+	{\footnotesize\insertinstitute\par}
+	\vspace{3mm}
 	{%
 		\small
 		\color{UnBCinza}
@@ -214,192 +190,883 @@ Scale = MatchLowercase
 	}
 }
 
-% CODIGO: exemplo ASCII para maxima compatibilidade com listings.
-\lstset{language=Python,basicstyle=\ttfamily\scriptsize,
-  commentstyle=\color{UnBVerdeEscuro},
-  stringstyle=\color{UnBAzulMedio},backgroundcolor=\color{UnBCinzaFundo},
-  frame=single,rulecolor=\color{UnBCinzaClaro},showstringspaces=false,
-  breaklines=true,columns=fullflexible,keepspaces=true,tabsize=4}
+% =========================================================
+% ESTILOS DOS DIAGRAMAS
+% =========================================================
+\tikzset{
+  caixa/.style={draw=UnBAzul,fill=UnBCinzaFundo,rounded corners=1mm,
+    line width=0.6pt,align=center,font=\scriptsize,inner sep=1.5mm},
+  caixaverde/.style={caixa,draw=UnBVerdeEscuro},
+  seta/.style={-{Latex[length=1.8mm]},thick,UnBAzul},
+  setaverde/.style={-{Latex[length=1.8mm]},thick,UnBVerdeEscuro},
+  setaenergia/.style={-{Latex[length=1.8mm]},thick,Energia,dashed},
+  rotulo/.style={font=\tiny\bfseries,text=UnBCinza,align=center},
+  regiao/.style={draw=UnBCinza,dashed,rounded corners=2mm,inner sep=2.5mm},
+  titregiao/.style={font=\scriptsize\bfseries,text=UnBCinza},
+}
+
+% Cartão de componente: #1 imagem, #2 nome, #3 papel
+\newcommand{\Componente}[3]{%
+  \begin{minipage}[t]{0.235\textwidth}
+    \centering
+    \includegraphics[height=10mm,width=\linewidth,keepaspectratio]{fig/tcc/#1}\\[0.5mm]
+    {\scriptsize\bfseries\color{UnBAzul}#2}\\
+    {\tiny\color{UnBCinza}#3}
+  \end{minipage}%
+}
+
+% Texto de abertura logo após o título (entre chaves viraria subtítulo)
+\newcommand{\Lead}[1]{{\small #1\par}}
 
 \begin{document}
 
+% =========================================================
 \begin{frame}[plain,noframenumbering]
   \titlepage
 \end{frame}
 
 \begin{frame}{Roteiro}
-  \tableofcontents
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.55\textwidth}
+      \tableofcontents
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{exampleblock}{Em uma frase}
+        Construir uma base robótica confiável, com \textbf{controle PI de
+        corrente} nos motores e pronta para \textbf{navegar sozinha com
+        ROS~2}, que valide a arquitetura da modernização dos robôs Pioneer.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
 \end{frame}
 
+% =========================================================
 \section{Introdução}
-\begin{frame}{Objetivos da apresentação}
-  \begin{itemize}
-    \item Apresentar um modelo reutilizável para aulas e seminários.
-    \item Demonstrar texto, equações, tabelas, diagramas e código.
-    \item Empregar citações numéricas com referências geradas por BibTeX.
-  \end{itemize}
-  \vspace{2mm}
-  \begin{block}{Exemplo de citação}
-    Uma referência para reconhecimento de padrões é o livro de
-    Bishop~\cite{bishop2006pattern}.
-  \end{block}
+
+\begin{frame}{Contexto: a modernização dos robôs Pioneer}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item Os laboratórios da UnB usam robôs móveis \textbf{Pioneer} em
+              pesquisa e ensino.
+        \item Sem fabricação nem suporte; a eletrônica original não roda os
+              algoritmos atuais.
+        \item A modernização troca a placa controladora por:
+        \begin{itemize}
+          \item \textbf{microcontrolador}: controle dos motores;
+          \item \textbf{computador embarcado}: navegação e decisão.
+        \end{itemize}
+        \item A navegação depende de uma base que execute com fidelidade os
+              comandos de velocidade~\cite{siegwart2011}.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \centering
+      \begin{tikzpicture}[node distance=4mm]
+        \node[caixa,minimum width=40mm] (orig)
+          {\textbf{Pioneer original}\\placa controladora antiga};
+        \node[caixa,draw=UnBVerdeEscuro,line width=1pt,minimum width=40mm,below=7mm of orig] (arena)
+          {\textbf{ARENA}\\plataforma intermediária\\valida a arquitetura antes};
+        \node[caixa,minimum width=40mm,below=7mm of arena] (novo)
+          {\textbf{Pioneer modernizado}\\microcontrolador + Jetson};
+        \draw[seta] (orig) -- node[rotulo,right]{mesma arquitetura,\\em escala menor} (arena);
+        \draw[setaverde] (arena) -- node[rotulo,right]{arquitetura e\\software validados} (novo);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
 \end{frame}
 
-
-\begin{frame}{Organização do conteúdo em duas colunas}
+\begin{frame}{Justificativa}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
-      \begin{block}{Conceitos}
+      \begin{block}{Por que uma plataforma intermediária?}
+        \small
         \begin{itemize}
-          \item Representação dos dados.
-          \item Modelos e parâmetros.
-          \item Treinamento e avaliação.
+          \item Trocar a eletrônica de um Pioneer é arriscado: não há
+                reposição.
+          \item O ARENA usa componentes de custo acessível e a
+                \textbf{mesma arquitetura} prevista para os Pioneer.
+          \item Erros aparecem nele, não no robô do laboratório.
         \end{itemize}
       \end{block}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \begin{exampleblock}{Aplicação didática}
-        Organize a exposição em problema, método e avaliação.
-        Use o verde para destaques pontuais, mantendo o azul
-        como cor principal.
+      \begin{block}{Por que controle PI de corrente?}
+        \small
+        \begin{itemize}
+          \item No motor CC, o torque é proporcional à corrente:
+                \(\tau_m = K_t\, i_a\)~\cite{ogata2010}.
+          \item Controlar a corrente é controlar o esforço nas rodas:
+                menos sensível à carga.
+          \item A corrente revela roda travada ou robô empurrando
+                obstáculo: proteção.
+          \item O PI é simples, conhecido e fácil de
+                sintonizar~\cite{astrom2006}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{1mm}
+  {\footnotesize\color{UnBCinza}Engenharia de Software: arquitetura modular,
+  com interfaces bem definidas entre o \textit{firmware} e os nós do ROS~2.\par}
+\end{frame}
+
+\begin{frame}{Questões de pesquisa}
+  \begin{enumerate}
+    \setlength{\itemsep}{2mm}
+    \item É possível construir, com componentes de custo acessível, uma
+          plataforma com a arquitetura prevista para os Pioneer, separando o
+          controle dos motores (\textbf{microcontrolador}) das estratégias de
+          alto nível (\textbf{computador embarcado})?
+    \item Um \textbf{controlador PI de corrente} em cada lado do robô, com a
+          corrente medida por um amplificador dedicado, é suficiente para
+          movimentar o robô de forma estável e segura e para navegar com ROS~2?
+    \item Como \textbf{integrar o baixo nível ao ROS~2}, de modo que os
+          comandos de velocidade do Nav2 virem referências para as malhas de
+          corrente de cada lado?
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Objetivos}
+  \begin{block}{Objetivo geral}
+    Desenvolver o ARENA, plataforma robótica móvel 4WD baseada em ROS~2, com
+    controle PI de corrente nos motores, pronta para mapeamento e navegação
+    autônoma, que valide a arquitetura de hardware e software prevista para
+    os robôs Pioneer.
+  \end{block}
+  \vspace{1mm}
+  {\small\bfseries\color{UnBAzul} Objetivos específicos}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \footnotesize
+      \begin{enumerate}
+        \item Montar e integrar o hardware do robô.
+        \item Caracterizar os motores e os encoders.
+        \item \textit{Firmware}: encoders, corrente, PI e proteção.
+        \item Sintonizar as malhas de corrente.
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \footnotesize
+      \begin{enumerate}
+        \setcounter{enumi}{4}
+        \item Integrar ao ROS~2; odometria com encoders e IMU.
+        \item Mapear com \texttt{slam\_toolbox} e navegar com Nav2.
+        \item Documentar para reproduzir nos Pioneer.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================
+\section{Fundamentação teórica}
+
+\begin{frame}{Cinemática \textit{skid-steer} e odometria}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Cinemática}
+        \small
+        Inversa (comando do robô \(\to\) rodas)~\cite{siegwart2011}:
+        \[
+          v_e = v - \omega \tfrac{L}{2}, \qquad v_d = v + \omega \tfrac{L}{2}
+        \]
+        Direta (rodas \(\to\) robô):
+        \[
+          v = \tfrac{v_d + v_e}{2}, \qquad \omega = \tfrac{v_d - v_e}{L}
+        \]
+      \end{block}
+      {\footnotesize No \textit{skid-steer} as rodas escorregam na curva:
+      \(\omega\) dos encoders é imprecisa e é complementada pelo giroscópio.}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Encoders em quadratura}
+        \small
+        Canais A e B defasados de 90°; decodificação \(\times 4\):
+        \[
+          N_{CPR} = 4 \cdot PPR \cdot R, \qquad
+          \Delta s = \pi D \frac{\Delta N}{N_{CPR}}
+        \]
+      \end{block}
+      \begin{exampleblock}{No ARENA}
+        \footnotesize
+        Rodas de 65~mm e 333~rpm:
+        \(v_{max} = \pi D \tfrac{n}{60} \approx 1{,}13~\mathrm{m/s}\).
+        Lê-se só o encoder dianteiro de cada lado (os dois motores do lado
+        recebem o mesmo comando).
       \end{exampleblock}
     \end{column}
   \end{columns}
-  \vspace{2mm}
-  Leitura complementar: aprendizagem profunda~\cite{goodfellow2016deep}.
 \end{frame}
 
-\section{Exemplos técnicos}
-\begin{frame}{Equações e notação matemática}
-  \begin{block}{Exemplo: ajuste de um modelo por erro quadrático}
-    \[
-      \widehat{\boldsymbol{\theta}} =
-      \underset{\boldsymbol{\theta}}{\operatorname{arg\,min}}\;
-      \frac{1}{N}\sum_{i=1}^{N}
-      \left(y_i-f_{\boldsymbol{\theta}}(\mathbf{x}_i)\right)^2 .
-    \]
-  \end{block}
-  \begin{itemize}
-    \item \(\mathbf{x}_i\): vetor de entrada; \(y_i\): resposta desejada.
-    \item \(f_{\boldsymbol{\theta}}\): modelo parametrizado por \(\boldsymbol{\theta}\).
-    \item \(N\): quantidade de exemplos utilizados no ajuste.
-  \end{itemize}
-  {\small Contexto de estudo: reconhecimento de padrões~\cite{bishop2006pattern}.}
+\begin{frame}{Motor CC, medição de corrente e controle PI}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Modelo do motor}
+        \footnotesize
+        Equações elétrica e mecânica~\cite{ogata2010}:
+        \[
+          v_a = R_a i_a + L_a \tfrac{di_a}{dt} + K_e \omega_m
+        \]
+        \[
+          J \tfrac{d\omega_m}{dt} = \underbrace{K_t\, i_a}_{\tau_m} - b\,\omega_m - \tau_L
+        \]
+        Malha de corrente: 1ª ordem, \(L_a/R_a\) de ms:
+        \(\;G_i(s) = \dfrac{1}{L_a s + R_a}\)
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Controle PI discreto}
+        \footnotesize
+        \[
+          u[k] = K_p\, e[k] + K_i\, T_s \sum_{j=0}^{k} e[j]
+        \]
+        \begin{itemize}
+          \item Integral zera o erro em regime~\cite{astrom2006}.
+          \item \textit{Anti-windup}: não integra com o PWM saturado.
+          \item Usual: \textbf{cascata}, corrente (rápida) dentro da
+                velocidade (lenta).
+        \end{itemize}
+      \end{block}
+      \vspace{1mm}
+      {\scriptsize\color{UnBCinza}Corrente medida por \textit{shunt} e
+      amplificador: \(V_o = G_{amp} R_s\, i_a + V_{ref}\).\par}
+    \end{column}
+  \end{columns}
 \end{frame}
 
-\begin{frame}{Diagrama vetorial criado com TikZ}
+\begin{frame}{ROS~2, SLAM e navegação}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{ROS~2}~\cite{macenski2022ros2}: nós independentes
+              trocando mensagens por tópicos (DDS); trocar um driver não
+              muda quem consome os dados.
+        \item \textbf{TF}: transformações entre mapa, odometria, robô e
+              sensores.
+        \item \texttt{ros2 bag}: grava os tópicos com marca de tempo.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item \texttt{robot\_localization}~\cite{moore2016ekf}: EKF que
+              combina \(v\) das rodas com \(\omega\) do giroscópio.
+        \item \texttt{slam\_toolbox}~\cite{macenski2021slam}: mapa de
+              ocupação 2D a partir do LiDAR, com fechamento de laço.
+        \item \textbf{Nav2}~\cite{macenski2020nav2}: mapas de custo,
+              planejamento do caminho e comandos de velocidade.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{3mm}
+  \centering
+  \begin{tikzpicture}[node distance=4mm]
+    \node[caixa] (lid) {LiDAR};
+    \node[caixa,right=of lid] (slam) {\texttt{slam\_toolbox}};
+    \node[caixa,right=8mm of slam] (nav) {Nav2};
+    \node[caixa,right=12mm of nav] (base) {nó da base};
+    \node[caixa,right=8mm of base] (ekf) {EKF};
+    \draw[seta] (lid) -- node[rotulo,above]{\texttt{/scan}} (slam);
+    \draw[seta] (slam) -- node[rotulo,above]{\texttt{/map}} (nav);
+    \draw[seta] (nav) -- node[rotulo,above]{\texttt{/cmd\_vel}} (base);
+    \draw[seta] (base) -- node[rotulo,above]{\texttt{/odom}} (ekf);
+    \draw[seta] (ekf.south) -- ++(0,-2.5mm) -| node[rotulo,pos=0.25,below]{\texttt{/odometry/filtered}} (nav.south);
+  \end{tikzpicture}
+\end{frame}
+
+% =========================================================
+\section{Proposta de solução}
+
+\begin{frame}{Arquitetura em dois níveis}
   \centering
   \begin{tikzpicture}[
-    etapa/.style={draw=UnBAzul,fill=UnBCinzaFundo,rounded corners=1mm,
-      minimum width=28mm,minimum height=12mm,align=center,font=\small},
-    conexao/.style={-{Latex[length=2mm]},thick,UnBVerdeEscuro},
-    node distance=6mm]
-    \node[etapa] (dados) {Sinal\\de entrada};
-    \node[etapa,right=of dados] (prep) {Pré-\\processamento};
-    \node[etapa,right=of prep] (modelo) {Modelo\\de IA};
-    \node[etapa,right=of modelo] (saida) {Saída e\\avaliação};
-    \draw[conexao] (dados) -- (prep);
-    \draw[conexao] (prep) -- (modelo);
-    \draw[conexao] (modelo) -- (saida);
+      img/.style={inner sep=0pt},
+      nome/.style={font=\tiny\bfseries,text=UnBAzul,align=center}]
+    % baixo nivel
+    \node[img] (esp) at (0,0) {\includegraphics[width=17mm]{fig/tcc/arq-esp32.png}};
+    \node[nome,above=0.5mm of esp] {ESP32};
+    \node[img] (md) at (-3.4,1.25) {\includegraphics[height=8mm]{fig/tcc/md10c.png}};
+    \node[nome,left=0.5mm of md] {MD10C\\(2)};
+    \node[img] (ina) at (-3.4,0) {\includegraphics[height=7mm]{fig/tcc/ina240.jpg}};
+    \node[nome,left=0.5mm of ina] {INA240\\+ \textit{shunt} (2)};
+    \node[img] (mot) at (-3.4,-1.35) {\includegraphics[height=8mm]{fig/tcc/arq-motor.png}};
+    \node[nome,left=0.5mm of mot] {JGB37-520\\+ encoder (4)};
+    \draw[seta] (esp.north) |- node[rotulo,pos=0.75,above]{PWM + DIR} (md.east);
+    \draw[seta] (ina.east) -- node[rotulo,above]{ADC} (esp.west);
+    \draw[seta] (mot.east) -| node[rotulo,pos=0.25,below]{encoders (PCNT)} (esp.south);
+    \draw[seta,UnBCinza] (md.south) -- (ina.north);
+    \draw[seta,UnBCinza] (ina.south) -- (mot.north);
+    % alto nivel
+    \node[img] (jet) at (4.0,0) {\includegraphics[width=18mm]{fig/tcc/jetson-orin-nano.jpg}};
+    \node[nome,below=0.5mm of jet] (jetn) {Jetson Orin Nano\\ROS~2: odometria, SLAM, Nav2};
+    \node[img] (lid) at (3.1,1.75) {\includegraphics[height=7mm]{fig/tcc/rplidar-c1.png}};
+    \node[nome,above=0mm of lid] {RPLIDAR C1};
+    \node[img] (ast) at (4.9,1.75) {\includegraphics[height=7mm]{fig/tcc/astra-pro.jpg}};
+    \node[nome,above=0mm of ast] {Astra Pro};
+    \node[img] (imu) at (6.2,0) {\includegraphics[height=6mm]{fig/tcc/bno055.jpg}};
+    \node[nome,below=0.5mm of imu] (imun) {BNO055};
+    \draw[seta] (lid.south) -- node[rotulo,left]{USB} ([xshift=-4mm]jet.north);
+    \draw[seta] (ast.south) -- node[rotulo,right]{USB} ([xshift=4mm]jet.north);
+    \draw[seta] (imu.west) -- node[rotulo,above]{UART} (jet.east);
+    % esp <-> jetson
+    \draw[seta] ([yshift=2mm]esp.east) -- node[rotulo,above]{medidas} ([yshift=2mm]jet.west);
+    \draw[setaverde] ([yshift=-2mm]jet.west) -- node[rotulo,below]{referências} ([yshift=-2mm]esp.east);
+    \node[font=\tiny,fill=white,inner sep=0.5pt] at ($(esp.east)!0.5!(jet.west)$) {USB};
+    % notebook
+    \node[caixa,font=\tiny] (note) at (8.55,0) {\textbf{Notebook}\\RViz e\\teleoperação};
+    \draw[{Latex[length=1.8mm]}-{Latex[length=1.8mm]},thick,UnBAzul] ([xshift=2.5mm]imu.east) -- node[rotulo,above]{Wi-Fi} (note.west);
+    % energia
+    \node[caixa,draw=Energia,font=\tiny] (bat) at (-0.9,2.7) {\textbf{Bateria 12~V 9~Ah}\\placa unificadora};
+    \draw[setaenergia] (bat.west) -| node[rotulo,pos=0.25,above,text=Energia]{12~V} (md.north);
+    \draw[setaenergia] (bat.east) -- (5.75,2.7) |- node[rotulo,pos=0.35,right,text=Energia]{12~V\\filtrado} ([yshift=3mm]jet.east);
+    % regioes
+    \begin{scope}[on background layer]
+      \node[regiao,fit=(md)(mot)(esp)(ina)] (rb) {};
+      \node[regiao,fit=(lid)(ast)(jet)(jetn)(imu)(imun),inner ysep=3.5mm] (ra) {};
+    \end{scope}
+    \node[titregiao,below=0.5mm of rb.south] {BAIXO NÍVEL: tempo real};
+    \node[titregiao,below=0.5mm of ra.south] {ALTO NÍVEL: processamento};
   \end{tikzpicture}
-  \vspace{5mm}
-  \begin{exampleblock}{Uso em aulas}
-    Substitua os rótulos e acrescente as etapas do seu problema.
-    O diagrama não depende de imagens externas.
-  \end{exampleblock}
 \end{frame}
 
-\begin{frame}{Inclusão de Figuras}
-	
-	\begin{figure}
-		\centering
-		
-		\includegraphics[
-		width=0.85\textwidth,
-		height=0.55\textheight,
-		keepaspectratio
-		]{fig/minha-figura.jpg}
-		
-		\caption{Descrição da figura apresentada.}
-		\label{fig:minha-figura}
-	\end{figure}
-	
-\end{frame}
-
-\begin{frame}{Tabela de resultados ilustrativos}
+\begin{frame}{Componentes de hardware}
   \centering
-  \begin{tabular}{lcc}
+  \Componente{jetson-orin-nano.jpg}{NVIDIA Jetson Orin Nano}{alto nível: ROS~2, SLAM, Nav2}\hfill
+  \Componente{esp32.png}{ESP32}{baixo nível: PCNT, MCPWM, ADC, 2 núcleos}\hfill
+  \Componente{motor-jgb37-520.png}{4\(\times\) JGB37-520}{12~V, 333~rpm, encoder Hall 11~PPR}\hfill
+  \Componente{md10c.png}{2\(\times\) Cytron MD10C R3}{um driver por lado, PWM + DIR}
+  \\[3mm]
+  \Componente{ina240.jpg}{2\(\times\) INA240A1}{\textit{shunt} 10~m\(\Omega\), ganho 20~V/V}\hfill
+  \Componente{bno055.jpg}{Bosch BNO055}{IMU de 9 eixos, fusão interna}\hfill
+  \Componente{rplidar-c1.png}{RPLIDAR C1}{LiDAR 2D, 10~Hz de varredura}\hfill
+  \Componente{astra-pro.jpg}{Orbbec Astra Pro}{profundidade, \(\approx\)30~fps}
+  \\[2mm]
+  {\scriptsize Chassi 4WD \textit{skid-steer} de 270,4\(\times\)207~mm, rodas de
+  65~mm e bateria de chumbo-ácido de 12~V e 9~Ah (a mesma dos Pioneer).}
+\end{frame}
+
+\begin{frame}{Requisitos}
+  \Lead{Definidos com os orientadores, a partir das necessidades da
+  modernização dos Pioneer.}\vspace{1mm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{Funcionais}
+        \scriptsize
+        \begin{tabular}{@{}l p{0.82\linewidth}@{}}
+          RF01 & PI de corrente em cada lado (2 entradas \(\times\) 2 saídas) \\
+          RF02 & Converter comandos de velocidade em referências de corrente \\
+          RF03 & Publicar odometria, IMU, LiDAR e câmera no ROS~2 \\
+          RF04 & Mapear e navegar até um ponto, desviando de obstáculos \\
+          RF05 & Registrar comandos, velocidade, corrente e IMU \\
+          RF06 & Desligar os motores por sobrecorrente \\
+          RF07 & Parar se os comandos deixarem de chegar \\
+        \end{tabular}
+      \end{block}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{block}{Não funcionais}
+        \scriptsize
+        \begin{tabular}{@{}l p{0.75\linewidth}@{}}
+          RNF01 & Baixo nível no microcontrolador; alto nível no computador embarcado \\
+          RNF02 & Malha de corrente com período fixo \\
+          RNF03 & Chave física que corta os motores sem desligar a Jetson \\
+          RNF04 & Portável aos Pioneer só com pinagem e parâmetros \\
+          RNF05 & Custo acessível e \textit{software} livre \\
+        \end{tabular}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{\textit{Backlog} priorizado (MoSCoW)}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{exampleblock}{\textit{Must have}: a base do robô}
+        \scriptsize
+        \begin{itemize}
+          \item PI de corrente em cada lado, no microcontrolador.
+          \item Ler encoders e corrente (controle, odometria, proteção).
+          \item Desligar por sobrecorrente, falta de comando e chave.
+          \item Comandos de velocidade e odometria no ROS~2.
+          \item Mapear com o LiDAR e navegar até um ponto.
+        \end{itemize}
+      \end{exampleblock}
+      \begin{block}{\textit{Should have}}
+        \scriptsize
+        Registro sincronizado; fusão encoders + IMU; separação baixo/alto
+        nível para os Pioneer.
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{\textit{Could have}}
+        \scriptsize
+        Câmera de profundidade para obstáculos fora do plano do LiDAR;
+        alimentação pela bateria com lógica separada dos motores.
+      \end{block}
+      \begin{alertblock}{\textit{Won't have} (trabalhos futuros)}
+        \scriptsize
+        Comparar controladores avançados (MPC, \textit{fuzzy},
+        bioinspirados); controle de torque com o robô carregando peso.
+      \end{alertblock}
+      \vspace{1mm}
+      {\footnotesize A prioridade define a ordem de implementação: os itens
+      \textit{Must have} vêm primeiro, camada por camada.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Arquitetura de \textit{software} em camadas}
+  \centering
+  \begin{tikzpicture}[
+      camada/.style={caixa,minimum width=27mm,minimum height=15mm,font=\scriptsize},
+      node distance=10mm]
+    \node[camada] (c1) {\textbf{ESP32}\\\textit{firmware} em C\\PI de corrente};
+    \node[camada,right=of c1] (c2) {\textbf{Nó da base}\\ROS~2 (Jetson)\\cinemática e odometria};
+    \node[camada,right=of c2] (c3) {\textbf{Localização}\\\textbf{e navegação}\\EKF, \texttt{slam\_toolbox}, Nav2};
+    \node[camada,right=of c3] (c4) {\textbf{Visualização}\\RViz e teleoperação\\(notebook)};
+    \foreach \n/\t in {c1/Controle de baixo nível,c2/Interface com o ROS~2,c3/Navegação,c4/Supervisão}
+      \node[font=\tiny\bfseries,text=UnBCinza,above=1mm of \n] {\t};
+    \draw[seta] ([yshift=3mm]c1.east) -- ([yshift=3mm]c2.west);
+    \draw[setaverde] ([yshift=-3mm]c2.west) -- ([yshift=-3mm]c1.east);
+    \node[rotulo,fill=white,inner sep=0.5pt] at ($(c1.east)!0.5!(c2.west)$) {serial};
+    \draw[seta] ([yshift=3mm]c2.east) -- ([yshift=3mm]c3.west);
+    \draw[setaverde] ([yshift=-3mm]c3.west) -- ([yshift=-3mm]c2.east);
+    \node[rotulo,fill=white,inner sep=0.5pt] at ($(c2.east)!0.5!(c3.west)$) {tópicos};
+    \draw[seta] ([yshift=3mm]c3.east) -- ([yshift=3mm]c4.west);
+    \draw[setaverde] ([yshift=-3mm]c4.west) -- ([yshift=-3mm]c3.east);
+    \node[rotulo,fill=white,inner sep=0.5pt] at ($(c3.east)!0.5!(c4.west)$) {Wi-Fi};
+    \node[caixa,dashed,below=6mm of c3] (sens) {Drivers dos sensores: LiDAR, IMU, câmera};
+    \draw[seta] (sens) -- node[rotulo,right]{\texttt{/scan}, \texttt{/imu}} (c3);
+  \end{tikzpicture}
+  \vspace{2mm}
+
+  \footnotesize
+  \begin{tabular}{llll}
     \toprule
-    {\color{UnBAzul}\bfseries Modelo} &
-    {\color{UnBAzul}\bfseries Acurácia (\%)} &
-    {\color{UnBAzul}\bfseries Tempo (ms)}\\
+    {\color{UnBAzul}\bfseries Tópico} & {\color{UnBAzul}\bfseries Tipo} &
+    {\color{UnBAzul}\bfseries Publicado por} & {\color{UnBAzul}\bfseries Usado por} \\
     \midrule
-    Referência linear & 82,4 & 1,2\\
-    Rede compacta & 89,7 & 3,5\\
-    Rede profunda & 92,1 & 8,4\\
+    \texttt{/cmd\_vel} & \texttt{Twist} & Nav2 ou teleoperação & nó da base \\
+    \texttt{/odom}, \texttt{/imu} & \texttt{Odometry}, \texttt{Imu} & nó da base, driver da IMU & EKF \\
+    \texttt{/odometry/filtered} & \texttt{Odometry} & EKF & Nav2 \\
+    \texttt{/scan}, \texttt{/map} & \texttt{LaserScan}, \texttt{OccupancyGrid} & LiDAR, \texttt{slam\_toolbox} & SLAM, Nav2, RViz \\
     \bottomrule
   \end{tabular}
-  \vspace{4mm}
-  \begin{alertblock}{Atenção}
-    Valores fictícios, usados somente para demonstrar a formatação.
-    Eles não representam resultados experimentais.
+
+  \vspace{1mm}
+  {\scriptsize\color{UnBCinza}Cada camada só conversa com as vizinhas: dá para
+  trocar o controlador do ESP32 sem mexer no resto.}
+\end{frame}
+
+\begin{frame}{Estratégia de controle}
+  \centering
+  \begin{tikzpicture}[node distance=5mm,
+      soma/.style={circle,draw=UnBAzul,thick,inner sep=0pt,minimum size=4mm,font=\tiny}]
+    \node[caixa] (cmd) {\texttt{/cmd\_vel}\\\(v,\ \omega\)};
+    \node[caixa,right=of cmd] (cin) {Cinemática\\inversa\\\(v_e,\ v_d\)};
+    \node[caixa,right=of cin] (ref) {Geração da\\referência\\de corrente};
+    \node[soma,right=of ref] (s) {\(\Sigma\)};
+    \node[caixaverde,right=of s,line width=1pt] (pi) {\textbf{PI}\\\textit{anti-windup}};
+    \node[caixa,right=of pi] (drv) {MD10C\\(PWM)};
+    \node[caixa,right=of drv] (mot) {2 motores\\em paralelo};
+    \node[caixa,below=5mm of drv] (ina) {INA240\\+ ADC};
+    \node[caixa,below=5mm of cin] (odo) {Odometria\\(cinemática direta)};
+    \node[caixa,below=5mm of mot] (enc) {Encoder\\(PCNT)};
+    \draw[seta] (cmd) -- (cin);
+    \draw[seta] (cin) -- (ref);
+    \draw[seta] (ref) -- node[rotulo,above]{\(i_{ref}\)} (s);
+    \draw[seta] (s) -- node[rotulo,above]{\(e\)} (pi);
+    \draw[seta] (pi) -- node[rotulo,above]{\(u\)} (drv);
+    \draw[seta] (drv) -- (mot);
+    \draw[seta] (mot.south west) ++(1mm,0) |- (ina.east);
+    \draw[seta] (ina.west) -| node[rotulo,pos=0.8,left]{\(i\)\,\(-\)} (s.south);
+    \draw[seta] (mot) -- (enc);
+    \draw[seta] (enc.south) -- ++(0,-3mm) -| (odo.south);
+    \draw[seta,dashed] (enc.south) ++(0,-3mm) -| node[rotulo,pos=0.2,below]{velocidade medida} (ref.south);
+    \begin{scope}[on background layer]
+      \node[regiao,fit=(cmd)(cin)(odo)] (rj) {};
+      \node[regiao,fit=(ref)(pi)(drv)(ina)] (re) {};
+    \end{scope}
+    \node[titregiao,above=0.5mm of rj.north] {Jetson (ROS~2)};
+    \node[titregiao,above=0.5mm of re.north] {ESP32: um laço por lado, período fixo};
+  \end{tikzpicture}
+  \vspace{1mm}
+  \begin{itemize}
+    \scriptsize
+    \item Dois lados: 2 entradas (\(i_{ref,e}, i_{ref,d}\)) e 2 saídas
+          (correntes medidas). A cada período: lê encoders e corrente, executa o
+          PI, aplica o PWM e verifica sobrecorrente e \textit{timeout}.
+    \item Em aberto para o TCC~2: gerar \(i_{ref}\) a partir de
+          \texttt{/cmd\_vel} (malha externa de velocidade), frequência da malha
+          e método de sintonia.
+  \end{itemize}
+\end{frame}
+
+% =========================================================
+\section{Metodologia}
+
+\begin{frame}{Abordagem incremental: uma camada por vez}
+  \Lead{Pesquisa aplicada e experimental: cada etapa só começa depois que a
+  anterior foi validada em bancada, para que cada falha aponte para uma única
+  camada.}
+  \vspace{2mm}
+
+  \centering
+  \begin{tikzpicture}[
+      etapa/.style={caixa,minimum width=22mm,minimum height=10mm,font=\tiny},
+      feita/.style={etapa,fill=UnBVerde!15,draw=UnBVerdeEscuro},
+      node distance=2.5mm]
+    \node[feita] (e1) {Levantamento\\de requisitos};
+    \node[feita,right=of e1] (e2) {Projeto\\mecânico};
+    \node[feita,right=of e2] (e3) {Projeto\\elétrico e placa};
+    \node[feita,right=of e3] (e4) {Validação dos\\componentes};
+    \node[etapa,below=7mm of e1] (f1) {\textit{Firmware}\\de baixo nível};
+    \node[etapa,right=of f1] (f2) {Integração\\com o ROS~2};
+    \node[etapa,right=of f2] (f3) {Sintonia\\do controle};
+    \node[etapa,right=of f3] (f4) {Mapeamento\\e navegação};
+    \node[etapa,right=of f4] (f5) {Documentação\\(Pioneer)};
+    \foreach \a/\b in {e1/e2,e2/e3,e3/e4,f1/f2,f2/f3,f3/f4,f4/f5}
+      \draw[seta] (\a) -- (\b);
+    \draw[seta] (e4.south) -- ++(0,-3mm) -| (f1.north);
+    \node[font=\scriptsize\bfseries,text=UnBVerdeEscuro,anchor=west] at ($(e4.east)+(3mm,0)$)
+      {Fase 1: concepção (TCC~1)};
+    \node[font=\scriptsize\bfseries,text=UnBAzul,anchor=north] at ($(f3.south)+(0,-2mm)$)
+      {Fase 2: implementação e validação (TCC~2)};
+  \end{tikzpicture}
+  \vspace{1mm}
+
+  \begin{itemize}
+    \scriptsize
+    \item Primeiro com \textbf{fonte de bancada} (``cordão umbilical''): problemas de
+          bateria não se misturam aos de controle.
+    \item Ferramentas livres e comuns na robótica: Fusion~360, KiCad, Python e C,
+          ROS~2, RViz, Git/GitHub (uma \textit{branch} por parte do projeto) e \LaTeX.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Procedimentos de ensaio e métricas}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.6\textwidth}
+      \scriptsize
+      \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.48\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+        \toprule
+        {\color{UnBAzul}\bfseries Ensaio} & {\color{UnBAzul}\bfseries Objetivo} &
+        {\color{UnBAzul}\bfseries Condição} \\
+        \midrule
+        Encoders & Contagens por volta e sentido & suspenso \\
+        Sentido de giro & Giro e encoder concordam com o comando & suspenso \\
+        Varredura & Zona morta e curva de velocidade & suspenso e chão \\
+        Degrau & Constante de tempo \(\tau\) do modelo & suspenso e chão \\
+        Malha de corrente & Ganhos do PI, resposta e erro em regime & suspenso e chão \\
+        Seguimento & Velocidade medida segue a comandada & chão \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \begin{block}{Métricas de controle}
+        \scriptsize IAE, sobressinal, tempo de acomodação e esforço de controle.
+      \end{block}
+      \begin{block}{Métricas de navegação}
+        \scriptsize Erro de posição final e colisões no percurso.
+      \end{block}
+      \begin{exampleblock}{Registro de dados}
+        \scriptsize Comandos, PWM, velocidade das rodas, corrente, IMU e
+        LiDAR, com marca de tempo, gravados com \texttt{ros2 bag}.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Segurança nos ensaios}
+  \Lead{Proteções físicas, que não dependem do \textit{software}, somadas a
+  proteções no \textit{firmware}, que atuam mesmo se a Jetson falhar.}
+  \vspace{2mm}
+
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+    \toprule
+    {\color{UnBAzul}\bfseries Risco} & {\color{UnBAzul}\bfseries Medida} &
+    {\color{UnBAzul}\bfseries Tipo} \\
+    \midrule
+    Falha nos primeiros acionamentos & Fonte de bancada com limite de corrente e rodas suspensas & procedimento \\
+    Comportamento inesperado & Chave SW3 desliga o relé K2: corta só os motores & físico \\
+    Curto-circuito na fiação & Fusíveis: bateria 15~A, Jetson 3~A, carregador 3~A & físico \\
+    Roda travada ou robô empurrando parede & Desliga os motores acima de um limite de corrente & \textit{firmware} \\
+    Falha de comunicação & Robô para se os comandos deixarem de chegar & \textit{firmware} \\
+    Motores girando no \textit{boot} & \textit{Pull-down} de 10~k\(\Omega\) nos PWM & físico \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% =========================================================
+\section{Resultados parciais}
+
+\begin{frame}{Projeto mecânico (Autodesk Fusion~360)}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.42\textwidth}
+      \centering
+      \includegraphics[height=0.78\textheight,keepaspectratio,
+        viewport=255 170 545 575,clip]{fig/tcc/desenho-conjunto.pdf}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \small
+        \item Todos os componentes posicionados no modelo antes da montagem:
+              encaixe, furação e peças impressas em 3D.
+        \item Desenhos técnicos arena-TCC-001, revisão 8.1: conjunto, vistas
+              externas e internas.
+        \item \textbf{270,4 \(\times\) 207 \(\times\) 181,2~mm} (com a tampa).
+        \item Dois níveis:
+        \begin{itemize}
+          \item inferior: motores nos cantos e \textbf{bateria no centro}
+                (centro de massa baixo);
+          \item superior: Jetson, ESP32, drivers, IMU perto do eixo de
+                rotação e placa unificadora.
+        \end{itemize}
+        \item LiDAR no topo, com campo de visão livre.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Montagem}
+  \centering
+  \begin{minipage}[t]{0.27\textwidth}
+    \centering
+    \includegraphics[height=0.62\textheight]{fig/tcc/foto-bateria-reles.jpeg}\\[1mm]
+    {\scriptsize Nível inferior: bateria no centro e relés nas laterais}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\textwidth}
+    \centering
+    \includegraphics[height=0.62\textheight]{fig/tcc/foto-pesagem.jpeg}\\[1mm]
+    {\scriptsize Nível superior: drivers empilhados, ESP32 com bornes; 3,70~kg
+    na balança}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.24\textwidth}
+    \centering
+    \includegraphics[height=0.62\textheight]{fig/tcc/foto-montagem-bancada.jpeg}\\[1mm]
+    {\scriptsize Ensaios de bancada com circuitos em protoboard}
+  \end{minipage}
+\end{frame}
+
+\begin{frame}{Projeto elétrico (KiCad, revisão 2.6)}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.55\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,page=1]{fig/tcc/esquematico-robo4wd.pdf}\\
+      {\tiny\color{UnBCinza}Folha 1 de 6: visão geral do esquemático hierárquico}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \scriptsize
+      \textbf{6 folhas}: visão geral, alimentação, Jetson e sensores, ESP32,
+      motores esquerdos e direitos.
+      \begin{itemize}
+        \item Bateria \(\to\) F1 15~A \(\to\) relé K1 (SW1) \(\to\) barramento.
+        \item Relé K2 (SW3) alimenta só os drivers; as chaves só acionam
+              bobinas.
+        \item Jetson: SW2, F2 3~A, diodo Schottky e \textbf{filtro LC}
+              (\(\approx\)2,3~kHz) contra o ruído dos motores.
+        \item ESP32 alimentado e comunicando pela USB da Jetson.
+        \item Divisor 100~k/18~k\(\Omega\): tensão da bateria no ADC;
+              terra em estrela.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Medição de corrente com o INA240}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \begin{itemize}
+        \footnotesize
+        \item \textit{Shunt} de 10~m\(\Omega\) em série com os dois motores de
+              cada lado.
+        \item INA240A1 (20~V/V)~\cite{ina240} em 3,3~V, com zero no meio da faixa:
+              \[ V_{OUT} = 1{,}65~\mathrm{V} + 0{,}2~\tfrac{\mathrm{V}}{\mathrm{A}} \cdot I \]
+        \item Filtro RC de 100~\(\Omega\) e 100~nF antes do ADC.
+      \end{itemize}
+      \begin{alertblock}{Ponto de atenção}
+        \scriptsize
+        A faixa linear do ADC do ESP32 (\(\approx\)0,15 a 2,45~V) cobre só de
+        \(-7{,}5\) a \(+4\)~A. As leituras serão calibradas com multímetro e o
+        limite positivo verificado nos ensaios.
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}[x=3mm,y=13mm,font=\tiny]
+        \fill[UnBVerde!12] (-10,0.15) rectangle (10,2.45);
+        \draw[UnBVerdeEscuro,dashed] (-10,0.15) -- (10,0.15);
+        \draw[UnBVerdeEscuro,dashed] (-10,2.45) -- (10,2.45);
+        \node[anchor=north west,text=UnBVerdeEscuro] at (-10,2.45) {faixa linear do ADC};
+        \draw[->] (-10.5,0) -- (11,0) node[right] {\(I\) (A)};
+        \draw[->] (0,-0.1) -- (0,3.5) node[above] {\(V_{OUT}\) (V)};
+        \foreach \x in {-4,8} \draw (\x,0.04) -- (\x,-0.04) node[below] {\(\x\)};
+        \foreach \y in {1,2,3} \draw (0.2,\y) -- (-0.2,\y) node[left] {\y};
+        \draw[very thick,UnBAzul] (-8.25,0) -- (8.25,3.3);
+        \draw[densely dotted] (-7.5,0) node[below,text=Energia]{\(-7{,}5\)} -- (-7.5,0.15);
+        \draw[densely dotted] (4,0) -- (4,2.45);
+        \node[text=Energia,above right] at (4,2.45) {\(+4\)};
+        \fill[Energia] (4,2.45) circle (0.6pt);
+        \fill[Energia] (-7.5,0.15) circle (0.6pt);
+        \node[anchor=west,text=UnBAzul] at (-9.5,2.95) {saída do INA240};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Placa unificadora}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,viewport=160 245 435 465,clip]{fig/tcc/placa-fisica.pdf}\\
+      {\tiny\color{UnBCinza}Placa universal 7\(\times\)9~cm (24\(\times\)30 furos), revisão 1}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \footnotesize
+      \textbf{Problema}: \textit{jumpers} e protoboard dão mau contato, ocupam
+      espaço e escondem fios soltos.
+      \vspace{1mm}
+
+      \textbf{Solução}: uma placa que reúne tudo o que não é módulo pronto:
+      \begin{itemize}
+        \item fusíveis, filtro LC da Jetson e divisor da bateria;
+        \item \textit{pull-downs} dos PWM e filtros RC dos INA240;
+        \item 13 bornes: potência nas bordas de cima, sinais embaixo;
+        \item terra de potência e de sinal unidos em \textbf{um único ponto}.
+      \end{itemize}
+      \vspace{1mm}
+      Todo fio termina em borne parafusado: os módulos são trocados
+      \textbf{sem solda}.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Placa descrita em código}
+  \Lead{Não foi desenhada à mão: \textit{scripts} em Python a geram a partir
+  de uma única descrição, versionada no repositório.}
+
+  \centering
+  \begin{tikzpicture}[node distance=7mm]
+    \node[caixaverde,line width=1pt] (lay) {\texttt{layout.py}\\componentes, trilhas\\e fios na grade};
+    \node[caixa,right=of lay] (ver) {Verificação\\automática};
+    \node[caixa,right=12mm of ver,yshift=6.5mm] (ger) {\texttt{gerar\_placa.py}\\esquemático e placa\\no KiCad};
+    \node[caixa,right=12mm of ver,yshift=-6.5mm] (ren) {\texttt{render.py}\\imagens para\\a soldagem};
+    \draw[seta] (lay) -- (ver);
+    \draw[seta] (ver.east) -- (ger.west);
+    \draw[seta] (ver.east) -- (ren.west);
+  \end{tikzpicture}
+  \vspace{1mm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{O que a verificação acusa antes da solda}
+        \scriptsize
+        Dois pinos no mesmo furo, componentes sobrepostos, trilhas de redes
+        diferentes no mesmo furo (curto), trilha sobre pino de outra rede,
+        fio sem trilha e redes desconectadas.
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{exampleblock}{Engenharia de Software no hardware}
+        \scriptsize
+        Esquemático, placa e imagens saem da mesma fonte, então
+        \textbf{não podem divergir}. Cada mudança é versionada e verificada
+        automaticamente antes de chegar à bancada.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Validação dos componentes em bancada}
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}@{}}
+    \toprule
+    {\color{UnBAzul}\bfseries Componente} & {\color{UnBAzul}\bfseries Ensaio} &
+    {\color{UnBAzul}\bfseries Resultado} \\
+    \midrule
+    Motores e encoders & Programas com modos encoder, direção, varredura,
+      degrau e giro; rampa e proteção contra travamento &
+      Prontos para conferir sentido de giro e de contagem; contagens por volta
+      ainda a medir \\
+    ESP32 e MD10C & Locomoção por monitor serial ou Bluetooth, rodas suspensas &
+      Os dois lados acionados pelo ESP32 \\
+    RPLIDAR C1 & Python e driver \texttt{sllidar\_ros2} &
+      Saúde normal, 5~kHz de amostragem, 10~Hz de varredura \\
+    Astra Pro & Profundidade em C com o OpenNI2 &
+      \(\approx\)30~fps; \(\approx\)1044~mm no centro; nada abaixo de
+      \(\approx\)0,6~m \\
+    \bottomrule
+  \end{tabular}
+  \vspace{2mm}
+  \begin{alertblock}{Lição da primeira versão: Raspberry Pi 3 \(\to\) Jetson Orin Nano}
+    \scriptsize
+    Com LiDAR, câmera e Wi-Fi ligados juntos, o Raspberry Pi 3 registrou
+    \textbf{subtensão}, reduziu o \textit{clock} e perdeu dispositivos USB; e não
+    tinha folga para SLAM e Nav2 a bordo. Daí a troca pela Jetson, alimentada
+    direto da bateria com filtro próprio.
   \end{alertblock}
 \end{frame}
 
-\begin{frame}[fragile]{Código de exemplo}
-\begin{lstlisting}
-import torch
-from torch import nn
+% =========================================================
+\section{Próximos passos}
 
-model = nn.Sequential(
-    nn.Linear(32, 64),
-    nn.ReLU(),
-    nn.Linear(64, 4),
-)
-x = torch.randn(8, 32)
-logits = model(x)
-print(logits.shape)  # torch.Size([8, 4])
-\end{lstlisting}
-  \vspace{1mm}
-  {\small Exemplo de composição visual de código, sem execução no \LaTeX.}
+\begin{frame}{Próximos passos (TCC~2)}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Fechar o hardware}
+        \footnotesize
+        \begin{itemize}
+          \item Soldar a placa unificadora e testar continuidade.
+          \item Medir \(N_{CPR}\) e a distância \(L\) entre as rodas.
+          \item Calibrar as leituras de corrente e da bateria.
+        \end{itemize}
+      \end{block}
+      \begin{block}{\textit{Firmware} e controle}
+        \footnotesize
+        \begin{itemize}
+          \item Laço de período fixo com PI de corrente e proteções.
+          \item Protocolo serial ESP32 \(\leftrightarrow\) Jetson.
+          \item Definir a geração de \(i_{ref}\) e sintonizar as malhas.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{ROS~2 e navegação}
+        \footnotesize
+        \begin{itemize}
+          \item Nó da base: \texttt{/cmd\_vel} \(\to\) referências;
+                encoders \(\to\) \texttt{/odom}.
+          \item EKF com encoders e IMU.
+          \item Mapa com \texttt{slam\_toolbox}; navegação até um ponto com Nav2.
+        \end{itemize}
+      \end{block}
+      \begin{exampleblock}{Entrega final}
+        \footnotesize
+        Ensaios com as métricas definidas, dados em \texttt{ros2 bag} e
+        documentação para levar a arquitetura aos Pioneer.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
 \end{frame}
 
-\section{Identidade e bibliografia}
-\begin{frame}{Identidade visual utilizada neste template}
-	
-	\begin{itemize}
-		\item Assinaturas vetoriais originais:
-		completa na capa e básica horizontal no cabeçalho.
-		
-		\item Fundo branco e área livre de proteção
-		ao redor da marca.
-		
-		\item Azul e verde conforme a paleta RGB
-		do guia prático.
-		
-		\item Fonte institucional UnB Pro.
-	\end{itemize}
-	
-	\vspace{2mm}
-	
-	{\small
-		Orientações institucionais:
-		\cite{unbmarca,unbfontes}.
-	}
-	
-\end{frame}
-
-\begin{frame}{Citações numéricas no texto}
+\begin{frame}{Considerações finais}
   \begin{itemize}
-    \item Uma obra: Bishop~\cite{bishop2006pattern}.
-    \item Duas obras: \cite{bishop2006pattern,goodfellow2016deep}.
-    \item Outra referência: Sutton e Barto~\cite{sutton2018reinforcement}.
+    \setlength{\itemsep}{1.5mm}
+    \item \textbf{Escopo definido}: base confiável com PI de corrente, pronta
+          para navegar; controladores avançados ficam para trabalhos futuros.
+    \item \textbf{Arquitetura em dois níveis} especificada (ESP32 + Jetson),
+          com requisitos e \textit{backlog} priorizado.
+    \item \textbf{Robô projetado e montado}: modelo mecânico, esquemático
+          hierárquico com proteções e placa unificadora gerada e verificada
+          por código.
+    \item \textbf{Componentes validados} em bancada; a primeira versão mostrou
+          o limite do Raspberry Pi 3 e justificou a Jetson.
+    \item Próximo passo: \textit{firmware} de controle e integração com o ROS~2,
+          rumo à navegação autônoma.
   \end{itemize}
-  \begin{block}{Separação entre dados e estilo}
-    O arquivo \texttt{referencias.bib} armazena os dados.
-    O estilo \texttt{abntex2-num} determina a formatação da lista
-    e a numeração das referências.
-  \end{block}
 \end{frame}
 
 \begin{frame}[allowframebreaks]{Referências}
@@ -409,14 +1076,17 @@ print(logits.shape)  # torch.Size([8, 4])
   \bibliography{referencias}
 \end{frame}
 
-\begin{frame}{Síntese}
-  \begin{block}{Estrutura pronta para reutilização}
-    Edite os dados da capa e substitua estes exemplos pelo conteúdo
-    da aula, seminário ou apresentação de pesquisa.
-  \end{block}
-  \vspace{3mm}
+\begin{frame}[noframenumbering]
   \centering
-  {\large\color{UnBAzul}Obrigado pela atenção.}
+  \vfill
+  {\LARGE\bfseries\color{UnBAzul}Obrigado!}\par
+  \vspace{3mm}
+  {\color{UnBVerde}\rule{25mm}{1pt}}\par
+  \vspace{3mm}
+  {\normalsize Perguntas?}\par
+  \vspace{6mm}
+  {\small Felipe das Neves Freire}\par
+  \vfill
 \end{frame}
 
 \end{document}
