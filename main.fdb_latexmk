@@ -1,20 +1,20 @@
 # Fdb version 4
-["bibtex main"] 1797114005.37022 "main.aux" "main.bbl" "main" 1797114510.42404 0
+["bibtex main"] 1797114005.37022 "main.aux" "main.bbl" "main" 1797114858.7417 0
   "./bibliografia.bib" 1796734261 7939 30323075f81e83a8fc21b891d5848c19 ""
   "C:/Users/felip/AppData/Local/Programs/MiKTeX/bibtex/bib/abntex2/abntex2-options.bib" 1543103229 5396 4eb260dac60f150ae608d45252853090 ""
   "C:/Users/felip/AppData/Local/Programs/MiKTeX/bibtex/bst/abntex2/abntex2-alf.bst" 1543103230 60064 0819ac8568f9a482510a46e3a8a6f605 ""
-  "main.aux" 1797114508 66117 dfddd721a482138d8c1e639b59b087de "pdflatex"
+  "main.aux" 1797114857 66117 dfddd721a482138d8c1e639b59b087de "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["makeindex main.idx"] 1793366037.7313 "main.idx" "main.ind" "main" 1797114510.42331 0
-  "main.idx" 1797114505 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+["makeindex main.idx"] 1793366037.7313 "main.idx" "main.ind" "main" 1797114858.74116 0
+  "main.idx" 1797114854 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
   (generated)
   "main.ilg"
   "main.ind"
   (rewritten before read)
-["pdflatex"] 1797114504.67078 "main.tex" "main.pdf" "main" 1797114510.42503 0
+["pdflatex"] 1797114853.29048 "main.tex" "main.pdf" "main" 1797114858.74248 0
   "C:/Users/felip/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1797027039 139070 b3d84b6442359a7abbc6c259e7688446 ""
   "C:/Users/felip/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1796750923 13333487 a04bd6b3816f0ff047278216efaea651 ""
   "C:/Users/felip/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolata/i4-t1-4.enc" 1557958141 7693 0f2dce6d313c82989ec3a67fc24df2a0 ""
@@ -270,7 +270,7 @@
   "figuras/arquitetura-software.tex" 1796762716 2932 81cea9d86c04df3296f4b3d5ef20971b ""
   "figuras/astra-pro.jpg" 1796734261 23339 cca8f0012c7a7303b226c02aad6b4e99 ""
   "figuras/bno055.jpg" 1796734261 57809 46c6a3f435b898b70138d19b187889ad ""
-  "figuras/cronograma-tcc2.tex" 1797109094 4306 54594a25989d99391e7e65555133ca30 ""
+  "figuras/cronograma-tcc2.tex" 1797114835 4366 1c01b870708c9e985f351fd6730c4826 ""
   "figuras/desenho-conjunto.pdf" 1796758378 297993 479396eb5767926713940532ea06b4d9 ""
   "figuras/desenho-vistas-internas.pdf" 1796758378 565533 35151f48a6846846c1ee54563b2ab6c0 ""
   "figuras/desenho-vistas.pdf" 1796758378 413309 aea77bfd7a45adcf99a4705da5dac1a2 ""
@@ -296,14 +296,14 @@
   "fixos/novoscomandos.tex" 1797110582 7335 77ae4aed4acb3a19bbc927400a5e661f ""
   "fixos/pacotes.tex" 1797108942 1389 ec3d2af459ef3bf233b20e23e1d8c9f4 ""
   "fixos/setup.tex" 1796734261 643 15d69218f7eba8f562dc035b4c6b0e00 ""
-  "main.aux" 1797114508 66117 dfddd721a482138d8c1e639b59b087de "pdflatex"
+  "main.aux" 1797114857 66117 dfddd721a482138d8c1e639b59b087de "pdflatex"
   "main.bbl" 1797114005 5003 d032373b4aef15ac10e6710d8f5bc2d7 "bibtex main"
-  "main.brf" 1797114508 1932 8e01421bf3923cf5899b04164cc79913 "pdflatex"
+  "main.brf" 1797114857 1932 8e01421bf3923cf5899b04164cc79913 "pdflatex"
   "main.ind" 1796734261 0 d41d8cd98f00b204e9800998ecf8427e "makeindex main.idx"
-  "main.lof" 1797114508 3967 ae7aefebd477f9ca7ea8a46fc4fb56e8 "pdflatex"
-  "main.lot" 1797114508 3866 0cebb12e15a3d9e9dcbdbadd51f5b9cf "pdflatex"
+  "main.lof" 1797114857 3967 ae7aefebd477f9ca7ea8a46fc4fb56e8 "pdflatex"
+  "main.lot" 1797114857 3866 0cebb12e15a3d9e9dcbdbadd51f5b9cf "pdflatex"
   "main.tex" 1796734261 899 cf00dc6d1e080a487f69561c07c720db ""
-  "main.toc" 1797114508 7015 ba968bdf7b23fd41980191619165b204 "pdflatex"
+  "main.toc" 1797114857 7015 ba968bdf7b23fd41980191619165b204 "pdflatex"
   (generated)
   "main.aux"
   "main.brf"

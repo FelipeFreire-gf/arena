@@ -8,13 +8,13 @@
 \begin{tikzpicture}[font=\sffamily, x=1cm, y=1cm]
 	\def\mes{2.6}      % largura de um mes
 	\def\xz{3.2}       % inicio do eixo do tempo
-	\def\alt{1.35}     % altura de uma faixa
+	\def\altfaixa{1.35}     % altura de uma faixa
 	% \bloco{faixa}{inicio}{fim}{texto}{cor}: atividade de 'inicio' a 'fim' (em meses)
 	\newcommand{\bloco}[5]{%
 		\pgfmathsetmacro{\xa}{\xz+(#2)*\mes+0.05}
 		\pgfmathsetmacro{\xb}{\xz+(#3)*\mes-0.05}
-		\pgfmathsetmacro{\ya}{-(#1)*\alt+0.08}
-		\pgfmathsetmacro{\yb}{-(#1-1)*\alt-0.08}
+		\pgfmathsetmacro{\ya}{-(#1)*\altfaixa+0.08}
+		\pgfmathsetmacro{\yb}{-(#1-1)*\altfaixa-0.08}
 		\pgfmathsetmacro{\lg}{(#3-#2)*\mes-0.2}
 		\draw[fill=#5!22, draw=#5!70!black, line width=0.6pt, rounded corners=2pt]
 			(\xa,\ya) rectangle (\xb,\yb);
@@ -23,9 +23,9 @@
 	}
 	% \faixa{faixa}{rotulo}{cor}: rotulo a esquerda da faixa
 	\newcommand{\faixa}[3]{%
-		\draw[fill=#3!35, draw=black!40] (0,{-(#1)*\alt}) rectangle (\xz,{-(#1-1)*\alt});
+		\draw[fill=#3!35, draw=black!40] (0,{-(#1)*\altfaixa}) rectangle (\xz,{-(#1-1)*\altfaixa});
 		\node[font=\sffamily\bfseries\footnotesize, text width=3.0cm, align=center]
-			at ({\xz/2},{-(#1-0.5)*\alt}) {#2};
+			at ({\xz/2},{-(#1-0.5)*\altfaixa}) {#2};
 	}
 
 	% ---------------------------------------------------------- cabecalho
@@ -45,10 +45,10 @@
 
 	% grade dos meses e das faixas
 	\foreach \i in {0,...,7} {
-		\draw[black!25, line width=0.4pt] ({\xz+\i*\mes},0) -- ({\xz+\i*\mes},{-7*\alt});
+		\draw[black!25, line width=0.4pt] ({\xz+\i*\mes},0) -- ({\xz+\i*\mes},{-7*\altfaixa});
 	}
 	\foreach \l in {1,...,7} {
-		\draw[black!15, line width=0.4pt] (0,{-\l*\alt}) -- (\xf,{-\l*\alt});
+		\draw[black!15, line width=0.4pt] (0,{-\l*\altfaixa}) -- (\xf,{-\l*\altfaixa});
 	}
 
 	% ---------------------------------------------------------- faixas
@@ -84,9 +84,9 @@
 
 	% ---------------------------------------------------------- defesa
 	\pgfmathsetmacro{\xd}{\xz+6.9*\mes}
-	\draw[red!70!black, dashed, line width=1pt] (\xd,1.0) -- (\xd,{-7*\alt});
-	\node[diamond, fill=red!70!black, inner sep=3pt] at (\xd,{-6.5*\alt}) {};
+	\draw[red!70!black, dashed, line width=1pt] (\xd,1.0) -- (\xd,{-7*\altfaixa});
+	\node[diamond, fill=red!70!black, inner sep=3pt] at (\xd,{-6.5*\altfaixa}) {};
 	\node[font=\sffamily\bfseries\footnotesize, text=red!70!black, align=center,
-		anchor=east, inner sep=1.5pt] at (\xd-0.1,{-4.0*\alt}) {Defesa\\do\\TCC~2};
+		anchor=east, inner sep=1.5pt] at (\xd-0.1,{-4.0*\altfaixa}) {Defesa\\do\\TCC~2};
 \end{tikzpicture}%
 }
