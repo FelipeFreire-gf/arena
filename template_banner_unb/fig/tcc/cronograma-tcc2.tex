@@ -1,0 +1,92 @@
+% Roadmap das atividades do TCC 2, no tempo, ate a defesa.
+% Incluida no TCC (editaveis/resultados.tex) e na apresentacao.
+% Obs.: no beamer, \alt e comando de sobreposicao; nao redefinir.
+% Eixo x: meses (0 = inicio de janeiro de 2027).
+% Eixo y: faixas de atividades, de cima para baixo.
+% TODO: ajustar os meses ao calendario academico de 2027 e a data da defesa.
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily, x=1cm, y=1cm]
+	\def\mes{2.6}      % largura de um mes
+	\def\xz{3.2}       % inicio do eixo do tempo
+	\def\altfaixa{1.35}     % altura de uma faixa
+	% \bloco{faixa}{inicio}{fim}{texto}{cor}: atividade de 'inicio' a 'fim' (em meses)
+	\newcommand{\bloco}[5]{%
+		\pgfmathsetmacro{\xa}{\xz+(#2)*\mes+0.05}
+		\pgfmathsetmacro{\xb}{\xz+(#3)*\mes-0.05}
+		\pgfmathsetmacro{\ya}{-(#1)*\altfaixa+0.08}
+		\pgfmathsetmacro{\yb}{-(#1-1)*\altfaixa-0.08}
+		\pgfmathsetmacro{\lg}{(#3-#2)*\mes-0.2}
+		\draw[fill=#5!22, draw=#5!70!black, line width=0.6pt, rounded corners=2pt]
+			(\xa,\ya) rectangle (\xb,\yb);
+		\node[font=\sffamily\bfseries\itshape\scriptsize, text width=\lg cm,
+			align=center, inner sep=0pt] at ({(\xa+\xb)/2},{(\ya+\yb)/2}) {#4};
+	}
+	% \faixa{faixa}{rotulo}{cor}: rotulo a esquerda da faixa
+	\newcommand{\faixa}[3]{%
+		\draw[fill=#3!35, draw=black!40] (0,{-(#1)*\altfaixa}) rectangle (\xz,{-(#1-1)*\altfaixa});
+		\node[font=\sffamily\bfseries\footnotesize, text width=3.0cm, align=center]
+			at ({\xz/2},{-(#1-0.5)*\altfaixa}) {#2};
+	}
+
+	% ---------------------------------------------------------- cabecalho
+	\pgfmathsetmacro{\xf}{\xz+7*\mes}
+	\draw[fill=black!12, draw=black!40] (0,1.7) rectangle (\xf,2.9);
+	\node[font=\sffamily\Huge, text=black!75] at ({\xf/2},2.3) {ROADMAP DO TCC 2};
+	\draw[fill=black!5, draw=black!40] (0,0) rectangle (\xz,1.7);
+	\node[font=\sffamily\bfseries\small, text width=3cm, align=center]
+		at ({\xz/2},0.85) {Frente de\\trabalho};
+	\foreach \nome [count=\i from 0] in {Janeiro, Fevereiro, Março,
+			Abril, Maio, Junho, Julho} {
+		\draw[fill=black!5, draw=black!40] ({\xz+\i*\mes},0) rectangle ({\xz+(\i+1)*\mes},1.0);
+		\node[font=\sffamily\small] at ({\xz+(\i+0.5)*\mes},0.5) {\nome};
+	}
+	\draw[fill=black!5, draw=black!40] (\xz,1.0) rectangle (\xf,1.7);
+	\node[font=\sffamily\bfseries\small] at ({(\xz+\xf)/2},1.35) {2027};
+
+	% grade dos meses e das faixas
+	\foreach \i in {0,...,7} {
+		\draw[black!25, line width=0.4pt] ({\xz+\i*\mes},0) -- ({\xz+\i*\mes},{-7*\altfaixa});
+	}
+	\foreach \l in {1,...,7} {
+		\draw[black!15, line width=0.4pt] (0,{-\l*\altfaixa}) -- (\xf,{-\l*\altfaixa});
+	}
+
+	% ---------------------------------------------------------- faixas
+	\faixa{1}{Hardware}{blue}
+	\faixa{2}{Firmware\\de baixo nível}{blue}
+	\faixa{3}{Integração\\com o ROS~2}{green}
+	\faixa{4}{Sintonia\\do controle}{green}
+	\faixa{5}{Mapeamento\\e navegação}{orange}
+	\faixa{6}{Validação}{orange}
+	\faixa{7}{Documentação\\e defesa}{black}
+
+	% hardware
+	\bloco{1}{0}{1}{Soldagem e teste da placa unificadora}{blue}
+	\bloco{1}{1}{2}{Calibração dos sensores}{blue}
+	\bloco{1}{4.25}{5.25}{Alimentação pela bateria}{blue}
+	% firmware
+	\bloco{2}{0.5}{1.5}{Acionamento, encoders e ADC}{blue}
+	\bloco{2}{1.5}{3}{PI de corrente, \textit{anti-windup} e proteções}{blue}
+	% ROS 2
+	\bloco{3}{1}{2}{Drivers dos sensores e modelo do robô}{green}
+	\bloco{3}{2}{3}{Comunicação serial e nó da base}{green}
+	% sintonia
+	\bloco{4}{3}{3.75}{Ensaios com o robô suspenso}{green}
+	\bloco{4}{3.75}{4.75}{Malha de velocidade e ensaios no chão}{green}
+	% navegacao
+	\bloco{5}{3.25}{4.25}{EKF: encoders e IMU}{orange}
+	\bloco{5}{4.25}{5.25}{Mapeamento com SLAM}{orange}
+	\bloco{5}{5.25}{6.25}{Navegação com o Nav2}{orange}
+	% validacao
+	\bloco{6}{5.75}{6.75}{Ensaios de validação}{orange}
+	% documentacao
+	\bloco{7}{0}{6.75}{Escrita do TCC 2, documentação do código e dos ensaios, guia de transferência para os robôs Pioneer, revisão pelos orientadores e preparação da defesa}{black}
+
+	% ---------------------------------------------------------- defesa
+	\pgfmathsetmacro{\xd}{\xz+6.9*\mes}
+	\draw[red!70!black, dashed, line width=1pt] (\xd,1.0) -- (\xd,{-7*\altfaixa});
+	\node[diamond, fill=red!70!black, inner sep=3pt] at (\xd,{-6.5*\altfaixa}) {};
+	\node[font=\sffamily\bfseries\footnotesize, text=red!70!black, align=center,
+		anchor=east, inner sep=1.5pt] at (\xd-0.1,{-4.0*\altfaixa}) {Defesa\\do\\TCC~2};
+\end{tikzpicture}%
+}

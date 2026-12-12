@@ -275,10 +275,14 @@ Scale = MatchLowercase
         corrente} nos motores e pronta para \textbf{navegar sozinha com
         ROS~2}, que valide a arquitetura da modernização dos robôs Pioneer.
       \end{exampleblock}
+      \vspace{2mm}
+      {\footnotesize\textbf{\color{UnBAzul}ARENA}: \textit{Autonomous Robot
+      for Exploration and Navigation of Areas}\par}
     \end{column}
   \end{columns}
   \note{\begin{itemize}
     \item A apresentação segue a ordem do texto (ler as seções rapidamente).
+    \item O nome: ARENA = \textit{Autonomous Robot for Exploration and Navigation of Areas}.
     \item Em uma frase: base robótica confiável, com PI de corrente, pronta para navegar com ROS~2.
     \item E que valide a arquitetura da modernização dos Pioneer.
   \end{itemize}}
@@ -697,8 +701,8 @@ Scale = MatchLowercase
       \end{block}
       \begin{alertblock}{\textit{Won't have} (trabalhos futuros)}
         \scriptsize
-        Comparar controladores avançados (MPC, \textit{fuzzy},
-        bioinspirados); controle de torque com o robô carregando peso.
+        Comparar controladores avançados (MPC, \textit{fuzzy} e
+        algoritmos bioinspirados).
       \end{alertblock}
       \vspace{1mm}
       {\footnotesize A prioridade define a ordem de implementação: os itens
@@ -1212,6 +1216,21 @@ Scale = MatchLowercase
     \item TCC~2: fechar o hardware (soldar placa, medir parâmetros).
     \item \textit{Firmware} do PI e protocolo com a Jetson; sintonia.
     \item Integração com ROS~2 até navegar; ensaios e documentação para os Pioneer.
+  \end{itemize}}
+\end{frame}
+
+\begin{frame}[fragile]{Cronograma do TCC~2: \textit{roadmap} até a defesa}
+  \centering
+  \vspace*{-2mm}
+  \resizebox{!}{0.84\textheight}{\input{fig/tcc/cronograma-tcc2}}
+
+  {\tiny\color{UnBCinza}Mesma faixa: em sequência; sobrepostas no tempo: em
+  paralelo. Cada etapa só começa depois que a anterior foi validada.\par}
+  \note{\begin{itemize}
+    \item Em vez de datas rígidas, um \textit{roadmap}: cada etapa depende da validação da anterior.
+    \item Jan.--mar.: placa, calibração, \textit{firmware} do PI e nó da base.
+    \item Abr.--mai.: sintonia (suspenso, depois no chão), EKF e mapa; bateria depois da sintonia.
+    \item Jun.--jul.: Nav2 e ensaios de validação; a escrita corre o tempo todo, até a defesa.
   \end{itemize}}
 \end{frame}
 

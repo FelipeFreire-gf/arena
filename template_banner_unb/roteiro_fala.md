@@ -1,6 +1,6 @@
 # Roteiro de fala — apresentação do TCC 1 (ARENA)
 
-Tempo total previsto: **cerca de 20 minutos** (26 slides com conteúdo, perto de
+Tempo total previsto: **cerca de 20 minutos** (27 slides com conteúdo, perto de
 45 s cada). Se a banca der menos tempo, os slides marcados com *(pode pular)*
 são os primeiros a sair. Os números são os do rodapé dos slides.
 
@@ -11,7 +11,7 @@ são os primeiros a sair. Os números são os do rodapé dos slides.
 | Proposta de solução | 9–14 | 5 min |
 | Metodologia | 15–17 | 2,5 min |
 | Resultados parciais | 18–24 | 5 min |
-| Próximos passos e fechamento | 25–26 | 1 min |
+| Próximos passos, cronograma e fechamento | 25–27 | 1,5 min |
 
 ## Como apresentar com as notas (pdfpc)
 
@@ -50,7 +50,9 @@ no fim de cada frame do `apresentacao.tex`.
 > metodologia, resultados parciais e próximos passos. Em uma frase, o trabalho
 > é construir uma base robótica confiável, com controle PI de corrente nos
 > motores, pronta para navegar sozinha com ROS 2, e que valide a arquitetura
-> da modernização dos robôs Pioneer.
+> da modernização dos robôs Pioneer. O nome ARENA vem de Autonomous Robot
+> for Exploration and Navigation of Areas: robô autônomo para exploração e
+> navegação de áreas.
 
 ## 2. Contexto
 
@@ -261,7 +263,16 @@ no fim de cada frame do `apresentacao.tex`.
 > integrar com o ROS 2 até a navegação autônoma, com os ensaios e a
 > documentação para os Pioneer.
 
-## 26. Considerações finais
+## 26. Cronograma do TCC 2
+
+> Em vez de um cronograma com datas rígidas, uso um roadmap, porque cada etapa
+> depende da validação da anterior. De janeiro a março: soldar a placa,
+> calibrar os sensores, escrever o firmware do PI e o nó da base. Em abril e
+> maio: sintonia, primeiro suspenso e depois no chão, o EKF e o mapa; a
+> bateria entra só depois da sintonia. Em junho e julho: navegação com o Nav2
+> e os ensaios de validação. A escrita corre o tempo todo, até a defesa.
+
+## 27. Considerações finais
 
 > Resumindo: o escopo está definido, a arquitetura está especificada, o robô
 > está projetado e montado, e os componentes estão validados. O próximo passo é
@@ -318,4 +329,5 @@ em código, com verificação automática antes da bancada.
   método de sintonia: TCC 2.
 - Formato das mensagens seriais ESP32 ↔ Jetson e taxas de amostragem: a definir.
 - Placa unificadora projetada, mas ainda não soldada e testada.
-- Cronograma do TCC 2 ainda não está no texto.
+- Cronograma do TCC 2: os meses (jan. a jul. de 2027) ainda precisam ser
+  ajustados ao calendário acadêmico e à data da defesa.
