@@ -613,27 +613,9 @@ Scale = MatchLowercase
     \item Direita: Jetson recebe medidas pela USB, lê LiDAR, câmera e IMU, roda ROS~2.
     \item Notebook por Wi-Fi: só mapa e destino.
     \item Bateria alimenta motores e Jetson pela placa unificadora (fusíveis, relés, filtro).
-  \end{itemize}}
-\end{frame}
-
-\begin{frame}{Componentes de hardware}
-  \centering
-  \Componente{jetson-orin-nano.jpg}{NVIDIA Jetson Orin Nano}{alto nível: ROS~2, SLAM, Nav2}\hfill
-  \Componente{esp32.png}{ESP32}{baixo nível: PCNT, MCPWM, ADC, 2 núcleos}\hfill
-  \Componente{motor-jgb37-520.png}{4\(\times\) JGB37-520}{12~V, 333~rpm, encoder Hall 11~PPR}\hfill
-  \Componente{md10c.png}{2\(\times\) Cytron MD10C R3}{um driver por lado, PWM + DIR}
-  \\[3mm]
-  \Componente{ina240.jpg}{2\(\times\) INA240A1}{\textit{shunt} 10~m\(\Omega\), ganho 20~V/V}\hfill
-  \Componente{bno055.jpg}{Bosch BNO055}{IMU de 9 eixos, fusão interna}\hfill
-  \Componente{rplidar-c1.png}{RPLIDAR C1}{LiDAR 2D, 10~Hz de varredura}\hfill
-  \Componente{astra-pro.jpg}{Orbbec Astra Pro}{profundidade, \(\approx\)30~fps}
-  \\[2mm]
-  {\scriptsize Chassi 4WD \textit{skid-steer} de 270,4\(\times\)207~mm, rodas de
-  65~mm e bateria de chumbo-ácido de 12~V e 9~Ah (a mesma dos Pioneer).\par}
-  \note{\begin{itemize}
-    \item (Pode passar rápido.) ESP32: periféricos de motor e dois núcleos.
-    \item INA240: mede corrente mesmo com o PWM chaveando o modo comum.
-    \item Bateria igual à dos Pioneer.
+    \item Componentes: Jetson Orin Nano (ROS~2, SLAM, Nav2); ESP32 (PCNT, MCPWM, ADC, 2 núcleos); 4 JGB37-520 (12~V, 333~rpm, encoder Hall 11~PPR); 2 MD10C (um por lado).
+    \item 2 INA240A1 (\textit{shunt} 10~m\(\Omega\), ganho 20): mede corrente mesmo com o PWM chaveando. BNO055 (IMU 9 eixos), RPLIDAR C1 (10~Hz), Astra Pro (\(\approx\)30~fps).
+    \item Chassi 270,4 \(\times\) 207~mm, rodas de 65~mm; bateria 12~V 9~Ah, a mesma dos Pioneer.
   \end{itemize}}
 \end{frame}
 
@@ -767,11 +749,11 @@ Scale = MatchLowercase
 
 \begin{frame}{Estratégia de controle}
   \centering
-  \begin{tikzpicture}[node distance=5mm,
+  \begin{tikzpicture}[node distance=4mm,
       soma/.style={circle,draw=UnBAzul,thick,inner sep=0pt,minimum size=4mm,font=\tiny}]
     \node[caixa] (cmd) {\texttt{/cmd\_vel}\\\(v,\ \omega\)};
     \node[caixa,right=of cmd] (cin) {Cinemática\\inversa\\\(v_e,\ v_d\)};
-    \node[caixa,right=of cin] (ref) {Geração da\\referência\\de corrente};
+    \node[caixa,right=14mm of cin] (ref) {Geração da\\referência\\de corrente};
     \node[soma,right=of ref] (s) {\(\Sigma\)};
     \node[caixaverde,right=of s,line width=1pt] (pi) {\textbf{PI}\\\textit{anti-windup}};
     \node[caixa,right=of pi] (drv) {MD10C\\(PWM)};
@@ -795,21 +777,18 @@ Scale = MatchLowercase
       \node[regiao,fit=(ref)(pi)(drv)(ina)] (re) {};
     \end{scope}
     \node[titregiao,above=0.5mm of rj.north] {Jetson (ROS~2)};
-    \node[titregiao,above=0.5mm of re.north] {ESP32: um laço por lado, período fixo};
+    \node[titregiao,above=0.5mm of re.north] {ESP32};
   \end{tikzpicture}
-  \vspace{1mm}
+  \vspace{2mm}
   \begin{itemize}
     \scriptsize
     \item Dois lados: 2 entradas (\(i_{ref,e}, i_{ref,d}\)) e 2 saídas
           (correntes medidas). A cada período: lê encoders e corrente, executa o
           PI, aplica o PWM e verifica sobrecorrente e \textit{timeout}.
-    \item Em aberto para o TCC~2: gerar \(i_{ref}\) a partir de
-          \texttt{/cmd\_vel} (malha externa de velocidade), frequência da malha
-          e método de sintonia.
   \end{itemize}
   \note{\begin{itemize}
     \item \texttt{/cmd\_vel} \(\to\) cinemática inversa \(\to\) referência de corrente (na Jetson).
-    \item No ESP32: PI compara com a corrente do INA240 e ajusta o PWM. Encoder volta para a odometria.
+    \item No ESP32: um laço por lado, com período fixo. O PI compara com a corrente do INA240 e ajusta o PWM. Encoder volta para a odometria.
     \item SER TRANSPARENTE: geração da referência, frequência e sintonia ficam para o TCC~2 (tendência: cascata).
   \end{itemize}}
 \end{frame}
@@ -817,12 +796,8 @@ Scale = MatchLowercase
 % =========================================================
 \section{Metodologia}
 
-\begin{frame}{Abordagem incremental: uma camada por vez}
-  \Lead{Pesquisa aplicada e experimental: cada etapa só começa depois que a
-  anterior foi validada em bancada, para que cada falha aponte para uma única
-  camada.}
-  \vspace{2mm}
-
+\begin{frame}{Abordagem incremental}
+  \vspace{3mm}
   \centering
   \begin{tikzpicture}[
       etapa/.style={caixa,minimum width=22mm,minimum height=10mm,font=\tiny},
@@ -845,20 +820,21 @@ Scale = MatchLowercase
     \node[font=\scriptsize\bfseries,text=UnBAzul,anchor=north] at ($(f3.south)+(0,-2mm)$)
       {Fase 2: implementação e validação (TCC~2)};
   \end{tikzpicture}
-  \vspace{1mm}
+  \vspace{4mm}
 
+  \raggedright
   \begin{itemize}
-    \scriptsize
-    \item Primeiro com \textbf{fonte de bancada} (``cordão umbilical''): problemas de
-          bateria não se misturam aos de controle.
-    \item Ferramentas livres e comuns na robótica: Fusion~360, KiCad, Python e C,
-          ROS~2, RViz, Git/GitHub (uma \textit{branch} por parte do projeto) e \LaTeX.
+    \small
+    \item Validação inicial na fonte de bancada.
+    \item Ferramentas \textit{open source}: KiCad, ROS, RViz e Git/GitHub.
   \end{itemize}
   \note{\begin{itemize}
+    \item Pesquisa aplicada e experimental.
     \item Incremental: etapa só começa quando a anterior foi validada em bancada.
     \item Cada falha aponta para uma única camada.
     \item Verde = fase 1, concluída no TCC~1. Azul = TCC~2.
-    \item Primeiros testes com fonte de bancada: não misturar bateria com controle.
+    \item Primeiros testes com fonte de bancada (``cordão umbilical''): não misturar bateria com controle.
+    \item Ferramentas livres e comuns na robótica; também Fusion~360, Python e C e \LaTeX; uma \textit{branch} por parte do projeto.
   \end{itemize}}
 \end{frame}
 
@@ -943,7 +919,7 @@ Scale = MatchLowercase
               encaixe, furação e peças impressas em 3D.
         \item Desenhos técnicos arena-TCC-001, revisão 8.1: conjunto, vistas
               externas e internas.
-        \item \textbf{270,4 \(\times\) 207 \(\times\) 181,2~mm} (com a tampa).
+        \item \textbf{270,4 \(\times\) 207 \(\times\) 181,2~mm} (com a bolha).
         \item Dois níveis:
         \begin{itemize}
           \item inferior: motores nos cantos e \textbf{bateria no centro}
@@ -988,79 +964,14 @@ Scale = MatchLowercase
 \end{frame}
 
 \begin{frame}{Projeto elétrico (KiCad, revisão 2.6)}
-  \begin{columns}[c,onlytextwidth]
-    \begin{column}{0.55\textwidth}
-      \centering
-      \includegraphics[width=\linewidth,page=1]{fig/tcc/esquematico-robo4wd.pdf}\\
-      {\tiny\color{UnBCinza}Folha 1 de 6: visão geral do esquemático hierárquico}
-    \end{column}
-    \begin{column}{0.42\textwidth}
-      \scriptsize
-      \textbf{6 folhas}: visão geral, alimentação, Jetson e sensores, ESP32,
-      motores esquerdos e direitos.
-      \begin{itemize}
-        \item Bateria \(\to\) F1 15~A \(\to\) relé K1 (SW1) \(\to\) barramento.
-        \item Relé K2 (SW3) alimenta só os drivers; as chaves só acionam
-              bobinas.
-        \item Jetson: SW2, F2 3~A, diodo Schottky e \textbf{filtro LC}
-              (\(\approx\)2,3~kHz) contra o ruído dos motores.
-        \item ESP32 alimentado e comunicando pela USB da Jetson.
-        \item Divisor 100~k/18~k\(\Omega\): tensão da bateria no ADC;
-              terra em estrela.
-      \end{itemize}
-    \end{column}
-  \end{columns}
+  \centering
+  \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio,page=1]{fig/tcc/esquematico-robo4wd.pdf}
   \note{\begin{itemize}
-    \item KiCad, seis folhas hierárquicas.
-    \item Chaves só acionam bobinas dos relés: corrente dos motores não passa por elas.
-    \item Chave dos motores corta os drivers sem desligar a Jetson.
-    \item Jetson: fusível, diodo contra inversão e filtro LC contra ruído dos motores.
-  \end{itemize}}
-\end{frame}
-
-\begin{frame}{Medição de corrente com o INA240}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.46\textwidth}
-      \begin{itemize}
-        \footnotesize
-        \item \textit{Shunt} de 10~m\(\Omega\) em série com os dois motores de
-              cada lado.
-        \item INA240A1 (20~V/V)~\cite{ina240} em 3,3~V, com zero no meio da faixa:
-              \[ V_{OUT} = 1{,}65~\mathrm{V} + 0{,}2~\tfrac{\mathrm{V}}{\mathrm{A}} \cdot I \]
-        \item Filtro RC de 100~\(\Omega\) e 100~nF antes do ADC.
-      \end{itemize}
-      \begin{alertblock}{Ponto de atenção}
-        \scriptsize
-        A faixa linear do ADC do ESP32 (\(\approx\)0,15 a 2,45~V) cobre só de
-        \(-7{,}5\) a \(+4\)~A. As leituras serão calibradas com multímetro e o
-        limite positivo verificado nos ensaios.
-      \end{alertblock}
-    \end{column}
-    \begin{column}{0.5\textwidth}
-      \centering
-      \begin{tikzpicture}[x=3mm,y=13mm,font=\tiny]
-        \fill[UnBVerde!12] (-10,0.15) rectangle (10,2.45);
-        \draw[UnBVerdeEscuro,dashed] (-10,0.15) -- (10,0.15);
-        \draw[UnBVerdeEscuro,dashed] (-10,2.45) -- (10,2.45);
-        \node[anchor=north west,text=UnBVerdeEscuro] at (-10,2.45) {faixa linear do ADC};
-        \draw[->] (-10.5,0) -- (11,0) node[right] {\(I\) (A)};
-        \draw[->] (0,-0.1) -- (0,3.5) node[above] {\(V_{OUT}\) (V)};
-        \foreach \x in {-4,8} \draw (\x,0.04) -- (\x,-0.04) node[below] {\(\x\)};
-        \foreach \y in {1,2,3} \draw (0.2,\y) -- (-0.2,\y) node[left] {\y};
-        \draw[very thick,UnBAzul] (-8.25,0) -- (8.25,3.3);
-        \draw[densely dotted] (-7.5,0) node[below,text=Energia]{\(-7{,}5\)} -- (-7.5,0.15);
-        \draw[densely dotted] (4,0) -- (4,2.45);
-        \node[text=Energia,above right] at (4,2.45) {\(+4\)};
-        \fill[Energia] (4,2.45) circle (0.6pt);
-        \fill[Energia] (-7.5,0.15) circle (0.6pt);
-        \node[anchor=west,text=UnBAzul] at (-9.5,2.95) {saída do INA240};
-      \end{tikzpicture}
-    \end{column}
-  \end{columns}
-  \note{\begin{itemize}
-    \item \textit{Shunt} de 10~m\(\Omega\) + INA240 ganho 20, em 3,3~V, zero no meio da faixa.
-    \item APONTAR O GRÁFICO: faixa linear do ADC cobre só \(-7{,}5\) a \(+4\)~A.
-    \item Por isso: calibração com multímetro e verificar o limite positivo nos ensaios.
+    \item KiCad, seis folhas hierárquicas: visão geral (esta), alimentação, Jetson e sensores, ESP32, motores esquerdos e direitos.
+    \item Bateria \(\to\) F1 15~A \(\to\) relé K1 (SW1) \(\to\) barramento. Chaves só acionam bobinas dos relés: a corrente dos motores não passa por elas.
+    \item Relé K2 (SW3) alimenta só os drivers: corta os motores sem desligar a Jetson.
+    \item Jetson: SW2, fusível F2 3~A, diodo Schottky contra inversão e filtro LC (\(\approx\)2,3~kHz) contra o ruído dos motores.
+    \item ESP32 alimentado e comunicando pela USB da Jetson. Divisor 100~k/18~k\(\Omega\) leva a tensão da bateria ao ADC; terra em estrela.
   \end{itemize}}
 \end{frame}
 

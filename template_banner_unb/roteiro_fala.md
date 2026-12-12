@@ -1,6 +1,6 @@
 # Roteiro de fala — apresentação do TCC 1 (ARENA)
 
-Tempo total previsto: **cerca de 20 minutos** (27 slides com conteúdo, perto de
+Tempo total previsto: **cerca de 20 minutos** (25 slides com conteúdo, perto de
 45 s cada). Se a banca der menos tempo, os slides marcados com *(pode pular)*
 são os primeiros a sair. Os números são os do rodapé dos slides.
 
@@ -8,10 +8,10 @@ são os primeiros a sair. Os números são os do rodapé dos slides.
 |---|---|---|
 | Abertura e introdução | capa, 1–5 | 4 min |
 | Fundamentação teórica | 6–8 | 2,5 min |
-| Proposta de solução | 9–14 | 5 min |
-| Metodologia | 15–17 | 2,5 min |
-| Resultados parciais | 18–24 | 5 min |
-| Próximos passos, cronograma e fechamento | 25–27 | 1,5 min |
+| Proposta de solução | 9–13 | 5 min |
+| Metodologia | 14–16 | 2,5 min |
+| Resultados parciais | 17–22 | 5 min |
+| Próximos passos, cronograma e fechamento | 23–25 | 1,5 min |
 
 ## Como apresentar com as notas (pdfpc)
 
@@ -139,54 +139,50 @@ no fim de cada frame do `apresentacao.tex`.
 > pela USB, lê o LiDAR, a câmera e a IMU e roda o ROS 2. O notebook, por
 > Wi-Fi, só mostra o mapa e define o destino. A bateria alimenta os motores e a
 > Jetson pela placa unificadora, que tem os fusíveis, os relés e o filtro.
-
-## 10. Componentes de hardware *(pode pular, ou passar rápido)*
-
-> Aqui estão os componentes. Destaco o ESP32, escolhido pelos periféricos de
+>
+> Sobre os componentes: destaco o ESP32, escolhido pelos periféricos de
 > controle de motor e pelos dois núcleos, e o INA240, que mede corrente mesmo
 > com o PWM chaveando a tensão de modo comum. A bateria é a mesma dos Pioneer.
 
-## 11. Requisitos
+## 10. Requisitos
 
 > Os requisitos foram definidos com os orientadores. Os funcionais dizem o que
 > o robô faz: controlar, publicar no ROS 2, navegar, registrar e se proteger.
 > Os não funcionais dizem como: os dois níveis separados, a malha com período
 > fixo, a chave física dos motores e a portabilidade para os Pioneer.
 
-## 12. Backlog MoSCoW
+## 11. Backlog MoSCoW
 
 > Esses requisitos viraram um backlog priorizado com MoSCoW. O Must Have é a
 > base: PI de corrente, leitura dos sensores, proteções e navegação até um
 > ponto. O Won't Have deixa explícito o que não faço neste TCC, como comparar
 > MPC ou controle fuzzy: isso fica como trabalho futuro, sobre a base pronta.
 
-## 13. Arquitetura de software
+## 12. Arquitetura de software
 
 > O software tem quatro camadas, e cada uma só conversa com as vizinhas: o
 > firmware do ESP32, o nó da base, a navegação e a visualização. Isso permite,
 > por exemplo, trocar o controlador do ESP32 sem mexer no resto. A tabela mostra
 > os tópicos principais.
 
-## 14. Estratégia de controle
+## 13. Estratégia de controle
 
 > O fluxo de controle: o /cmd_vel chega na Jetson, a cinemática inversa dá a
 > velocidade de cada lado, e isso vira uma referência de corrente. No ESP32, o
 > PI compara essa referência com a corrente medida pelo INA240 e ajusta o PWM
-> do driver. O encoder volta para a odometria.
->
-> Sendo transparente: como gerar a referência de corrente a partir da
-> velocidade, a frequência da malha e o método de sintonia ainda serão
-> definidos no TCC 2. A tendência é uma malha externa de velocidade, em cascata.
+> do driver. Cada lado tem o seu laço, com período fixo. O encoder volta para
+> a odometria.
 
-## 15. Abordagem incremental
+## 14. Abordagem incremental
 
 > A metodologia é incremental: uma etapa só começa quando a anterior foi
 > validada em bancada, para que cada falha aponte para uma única camada. A
 > primeira fase, em verde, é a do TCC 1 e está concluída. A segunda fica para o
 > TCC 2. Os primeiros acionamentos são feitos com fonte de bancada, para não
-> misturar problema de bateria com problema de controle.
+> misturar problema de bateria com problema de controle. As ferramentas são
+> open source: KiCad, ROS, RViz e Git/GitHub.
 
-## 16. Ensaios e métricas *(pode passar rápido)*
+## 15. Ensaios e métricas *(pode passar rápido)*
 
 > Os ensaios seguem a mesma ordem: encoders, sentido de giro, varredura,
 > degrau, malha de corrente e seguimento de velocidade, primeiro com o robô
@@ -194,43 +190,36 @@ no fim de cada frame do `apresentacao.tex`.
 > tempo de acomodação e esforço; para a navegação, erro final e colisões. Tudo
 > é gravado com ros2 bag.
 
-## 17. Segurança
+## 16. Segurança
 
 > Como há motores e correntes altas, cada risco tem uma medida. Algumas são
 > físicas e não dependem de software, como a chave que corta só os motores e os
 > fusíveis. Outras são do firmware e funcionam mesmo se a Jetson travar: corte
 > por sobrecorrente e parada quando os comandos deixam de chegar.
 
-## 18. Projeto mecânico
+## 17. Projeto mecânico
 
 > Passando aos resultados. O robô foi todo modelado no Fusion 360 antes da
 > montagem. Tem 270 por 207 mm e dois níveis: embaixo, motores e bateria no
 > centro, o que baixa o centro de massa; em cima, a eletrônica, com a IMU perto
 > do eixo de rotação.
 
-## 19. Montagem
+## 18. Montagem
 
 > Essas são fotos da montagem: o nível inferior com a bateria e os relés, o
 > nível superior com os drivers empilhados (o robô pesou 3,70 kg nessa
 > montagem) e o robô na bancada durante os ensaios.
 
-## 20. Projeto elétrico
+## 19. Projeto elétrico
 
-> O esquemático foi feito no KiCad, em seis folhas hierárquicas. Na
+> Na tela está a folha de visão geral do esquemático, feito no KiCad em seis
+> folhas hierárquicas. Na
 > alimentação, as chaves só acionam as bobinas dos relés, então a corrente dos
 > motores não passa por elas, e a chave dos motores corta os drivers sem
 > desligar a Jetson. A Jetson tem fusível próprio, diodo contra inversão e um
 > filtro LC contra o ruído dos motores.
 
-## 21. Medição de corrente
-
-> Cada lado tem um shunt de 10 miliohms e um INA240 de ganho 20, alimentado em
-> 3,3 V, com o zero no meio da faixa para medir nos dois sentidos. O ponto de
-> atenção está no gráfico: a faixa linear do ADC do ESP32 cobre só de −7,5 a
-> +4 A. Por isso as leituras serão calibradas, e o limite positivo, verificado
-> nos ensaios.
-
-## 22. Placa unificadora
+## 20. Placa unificadora
 
 > Os primeiros testes foram com jumpers e protoboard, o que gera mau contato e
 > fio solto. A solução foi a placa unificadora: tudo o que não é módulo pronto
@@ -238,7 +227,7 @@ no fim de cada frame do `apresentacao.tex`.
 > e o de sinal unidos em um único ponto, para a corrente dos motores não passar
 > pelo terra dos sinais.
 
-## 23. Placa descrita em código
+## 21. Placa descrita em código
 
 > Aqui entra a Engenharia de Software. A placa não foi desenhada à mão: ela é
 > descrita em um arquivo Python, e scripts geram o esquemático, a placa e as
@@ -246,7 +235,7 @@ no fim de cada frame do `apresentacao.tex`.
 > placa universal só apareceriam depois da solda, como curto entre redes. Como
 > tudo sai da mesma fonte, o esquemático e a placa não divergem.
 
-## 24. Validação em bancada
+## 22. Validação em bancada
 
 > Os componentes foram validados um a um. Os programas dos motores estão
 > prontos, o ESP32 já acionou os dois lados, o LiDAR funcionou a 10 Hz e a
@@ -256,14 +245,14 @@ no fim de cada frame do `apresentacao.tex`.
 > LiDAR, câmera e Wi-Fi ligados, ele teve subtensão, reduziu o clock e perdeu a
 > USB, e não aguentaria SLAM e Nav2 a bordo. Daí a troca pela Jetson.
 
-## 25. Próximos passos
+## 23. Próximos passos
 
 > Para o TCC 2: fechar o hardware, soldando a placa e medindo os parâmetros que
 > faltam; escrever o firmware do PI e o protocolo com a Jetson; sintonizar; e
 > integrar com o ROS 2 até a navegação autônoma, com os ensaios e a
 > documentação para os Pioneer.
 
-## 26. Cronograma do TCC 2
+## 24. Cronograma do TCC 2
 
 > Em vez de um cronograma com datas rígidas, uso um roadmap, porque cada etapa
 > depende da validação da anterior. De janeiro a março: soldar a placa,
@@ -272,7 +261,7 @@ no fim de cada frame do `apresentacao.tex`.
 > bateria entra só depois da sintonia. Em junho e julho: navegação com o Nav2
 > e os ensaios de validação. A escrita corre o tempo todo, até a defesa.
 
-## 27. Considerações finais
+## 25. Considerações finais
 
 > Resumindo: o escopo está definido, a arquitetura está especificada, o robô
 > está projetado e montado, e os componentes estão validados. O próximo passo é
