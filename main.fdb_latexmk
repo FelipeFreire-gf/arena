@@ -1,20 +1,20 @@
 # Fdb version 4
-["bibtex main"] 1797114005.37022 "main.aux" "main.bbl" "main" 1797114858.7417 0
+["bibtex main"] 1797118175.38226 "main.aux" "main.bbl" "main" 1797118181.54835 0
   "./bibliografia.bib" 1796734261 7939 30323075f81e83a8fc21b891d5848c19 ""
   "C:/Users/felip/AppData/Local/Programs/MiKTeX/bibtex/bib/abntex2/abntex2-options.bib" 1543103229 5396 4eb260dac60f150ae608d45252853090 ""
   "C:/Users/felip/AppData/Local/Programs/MiKTeX/bibtex/bst/abntex2/abntex2-alf.bst" 1543103230 60064 0819ac8568f9a482510a46e3a8a6f605 ""
-  "main.aux" 1797114857 66117 dfddd721a482138d8c1e639b59b087de "pdflatex"
+  "main.aux" 1797118179 66117 f282c001a9f85e74651cc7a00cf8b594 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["makeindex main.idx"] 1793366037.7313 "main.idx" "main.ind" "main" 1797114858.74116 0
-  "main.idx" 1797114854 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+["makeindex main.idx"] 1793366037.7313 "main.idx" "main.ind" "main" 1797118181.5476 0
+  "main.idx" 1797118177 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
   (generated)
   "main.ilg"
   "main.ind"
   (rewritten before read)
-["pdflatex"] 1797114853.29048 "main.tex" "main.pdf" "main" 1797114858.74248 0
+["pdflatex"] 1797118175.75527 "main.tex" "main.pdf" "main" 1797118181.54943 0
   "C:/Users/felip/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1797027039 139070 b3d84b6442359a7abbc6c259e7688446 ""
   "C:/Users/felip/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1796750923 13333487 a04bd6b3816f0ff047278216efaea651 ""
   "C:/Users/felip/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/inconsolata/i4-t1-4.enc" 1557958141 7693 0f2dce6d313c82989ec3a67fc24df2a0 ""
@@ -253,14 +253,14 @@
   "editaveis/abstract.tex" 1796762200 1637 c1a7330cabcca18d9fa0da5294050d8e ""
   "editaveis/agradecimentos.tex" 1796734261 750 85e19d33ad2240d2805978db3ec99969 ""
   "editaveis/anexos.tex" 1796761282 896 10b58cb89c533f3703ad1ab316055ca5 ""
-  "editaveis/apendices.tex" 1797108833 8379 5a0ef71843bedb15a8a3c59f392634a0 ""
+  "editaveis/apendices.tex" 1797118168 8379 54e7604d851a6cd768023b96930c1116 ""
   "editaveis/epigrafe.tex" 1796734261 591 ee2b43b2adb24edbd55bf54b1ca9d9df ""
   "editaveis/fundamentacao.tex" 1797113991 24865 965e7ca138cc6d0aef044c1107ca5604 ""
   "editaveis/informacoes.tex" 1796761974 1042 41631e44e5f18fac5727a8425c94457c ""
   "editaveis/introducao.tex" 1797113990 6213 5343cbdc671a667e4ac9e821d58e2c00 ""
   "editaveis/metodologia.tex" 1797113990 16132 1dc1418903bb6d0cb50fffd388fdb3c5 ""
-  "editaveis/proposta.tex" 1796762657 17778 7630db49dab2d2bca9196d8692c9d0b4 ""
-  "editaveis/resultados.tex" 1797113991 27827 b0e7d0496b9dc54fbd3cdd9bf5ae2e65 ""
+  "editaveis/proposta.tex" 1797118168 17809 ef64328b88316c9e2903fccbc21d0aef ""
+  "editaveis/resultados.tex" 1797118168 27872 dbafc0c9ad4a17a96e75678a91dca615 ""
   "editaveis/resumo.tex" 1796762200 1659 0687b8477954cba96623c3cf787d4232 ""
   "editaveis/simbolos.tex" 1796734261 2858 26134c56e7ec36beb70c5c951ac2fa1e ""
   "figuras/anexo-ina240.pdf" 1796760607 1935357 c2c7615a1da93fd6ad999391e969c725 ""
@@ -296,14 +296,14 @@
   "fixos/novoscomandos.tex" 1797110582 7335 77ae4aed4acb3a19bbc927400a5e661f ""
   "fixos/pacotes.tex" 1797108942 1389 ec3d2af459ef3bf233b20e23e1d8c9f4 ""
   "fixos/setup.tex" 1796734261 643 15d69218f7eba8f562dc035b4c6b0e00 ""
-  "main.aux" 1797114857 66117 dfddd721a482138d8c1e639b59b087de "pdflatex"
-  "main.bbl" 1797114005 5003 d032373b4aef15ac10e6710d8f5bc2d7 "bibtex main"
-  "main.brf" 1797114857 1932 8e01421bf3923cf5899b04164cc79913 "pdflatex"
+  "main.aux" 1797118179 66117 f282c001a9f85e74651cc7a00cf8b594 "pdflatex"
+  "main.bbl" 1797118175 5003 d032373b4aef15ac10e6710d8f5bc2d7 "bibtex main"
+  "main.brf" 1797118179 1932 8e01421bf3923cf5899b04164cc79913 "pdflatex"
   "main.ind" 1796734261 0 d41d8cd98f00b204e9800998ecf8427e "makeindex main.idx"
-  "main.lof" 1797114857 3967 ae7aefebd477f9ca7ea8a46fc4fb56e8 "pdflatex"
-  "main.lot" 1797114857 3866 0cebb12e15a3d9e9dcbdbadd51f5b9cf "pdflatex"
+  "main.lof" 1797118179 3967 a85363ff7b7b1172ee0630133e62cdc8 "pdflatex"
+  "main.lot" 1797118179 3866 0cebb12e15a3d9e9dcbdbadd51f5b9cf "pdflatex"
   "main.tex" 1796734261 899 cf00dc6d1e080a487f69561c07c720db ""
-  "main.toc" 1797114857 7015 ba968bdf7b23fd41980191619165b204 "pdflatex"
+  "main.toc" 1797118179 7015 929d818dd2011d33f7a6e9cf8cc28323 "pdflatex"
   (generated)
   "main.aux"
   "main.brf"

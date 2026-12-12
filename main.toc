@@ -46,7 +46,7 @@
 \contentsline {subsection}{\numberline {4.3.8}Câmera de profundidade}{45}{subsection.4.3.8}%
 \contentsline {subsection}{\numberline {4.3.9}Alimentação}{45}{subsection.4.3.9}%
 \contentsline {subsection}{\numberline {4.3.10}Integração dos componentes}{45}{subsection.4.3.10}%
-\contentsline {section}{\numberline {4.4}Arquitetura de software}{45}{section.4.4}%
+\contentsline {section}{\numberline {4.4}Arquitetura de software}{46}{section.4.4}%
 \contentsline {subsection}{\numberline {4.4.1}Firmware do microcontrolador}{46}{subsection.4.4.1}%
 \contentsline {subsection}{\numberline {4.4.2}Nós do ROS 2 na Jetson}{46}{subsection.4.4.2}%
 \contentsline {section}{\numberline {4.5}Estratégia de controle}{47}{section.4.5}%

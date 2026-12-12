@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.8)  12 DEC 2026 19:34
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.8)  12 DEC 2026 20:29
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1830,8 +1830,8 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.4.2})
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.336 	\item \textbf
-                    {Mapeamento} (\texttt{slam\_toolbox}) e \textbf{navegaç...
+l.334 	\item \textbf
+                    {Fusão de sensores} (\texttt{robot\_localization}): com...
 ]) (editaveis/resultados.tex [47
 pdfTeX warning (ext4): destination with the same identifier (name{table.4.5}) h
 as been already used, duplicate ignored
@@ -1856,7 +1856,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.5.1})
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.82 \end{table}
+l.81 \end{table}
                  <./figuras/desenho-conjunto.pdf>] [49
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.1}) h
 as been already used, duplicate ignored
@@ -1891,7 +1891,7 @@ l.337
 
 pdfTeX warning: pdflatex (file ./figuras/placa-fisica.pdf): PDF inclusion: foun
 d PDF version <1.7>, but at most version <1.5> allowed
-<figuras/placa-fisica.pdf, id=818, 845.07724pt x 597.55246pt>
+<figuras/placa-fisica.pdf, id=819, 845.07724pt x 597.55246pt>
 File: figuras/placa-fisica.pdf Graphic file (type pdf)
 <use figuras/placa-fisica.pdf>
 Package pdftex.def Info: figuras/placa-fisica.pdf  used on input line 390.
@@ -1909,13 +1909,13 @@ has been already used, duplicate ignored
                                                   \__shipout_drop_firstpage_...
 l.418 \section
               {Montagem e validação em bancada} <./figuras/placa-fisica.pdf>]
-<figuras/foto-bateria-reles.jpeg, id=832, 1204.5pt x 1606.0pt>
+<figuras/foto-bateria-reles.jpeg, id=833, 1204.5pt x 1606.0pt>
 File: figuras/foto-bateria-reles.jpeg Graphic file (type jpg)
 <use figuras/foto-bateria-reles.jpeg>
 Package pdftex.def Info: figuras/foto-bateria-reles.jpeg  used on input line 43
 3.
 (pdftex.def)             Requested size: 234.73871pt x 312.9803pt.
-<figuras/foto-pesagem.jpeg, id=835, 1606.0pt x 1204.5pt>
+<figuras/foto-pesagem.jpeg, id=836, 1606.0pt x 1204.5pt>
 File: figuras/foto-pesagem.jpeg Graphic file (type jpg)
 <use figuras/foto-pesagem.jpeg>
 Package pdftex.def Info: figuras/foto-pesagem.jpeg  used on input line 451.
@@ -1927,7 +1927,7 @@ has been already used, duplicate ignored
                                                   \__shipout_drop_firstpage_...
 l.454 
        <./figuras/foto-bateria-reles.jpeg>]
-<figuras/foto-montagem-bancada.jpeg, id=841, 903.375pt x 1606.0pt>
+<figuras/foto-montagem-bancada.jpeg, id=842, 903.375pt x 1606.0pt>
 File: figuras/foto-montagem-bancada.jpeg Graphic file (type jpg)
 <use figuras/foto-montagem-bancada.jpeg>
 Package pdftex.def Info: figuras/foto-montagem-bancada.jpeg  used on input line
@@ -1995,7 +1995,7 @@ Package pdftex.def Info: figuras/desenho-conjunto.pdf  used on input line 13.
 
 pdfTeX warning: pdflatex (file ./figuras/desenho-vistas.pdf): PDF inclusion: fo
 und PDF version <1.7>, but at most version <1.5> allowed
-<figuras/desenho-vistas.pdf, id=938, 845.1575pt x 1195.46625pt>
+<figuras/desenho-vistas.pdf, id=939, 845.1575pt x 1195.46625pt>
 File: figuras/desenho-vistas.pdf Graphic file (type pdf)
 <use figuras/desenho-vistas.pdf>
 Package pdftex.def Info: figuras/desenho-vistas.pdf  used on input line 15.
@@ -2004,7 +2004,7 @@ Package pdftex.def Info: figuras/desenho-vistas.pdf  used on input line 15.
 
 pdfTeX warning: pdflatex (file ./figuras/desenho-vistas-internas.pdf): PDF incl
 usion: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/desenho-vistas-internas.pdf, id=939, 845.1575pt x 1195.46625pt>
+<figuras/desenho-vistas-internas.pdf, id=940, 845.1575pt x 1195.46625pt>
 File: figuras/desenho-vistas-internas.pdf Graphic file (type pdf)
 <use figuras/desenho-vistas-internas.pdf>
 Package pdftex.def Info: figuras/desenho-vistas-internas.pdf  used on input lin
@@ -2034,37 +2034,37 @@ l.19 \chapter
              {Esquemático elétrico do robô} <./figuras/desenho-vistas-intern
 as.pdf>]
 AP\^ENDICE B.
-<figuras/esquematico-robo4wd.pdf, id=983, page=1, 845.0531pt x 597.52838pt>
+<figuras/esquematico-robo4wd.pdf, id=984, page=1, 845.0531pt x 597.52838pt>
 File: figuras/esquematico-robo4wd.pdf Graphic file (type pdf)
 <use figuras/esquematico-robo4wd.pdf, page 1>
 Package pdftex.def Info: figuras/esquematico-robo4wd.pdf , page1 used on input 
 line 27.
 (pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
-<figuras/esquematico-robo4wd.pdf, id=984, page=2, 845.0531pt x 597.52838pt>
+<figuras/esquematico-robo4wd.pdf, id=985, page=2, 845.0531pt x 597.52838pt>
 File: figuras/esquematico-robo4wd.pdf Graphic file (type pdf)
 <use figuras/esquematico-robo4wd.pdf, page 2>
 Package pdftex.def Info: figuras/esquematico-robo4wd.pdf , page2 used on input 
 line 29.
 (pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
-<figuras/esquematico-robo4wd.pdf, id=985, page=3, 845.0531pt x 597.52838pt>
+<figuras/esquematico-robo4wd.pdf, id=986, page=3, 845.0531pt x 597.52838pt>
 File: figuras/esquematico-robo4wd.pdf Graphic file (type pdf)
 <use figuras/esquematico-robo4wd.pdf, page 3>
 Package pdftex.def Info: figuras/esquematico-robo4wd.pdf , page3 used on input 
 line 31.
 (pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
-<figuras/esquematico-robo4wd.pdf, id=986, page=4, 845.0531pt x 597.52838pt>
+<figuras/esquematico-robo4wd.pdf, id=987, page=4, 845.0531pt x 597.52838pt>
 File: figuras/esquematico-robo4wd.pdf Graphic file (type pdf)
 <use figuras/esquematico-robo4wd.pdf, page 4>
 Package pdftex.def Info: figuras/esquematico-robo4wd.pdf , page4 used on input 
 line 33.
 (pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
-<figuras/esquematico-robo4wd.pdf, id=987, page=5, 845.0531pt x 597.52838pt>
+<figuras/esquematico-robo4wd.pdf, id=988, page=5, 845.0531pt x 597.52838pt>
 File: figuras/esquematico-robo4wd.pdf Graphic file (type pdf)
 <use figuras/esquematico-robo4wd.pdf, page 5>
 Package pdftex.def Info: figuras/esquematico-robo4wd.pdf , page5 used on input 
 line 35.
 (pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
-<figuras/esquematico-robo4wd.pdf, id=988, page=6, 845.0531pt x 597.52838pt>
+<figuras/esquematico-robo4wd.pdf, id=989, page=6, 845.0531pt x 597.52838pt>
 File: figuras/esquematico-robo4wd.pdf Graphic file (type pdf)
 <use figuras/esquematico-robo4wd.pdf, page 6>
 Package pdftex.def Info: figuras/esquematico-robo4wd.pdf , page6 used on input 
@@ -2116,19 +2116,19 @@ l.39 \chapter
              {Esquemático da placa unificadora} <./figuras/esquematico-robo4wd
 .pdf>]
 AP\^ENDICE C.
-<figuras/placa-esquematico.pdf, id=1865, page=1, 845.0531pt x 597.52838pt>
+<figuras/placa-esquematico.pdf, id=1866, page=1, 845.0531pt x 597.52838pt>
 File: figuras/placa-esquematico.pdf Graphic file (type pdf)
 <use figuras/placa-esquematico.pdf, page 1>
 Package pdftex.def Info: figuras/placa-esquematico.pdf , page1 used on input li
 ne 48.
 (pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
-<figuras/placa-esquematico.pdf, id=1866, page=2, 845.0531pt x 597.52838pt>
+<figuras/placa-esquematico.pdf, id=1867, page=2, 845.0531pt x 597.52838pt>
 File: figuras/placa-esquematico.pdf Graphic file (type pdf)
 <use figuras/placa-esquematico.pdf, page 2>
 Package pdftex.def Info: figuras/placa-esquematico.pdf , page2 used on input li
 ne 50.
 (pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
-<figuras/placa-esquematico.pdf, id=1867, page=3, 845.0531pt x 597.52838pt>
+<figuras/placa-esquematico.pdf, id=1868, page=3, 845.0531pt x 597.52838pt>
 File: figuras/placa-esquematico.pdf Graphic file (type pdf)
 <use figuras/placa-esquematico.pdf, page 3>
 Package pdftex.def Info: figuras/placa-esquematico.pdf , page3 used on input li
@@ -2194,19 +2194,19 @@ as been already used, duplicate ignored
 l.3 ...isao{\anexosname}{Folha de dados do INA240}
                                                   ]
 ANEXO A.
-<figuras/anexo-ina240.pdf, id=2647, page=1, 614.295pt x 794.97pt>
+<figuras/anexo-ina240.pdf, id=2648, page=1, 614.295pt x 794.97pt>
 File: figuras/anexo-ina240.pdf Graphic file (type pdf)
 <use figuras/anexo-ina240.pdf, page 1>
 Package pdftex.def Info: figuras/anexo-ina240.pdf , page1 used on input line 13
 .
 (pdftex.def)             Requested size: 455.00235pt x 588.82658pt.
-<figuras/anexo-ina240.pdf, id=2652, page=3, 614.295pt x 794.97pt>
+<figuras/anexo-ina240.pdf, id=2653, page=3, 614.295pt x 794.97pt>
 File: figuras/anexo-ina240.pdf Graphic file (type pdf)
 <use figuras/anexo-ina240.pdf, page 3>
 Package pdftex.def Info: figuras/anexo-ina240.pdf , page3 used on input line 15
 .
 (pdftex.def)             Requested size: 455.00235pt x 588.82658pt.
-<figuras/anexo-ina240.pdf, id=2657, page=5, 614.295pt x 794.97pt>
+<figuras/anexo-ina240.pdf, id=2658, page=5, 614.295pt x 794.97pt>
 File: figuras/anexo-ina240.pdf Graphic file (type pdf)
 <use figuras/anexo-ina240.pdf, page 5>
 Package pdftex.def Info: figuras/anexo-ina240.pdf , page5 used on input line 17
@@ -2256,7 +2256,7 @@ Package rerunfilecheck Info: File `main.brf' has not changed.
 Here is how much of TeX's memory you used:
  33758 strings out of 467871
  612992 string characters out of 5418376
- 1016390 words of memory out of 5000000
+ 1015390 words of memory out of 5000000
  61641 multiletter control sequences out of 15000+600000
  787574 words of font info for 123 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -2274,9 +2274,9 @@ al/Programs/MiKTeX/fonts/type1/public/tex-gyre/qhvb.pfb><C:/Users/felip/AppData
 /Local/Programs/MiKTeX/fonts/type1/public/tex-gyre/qhvbi.pfb><C:/Users/felip/Ap
 pData/Local/Programs/MiKTeX/fonts/type1/public/tex-gyre/qhvr.pfb><C:/Users/feli
 p/AppData/Local/Programs/MiKTeX/fonts/type1/public/tex-gyre/qhvri.pfb>
-Output written on main.pdf (88 pages, 6626697 bytes).
+Output written on main.pdf (88 pages, 6626900 bytes).
 PDF statistics:
- 3168 PDF objects out of 3580 (max. 8388607)
+ 3169 PDF objects out of 3580 (max. 8388607)
  305 named destinations out of 1000 (max. 500000)
  886 words of extra memory for PDF output out of 10000 (max. 10000000)
 
