@@ -3,7 +3,8 @@
 
 Este capítulo reúne os resultados obtidos até o momento: o projeto
 mecânico e a montagem do robô, o projeto elétrico, a placa unificadora e
-a validação dos componentes em bancada.
+a validação dos componentes em bancada. Ao final, apresenta o cronograma
+das atividades do TCC~2, até a defesa.
 
 \section{Projeto mecânico}
 \label{sec:res-mecanica}
@@ -13,16 +14,28 @@ os componentes posicionados no modelo. O modelo serviu para verificar se
 os componentes cabiam no chassi, para definir a posição dos furos de
 fixação e para gerar as peças impressas em 3D. A partir dele foi
 produzido o conjunto de desenhos técnicos arena-TCC-001, na revisão 8.1,
-do qual são apresentadas aqui três folhas: o desenho de conjunto, as
-vistas externas e as vistas internas.
+do qual três folhas estão no Apêndice~\ref{ap:desenhos}: o desenho de
+conjunto (Figura~\ref{fig:desenho-conjunto}), as vistas externas
+(Figura~\ref{fig:desenho-vistas}) e as vistas internas
+(Figura~\ref{fig:desenho-internas}).
 
-\subsection{Desenho de conjunto}
+A Figura~\ref{fig:modelo-3d} mostra o modelo do robô em perspectiva,
+com os números das principais peças da lista do desenho
+de conjunto.
 
-A Figura~\ref{fig:desenho-conjunto} mostra o desenho de conjunto, em
-perspectiva, com a lista de peças. A Tabela~\ref{tab:pecas} agrupa as
-peças da lista pela função que cumprem no robô.
+\begin{figure}[H]
+	\centering
+	\caption{Modelo do ARENA no Fusion 360, em perspectiva, com os números
+		das peças do desenho de conjunto}
+	\label{fig:modelo-3d}
+	\includegraphics[viewport=262 190 530 580,clip,height=11cm]{figuras/desenho-conjunto.pdf}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{figure}
 
-\folharetrato{desenho-conjunto.pdf}{}{Desenho de conjunto do ARENA, com a lista de peças (folha 1)}{fig:desenho-conjunto}{Elaborada pelo autor}
+\subsection{Peças do robô}
+
+A Tabela~\ref{tab:pecas} agrupa as peças da lista do desenho de
+conjunto pela função que cumprem no robô.
 
 \begin{table}[H]
 	\centering
@@ -70,14 +83,12 @@ peças da lista pela função que cumprem no robô.
 
 \subsection{Vistas e dimensões}
 
-A Figura~\ref{fig:desenho-vistas} mostra as vistas externas do robô
-fechado. O robô tem 270,4~mm de comprimento, 207~mm de largura e
+A Figura~\ref{fig:desenho-vistas}, no Apêndice~\ref{ap:desenhos}, mostra
+as vistas externas do robô fechado. O robô tem 270,4~mm de comprimento, 207~mm de largura e
 181,2~mm de altura com a tampa. A vista frontal mostra o painel com as
 chaves, o conector de alimentação e o volt-amperímetro, além das
 aberturas de ventilação; as rodas ficam por fora da caixa do chassi, nos
 quatro cantos.
-
-\folharetrato{desenho-vistas.pdf}{}{Vistas externas do ARENA, com dimensões em mm (folha 2)}{fig:desenho-vistas}{Elaborada pelo autor}
 
 A Figura~\ref{fig:desenho-internas} mostra o robô sem a tampa. Sem ela,
 a altura é de 135,58~mm. Os componentes ficam em dois níveis. No nível
@@ -87,16 +98,15 @@ massa. No nível superior, sobre a placa de montagem, ficam a Jetson, o
 ESP32, os dois drivers, a IMU, a placa perfurada e a protoboard. A IMU
 fica perto do centro da placa, próxima do eixo de rotação do robô.
 
-\folharetrato{desenho-vistas-internas.pdf}{}{Vistas internas do ARENA, sem a tampa, com dimensões em mm (folha 3)}{fig:desenho-internas}{Elaborada pelo autor}
-
 \section{Projeto elétrico}
 \label{sec:res-eletrica}
 
 O esquemático elétrico foi desenhado no KiCad e está na revisão 2.6. Ele
 é hierárquico: cada bloco do robô ocupa uma folha A4, e as redes com o
 mesmo nome estão ligadas entre as folhas. A Tabela~\ref{tab:folhas}
-lista as folhas, e a Figura~\ref{fig:esquematico-geral} mostra a folha de
-visão geral.
+lista as folhas, que estão reproduzidas na íntegra no
+Apêndice~\ref{ap:esquematico}
+(Figuras~\ref{fig:esquematico-geral} a~\ref{fig:esquematico-motor-dir}).
 
 \begin{table}[H]
 	\centering
@@ -124,8 +134,6 @@ visão geral.
 	\end{tabular}
 	\legend{Fonte: Elaborada pelo autor.}
 \end{table}
-
-\folhapaisagem{esquematico-robo4wd.pdf}{page=1}{Esquemático elétrico, folha 1: visão geral}{fig:esquematico-geral}{Elaborada pelo autor}
 
 \subsection{Alimentação}
 
@@ -185,8 +193,6 @@ SW3, desligando-se na ordem inversa.
 	\legend{Fonte: Elaborada pelo autor.}
 \end{table}
 
-\folhapaisagem{esquematico-robo4wd.pdf}{page=2}{Esquemático elétrico, folha 2: alimentação}{fig:esquematico-alimentacao}{Elaborada pelo autor}
-
 \subsection{Microcontrolador e sensores}
 
 A Tabela~\ref{tab:pinos-esp32} mostra o mapa de pinos do ESP32. Os
@@ -220,18 +226,14 @@ motores parados enquanto o ESP32 inicializa.
 	\legend{Fonte: Elaborada pelo autor.}
 \end{table}
 
-A Figura~\ref{fig:esquematico-jetson} mostra a folha da Jetson e dos
-sensores. A IMU BNO055 foi ligada à UART da Jetson, em modo UART, e o
+Na folha da Jetson e dos sensores (Figura~\ref{fig:esquematico-jetson}),
+a IMU BNO055 foi ligada à UART da Jetson, em modo UART, e o
 RPLIDAR C1 e a Astra Pro, às portas USB da Jetson. Nessa folha também
 está o filtro de entrada da Jetson, descrito na seção anterior.
 
-\folhapaisagem{esquematico-robo4wd.pdf}{page=3}{Esquemático elétrico, folha 3: Jetson e sensores}{fig:esquematico-jetson}{Elaborada pelo autor}
-
-A Figura~\ref{fig:esquematico-esp32} mostra a folha do ESP32. O ESP32 é
+Na folha do ESP32 (Figura~\ref{fig:esquematico-esp32}), o ESP32 é
 alimentado pela USB da Jetson, e o \textit{buzzer}, usado para avisos
 sonoros, é acionado por um transistor BC548.
-
-\folhapaisagem{esquematico-robo4wd.pdf}{page=4}{Esquemático elétrico, folha 4: ESP32}{fig:esquematico-esp32}{Elaborada pelo autor}
 
 \subsection{Motores e medição de corrente}
 
@@ -255,13 +257,9 @@ As leituras de corrente e da bateria serão, por isso, calibradas com
 multímetro, e o limite de corrente positiva será verificado nos ensaios
 com os motores.
 
-As Figuras~\ref{fig:esquematico-motor-esq} e~\ref{fig:esquematico-motor-dir}
-mostram as folhas dos dois lados, que são iguais. Cada folha traz também
+As folhas dos dois lados (Figuras~\ref{fig:esquematico-motor-esq}
+e~\ref{fig:esquematico-motor-dir}) são iguais. Cada folha traz também
 a tabela de cores do cabo do JGB37-520 e a ligação de cada fio.
-
-\folhapaisagem{esquematico-robo4wd.pdf}{page=5}{Esquemático elétrico, folha 5: motores do lado esquerdo}{fig:esquematico-motor-esq}{Elaborada pelo autor}
-
-\folhapaisagem{esquematico-robo4wd.pdf}{page=6}{Esquemático elétrico, folha 6: motores do lado direito}{fig:esquematico-motor-dir}{Elaborada pelo autor}
 
 \section{Placa unificadora}
 \label{sec:res-placa}
@@ -281,17 +279,12 @@ trocados sem solda.
 A placa foi montada em uma placa universal de 7~$\times$~9~cm, com
 24~$\times$~30 furos no passo de 2,54~mm: a mesma placa perfurada
 prevista no modelo mecânico (item 7 da Tabela~\ref{tab:pecas}). O
-projeto está na revisão 1 e tem três folhas de esquemático: a visão
+projeto está na revisão 1 e tem três folhas de esquemático, reproduzidas
+no Apêndice~\ref{ap:placa}: a visão
 geral, com a lista de materiais
 (Figura~\ref{fig:placa-esquematico-geral}); a parte de potência e da
 Jetson (Figura~\ref{fig:placa-esquematico-potencia}); e a parte de
 sinais (Figura~\ref{fig:placa-esquematico-sinais}).
-
-\folhapaisagem{placa-esquematico.pdf}{page=1}{Placa unificadora, folha 1: visão geral e lista de materiais}{fig:placa-esquematico-geral}{Elaborada pelo autor}
-
-\folhapaisagem{placa-esquematico.pdf}{page=2}{Placa unificadora, folha 2: potência e Jetson}{fig:placa-esquematico-potencia}{Elaborada pelo autor}
-
-\folhapaisagem{placa-esquematico.pdf}{page=3}{Placa unificadora, folha 3: sinais (ESP32, MD10C e INA240)}{fig:placa-esquematico-sinais}{Elaborada pelo autor}
 
 \subsection{Componentes}
 
@@ -520,3 +513,125 @@ processador e desconexões dos dispositivos USB. Esse resultado, somado à
 falta de capacidade para executar o mapeamento e a navegação a bordo,
 levou à troca pela Jetson Orin Nano, alimentada direto pela bateria com
 filtro próprio (Seção~\ref{sec:res-eletrica}).
+
+\section{Cronograma do TCC 2}
+\label{sec:cronograma}
+
+Os resultados deste capítulo encerram a fase de concepção e preparação
+(Tabela~\ref{tab:etapas-concepcao}): o robô está projetado, montado e
+com os componentes validados isoladamente. O TCC~2 corresponde à fase de
+implementação e validação (Tabela~\ref{tab:etapas-implementacao}), que
+parte dessa base e termina com a defesa do trabalho.
+
+Como nessa fase cada etapa depende da validação da anterior, um
+cronograma rígido, com datas fixas para cada tarefa, seria pouco
+realista: um problema encontrado na sintonia do controle, por exemplo,
+desloca todas as etapas seguintes. Optou-se, por isso, por um
+\textit{roadmap} técnico, que organiza as atividades no tempo, por frente
+de trabalho, e deixa explícitas as dependências entre elas: as
+atividades de uma mesma faixa são feitas em sequência, e as que se
+sobrepõem na mesma coluna podem ser conduzidas em paralelo. A
+Figura~\ref{fig:cronograma} apresenta o \textit{roadmap}, de janeiro de
+2027 até a defesa do TCC~2.
+% TODO: ajustar os meses ao calendario academico de 2027 e a data da defesa.
+
+\begin{sidewaysfigure}
+	\destinopaginainteira
+	\centering
+	\caption{\textit{Roadmap} das atividades do TCC~2}
+	\label{fig:cronograma}
+	\input{figuras/cronograma-tcc2}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{sidewaysfigure}
+
+As Tabelas~\ref{tab:cronograma-controle} e~\ref{tab:cronograma-navegacao}
+detalham as atividades do \textit{roadmap}, divididas em duas partes: a
+base de controle, que vai da placa unificadora à sintonia das malhas, e
+a navegação, a validação e a defesa. Para cada atividade são indicados a
+descrição, as atividades de que ela depende e o período previsto. Os
+itens \textit{Must Have} do \textit{backlog} (Tabela~\ref{tab:backlog})
+estão todos contemplados. A alimentação pela bateria, item
+\textit{Could Have}, foi posicionada depois da sintonia do controle, para
+que os problemas de bateria não se misturem aos de controle
+(Seção~\ref{sec:abordagem}).
+
+\begin{table}[H]
+	\centering
+	\caption{Atividades do TCC~2: base de controle}
+	\label{tab:cronograma-controle}
+	\small
+	\begin{tabular}{L{3.2cm} L{5.3cm} L{3.4cm} L{2.2cm}}
+		\cabecalhotabela \textbf{Atividade} & \textbf{Descrição} &
+		\textbf{Dependências} & \textbf{Período} \\ \fimcabecalhotabela
+		Soldagem e teste da placa unificadora &
+		Montagem da placa, testes de continuidade e de isolação e
+		substituição da protoboard &
+		-- & jan. \\ \midrule
+		Acionamento, encoders e ADC &
+		\textit{Firmware} do ESP32 para o PWM dos drivers, a contagem dos
+		encoders pelo PCNT e a leitura das correntes e da bateria &
+		-- & meados de jan. a meados de fev. \\ \midrule
+		Calibração dos sensores &
+		Medição das contagens por volta dos encoders e calibração das
+		leituras de corrente e de tensão com multímetro &
+		Placa unificadora; acionamento, encoders e ADC & fev. \\ \midrule
+		Drivers dos sensores e modelo do robô &
+		Configuração no ROS~2 do LiDAR, da IMU e da câmera e descrição
+		geométrica do robô (URDF e transformadas) &
+		-- & fev. \\ \midrule
+		PI de corrente, \textit{anti-windup} e proteções &
+		Malha de corrente de cada lado, proteção contra sobrecorrente e
+		parada por falta de comandos &
+		Calibração dos sensores & meados de fev. a mar. \\ \midrule
+		Comunicação serial e nó da base &
+		Protocolo entre o ESP32 e a Jetson, cinemática do robô, publicação
+		da odometria e recepção do \texttt{/cmd\_vel} &
+		Acionamento, encoders e ADC; drivers dos sensores & mar. \\
+		\midrule
+		Ensaios com o robô suspenso &
+		Sintonia dos ganhos das malhas de corrente, com as rodas
+		suspensas e a fonte de bancada &
+		PI de corrente; nó da base & abr. \\ \midrule
+		Malha de velocidade e ensaios no chão &
+		Conversão dos comandos de velocidade em referências de corrente e
+		ensaios de degrau e de trajetória no chão &
+		Ensaios com o robô suspenso & fim de abr. a fim de mai. \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\caption{Atividades do TCC~2: navegação, validação e defesa}
+	\label{tab:cronograma-navegacao}
+	\small
+	\begin{tabular}{L{3.2cm} L{5.3cm} L{3.4cm} L{2.2cm}}
+		\cabecalhotabela \textbf{Atividade} & \textbf{Descrição} &
+		\textbf{Dependências} & \textbf{Período} \\ \fimcabecalhotabela
+		EKF: encoders e IMU &
+		Fusão da odometria dos encoders com a IMU para estimar a
+		orientação do robô &
+		Nó da base; drivers dos sensores & abr. \\ \midrule
+		Mapeamento com SLAM &
+		Construção do mapa do ambiente com o \texttt{slam\_toolbox} &
+		EKF; malha de velocidade & mai. \\ \midrule
+		Alimentação pela bateria &
+		Troca da fonte de bancada pela bateria, com a lógica separada dos
+		motores &
+		Malha de velocidade & mai. \\ \midrule
+		Navegação com o Nav2 &
+		Navegação autônoma até um ponto do mapa, com desvio de
+		obstáculos &
+		Mapeamento com SLAM & jun. \\ \midrule
+		Ensaios de validação &
+		Ensaios finais com as métricas da Tabela~\ref{tab:metricas} e
+		análise dos dados registrados &
+		Navegação com o Nav2 & fim de jun. a fim de jul. \\ \midrule
+		Documentação e defesa &
+		Escrita do TCC~2, documentação do código e dos ensaios, guia de
+		transferência para os robôs Pioneer, revisão pelos orientadores e
+		preparação da defesa &
+		Ao longo de toda a fase & jan. a jul. \\
+	\end{tabular}
+	\legend{Fonte: Elaborada pelo autor.}
+\end{table}
