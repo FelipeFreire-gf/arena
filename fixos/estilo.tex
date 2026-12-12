@@ -15,13 +15,15 @@
 \renewcommand{\ABNTEXchapterfont}{\sffamily\bfseries\color{verdeunb}}
 \renewcommand{\ABNTEXchapterfontsize}{\huge}
 \renewcommand{\ABNTEXpartfont}{\ABNTEXchapterfont}
-\renewcommand{\ABNTEXsectionfont}{\sffamily\bfseries\color{verdeunb}}
+% \nobreak depois da cor: o \color deixava a quebra de pagina cair entre
+% o destino do link (sumario) e o titulo, e o link ia para a pagina anterior.
+\renewcommand{\ABNTEXsectionfont}{\sffamily\bfseries\color{verdeunb}\nobreak}
 \renewcommand{\ABNTEXsectionfontsize}{\large}
-\renewcommand{\ABNTEXsubsectionfont}{\rmfamily\mdseries\color{black}}
+\renewcommand{\ABNTEXsubsectionfont}{\rmfamily\mdseries\color{black}\nobreak}
 \renewcommand{\ABNTEXsubsectionfontsize}{\large}
-\renewcommand{\ABNTEXsubsubsectionfont}{\rmfamily\itshape\color{black}}
+\renewcommand{\ABNTEXsubsubsectionfont}{\rmfamily\itshape\color{black}\nobreak}
 \renewcommand{\ABNTEXsubsubsectionfontsize}{\normalsize}
-\renewcommand{\ABNTEXsubsubsubsectionfont}{\rmfamily\color{black}}
+\renewcommand{\ABNTEXsubsubsubsectionfont}{\rmfamily\color{black}\nobreak}
 \renewcommand{\ABNTEXsubsubsubsectionfontsize}{\normalsize}
 
 % Espaco entre o titulo do capitulo e o texto
@@ -100,3 +102,11 @@
 
 % --- Resumo e abstract: mesmo espaco entre titulo e texto dos capitulos ---
 \addtolength{\abstitleskip}{22.5pt}
+
+% --- Links das listas e do sumario ---
+% Figura deitada (sidewaysfigure): a posicao do destino era calculada no
+% sistema girado e caia fora da pagina, e o link levava a paginas
+% anteriores. Nessas figuras o destino passa a ser a pagina inteira.
+\makeatletter
+\newcommand{\destinopaginainteira}{\def\@pdfview{Fit}}
+\makeatother
