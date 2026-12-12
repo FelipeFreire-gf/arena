@@ -25,7 +25,7 @@ O ARENA passou a ser a **plataforma intermediária da modernização dos robôs 
 | Item | Modelo / detalhe |
 |---|---|
 | Computador | Raspberry Pi 3 (1 GB), Raspberry Pi OS **Trixie 64-bit** (aarch64), Python 3.13, usuário `dasneves` |
-| Chassi | 270,4 mm (comprimento) × 207 mm (largura) × 181,2 mm (altura com tampa), conforme o desenho arena-TCC-001 |
+| Chassi | 270,4 mm (comprimento) × 207 mm (largura) × 181,2 mm (altura com a bolha, a cobertura superior), conforme o desenho arena-TCC-001 |
 | Motores | 4× JGB37-520 12 V, 333 rpm, com encoder Hall em quadratura (11 PPR no eixo do motor) |
 | Rodas | 65 mm de diâmetro, por fora da caixa do chassi |
 | Drivers | 2× Cytron **MD10C** R3 (PWM + DIR), um por lado, dois motores em paralelo em cada |
