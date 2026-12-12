@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.8)  8 DEC 2026 17:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.8)  12 DEC 2026 19:28
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1287,6 +1287,14 @@ z/libraries\tikzlibrarypositioning.code.tex
 File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )
 (C:\Users\felip\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\felip\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\felip\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
 z/libraries\tikzlibrarycalc.code.tex
 File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )) (fixos/comandos.tex)
@@ -1529,151 +1537,151 @@ File: ts1stix2.fd 2018/04/02 v2.0.0-latex stix2 TS1 font definitions
 -ts1.enc}] [21] [22{C:/Users/felip/AppData/Local/Programs/MiKTeX/fonts/enc/dvip
 s/stix2-type1/stix2-mathcal.enc}{C:/Users/felip/AppData/Local/Programs/MiKTeX/f
 onts/enc/dvips/stix2-type1/stix2-mathex.enc}]
-<figuras/jetson-orin-nano.jpg, id=464, 2007.5pt x 1164.35pt>
+<figuras/jetson-orin-nano.jpg, id=480, 2007.5pt x 1164.35pt>
 File: figuras/jetson-orin-nano.jpg Graphic file (type jpg)
 <use figuras/jetson-orin-nano.jpg>
-Package pdftex.def Info: figuras/jetson-orin-nano.jpg  used on input line 197.
+Package pdftex.def Info: figuras/jetson-orin-nano.jpg  used on input line 196.
 (pdftex.def)             Requested size: 256.05241pt x 148.51039pt.
  [23
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.1}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.222 
+l.221 
        <./figuras/jetson-orin-nano.jpg>]
-<figuras/esp32.png, id=482, 837.3684pt x 361.8318pt>
+<figuras/esp32.png, id=498, 837.3684pt x 361.8318pt>
 File: figuras/esp32.png Graphic file (type png)
 <use figuras/esp32.png>
-Package pdftex.def Info: figuras/esp32.png  used on input line 244.
+Package pdftex.def Info: figuras/esp32.png  used on input line 243.
 (pdftex.def)             Requested size: 395.0709pt x 170.71245pt.
  [24
 pdfTeX warning (ext4): destination with the same identifier (name{table.2.1}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.255 	\item \textbf
+l.254 	\item \textbf
                     {MCPWM} (\textit{Motor Control PWM}): módulo de PWM pr�...
 
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.2}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.255 	\item \textbf
+l.254 	\item \textbf
                     {MCPWM} (\textit{Motor Control PWM}): módulo de PWM pr�...
  <./figuras/esp32.png>] [25
 pdfTeX warning (ext4): destination with the same identifier (name{table.2.2}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.287 \needspace{13cm}
+l.286 \needspace{13cm}
                       ]
-<figuras/motor-jgb37-520.png, id=505, 399.4925pt x 305.14pt>
+<figuras/motor-jgb37-520.png, id=521, 399.4925pt x 305.14pt>
 File: figuras/motor-jgb37-520.png Graphic file (type png)
 <use figuras/motor-jgb37-520.png>
-Package pdftex.def Info: figuras/motor-jgb37-520.png  used on input line 304.
+Package pdftex.def Info: figuras/motor-jgb37-520.png  used on input line 303.
 (pdftex.def)             Requested size: 223.5131pt x 170.72357pt.
  [26
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.3}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.324 \needspace{13cm}
+l.323 \needspace{13cm}
                       
 pdfTeX warning (ext4): destination with the same identifier (name{table.2.3}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.324 \needspace{13cm}
+l.323 \needspace{13cm}
                        <./figuras/motor-jgb37-520.png>]
-<figuras/md10c.png, id=523, 863.225pt x 863.225pt>
+<figuras/md10c.png, id=539, 863.225pt x 863.225pt>
 File: figuras/md10c.png Graphic file (type png)
 <use figuras/md10c.png>
-Package pdftex.def Info: figuras/md10c.png  used on input line 340.
+Package pdftex.def Info: figuras/md10c.png  used on input line 339.
 (pdftex.def)             Requested size: 170.70569pt x 170.70569pt.
  [27
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.4}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.363 \needspace{13cm}
+l.362 \needspace{13cm}
                       
 pdfTeX warning (ext4): destination with the same identifier (name{table.2.4}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.363 \needspace{13cm}
+l.362 \needspace{13cm}
                        <./figuras/md10c.png (PNG copy)>]
-<figuras/ina240.jpg, id=542, 1505.625pt x 1505.625pt>
+<figuras/ina240.jpg, id=558, 1505.625pt x 1505.625pt>
 File: figuras/ina240.jpg Graphic file (type jpg)
 <use figuras/ina240.jpg>
-Package pdftex.def Info: figuras/ina240.jpg  used on input line 378.
+Package pdftex.def Info: figuras/ina240.jpg  used on input line 377.
 (pdftex.def)             Requested size: 170.6965pt x 170.6965pt.
  [28
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.5}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.395 \needspace{13cm}
+l.394 \needspace{13cm}
                       
 pdfTeX warning (ext4): destination with the same identifier (name{table.2.5}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.395 \needspace{13cm}
+l.394 \needspace{13cm}
                        <./figuras/ina240.jpg>]
-<figuras/bno055.jpg, id=556, 1204.5pt x 904.37875pt>
+<figuras/bno055.jpg, id=572, 1204.5pt x 904.37875pt>
 File: figuras/bno055.jpg Graphic file (type jpg)
 <use figuras/bno055.jpg>
-Package pdftex.def Info: figuras/bno055.jpg  used on input line 410.
+Package pdftex.def Info: figuras/bno055.jpg  used on input line 409.
 (pdftex.def)             Requested size: 170.70569pt x 128.17152pt.
  [29
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.6}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.437 \needspace{13cm}
+l.436 \needspace{13cm}
                       
 pdfTeX warning (ext4): destination with the same identifier (name{table.2.6}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.437 \needspace{13cm}
+l.436 \needspace{13cm}
                        <./figuras/bno055.jpg>]
-<figuras/rplidar-c1.png, id=575, 641.39626pt x 641.39626pt>
+<figuras/rplidar-c1.png, id=591, 641.39626pt x 641.39626pt>
 File: figuras/rplidar-c1.png Graphic file (type png)
 <use figuras/rplidar-c1.png>
-Package pdftex.def Info: figuras/rplidar-c1.png  used on input line 452.
+Package pdftex.def Info: figuras/rplidar-c1.png  used on input line 451.
 (pdftex.def)             Requested size: 170.713pt x 170.713pt.
  [30
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.7}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.470 \needspace{13cm}
+l.469 \needspace{13cm}
                       
 pdfTeX warning (ext4): destination with the same identifier (name{table.2.7}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.470 \needspace{13cm}
+l.469 \needspace{13cm}
                        <./figuras/rplidar-c1.png>]
-<figuras/astra-pro.jpg, id=592, 803.0pt x 803.0pt>
+<figuras/astra-pro.jpg, id=608, 803.0pt x 803.0pt>
 File: figuras/astra-pro.jpg Graphic file (type jpg)
 <use figuras/astra-pro.jpg>
-Package pdftex.def Info: figuras/astra-pro.jpg  used on input line 485.
+Package pdftex.def Info: figuras/astra-pro.jpg  used on input line 484.
 (pdftex.def)             Requested size: 170.71794pt x 170.71794pt.
  [31
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2.8}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.515 
+l.514 
       
 pdfTeX warning (ext4): destination with the same identifier (name{table.2.8}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.515 
+l.514 
        <./figuras/astra-pro.jpg>]) (editaveis/metodologia.tex [32]
 Cap\'{\i }tulo 3.
 [33
@@ -1683,13 +1691,13 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.3.1}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.126 
+l.127 
       
 pdfTeX warning (ext4): destination with the same identifier (name{table.3.2}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.126 
+l.127 
       ] [35
 pdfTeX warning (ext4): destination with the same identifier (name{table.3.3}) h
 as been already used, duplicate ignored
@@ -1734,7 +1742,7 @@ Cap\'{\i }tulo 4.
 (figuras/arquitetura-geral.tex
 LaTeX Font Info:    Font shape `T1/qhv/m/n' will be
 (Font)              scaled to size 8.27998pt on input line 92.
-<figuras/arq-esp32.png, id=668, 813.0375pt x 416.55624pt>
+<figuras/arq-esp32.png, id=685, 813.0375pt x 416.55624pt>
 File: figuras/arq-esp32.png Graphic file (type png)
 <use figuras/arq-esp32.png>
 Package pdftex.def Info: figuras/arq-esp32.png  used on input line 92.
@@ -1751,7 +1759,7 @@ Package pdftex.def Info: figuras/ina240.jpg  used on input line 92.
 (pdftex.def)             Requested size: 36.98807pt x 36.98866pt.
 LaTeX Font Info:    Font shape `T1/qhv/b/it' will be
 (Font)              scaled to size 9.19998pt on input line 92.
-<figuras/arq-motor.png, id=669, 143.53625pt x 135.50626pt>
+<figuras/arq-motor.png, id=686, 143.53625pt x 135.50626pt>
 File: figuras/arq-motor.png Graphic file (type png)
 <use figuras/arq-motor.png>
 Package pdftex.def Info: figuras/arq-motor.png  used on input line 92.
@@ -1836,334 +1844,389 @@ Cap\'{\i }tulo 5.
 
 pdfTeX warning: pdflatex (file ./figuras/desenho-conjunto.pdf): PDF inclusion: 
 found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/desenho-conjunto.pdf, id=731, 597.23125pt x 845.1575pt>
+<figuras/desenho-conjunto.pdf, id=751, 597.23125pt x 845.1575pt>
 File: figuras/desenho-conjunto.pdf Graphic file (type pdf)
 <use figuras/desenho-conjunto.pdf>
-Package pdftex.def Info: figuras/desenho-conjunto.pdf  used on input line 25.
-(pdftex.def)             Requested size: 432.29353pt x 611.74985pt.
+Package pdftex.def Info: figuras/desenho-conjunto.pdf  used on input line 31.
+(pdftex.def)             Requested size: 215.08577pt x 312.9803pt.
 [48
 
-] [49
+
 pdfTeX warning (ext4): destination with the same identifier (name{figure.5.1}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.70 
-      <./figuras/desenho-conjunto.pdf>]
-
-pdfTeX warning: pdflatex (file ./figuras/desenho-vistas.pdf): PDF inclusion: fo
-und PDF version <1.7>, but at most version <1.5> allowed
-<figuras/desenho-vistas.pdf, id=755, 845.1575pt x 1195.46625pt>
-File: figuras/desenho-vistas.pdf Graphic file (type pdf)
-<use figuras/desenho-vistas.pdf>
-Package pdftex.def Info: figuras/desenho-vistas.pdf  used on input line 80.
-(pdftex.def)             Requested size: 432.48187pt x 611.741pt.
-
-
-pdfTeX warning: pdflatex (file ./figuras/desenho-vistas-internas.pdf): PDF incl
-usion: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/desenho-vistas-internas.pdf, id=757, 845.1575pt x 1195.46625pt>
-File: figuras/desenho-vistas-internas.pdf Graphic file (type pdf)
-<use figuras/desenho-vistas-internas.pdf>
-Package pdftex.def Info: figuras/desenho-vistas-internas.pdf  used on input lin
-e 90.
-(pdftex.def)             Requested size: 432.48187pt x 611.741pt.
-[50
+l.82 \end{table}
+                 <./figuras/desenho-conjunto.pdf>] [49
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.1}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.100 
-      ] [51
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5.2}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.100 
-       <./figuras/desenho-vistas.pdf>] [52
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5.3}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.100 
-       <./figuras/desenho-vistas-internas.pdf>]
-<figuras/esquematico-robo4wd.pdf, id=794, page=1, 845.0531pt x 597.52838pt>
-File: figuras/esquematico-robo4wd.pdf Graphic file (type pdf)
-<use figuras/esquematico-robo4wd.pdf, page 1>
-Package pdftex.def Info: figuras/esquematico-robo4wd.pdf , page1 used on input 
-line 128.
-(pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
- [53
+      ] [50
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.2}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.186 \end{table}
-                 ] [54
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5.4}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.186 \end{table}
-                  <./figuras/esquematico-robo4wd.pdf>]
-<figuras/esquematico-robo4wd.pdf, id=1648, page=2, 845.0531pt x 597.52838pt>
-File: figuras/esquematico-robo4wd.pdf Graphic file (type pdf)
-<use figuras/esquematico-robo4wd.pdf, page 2>
-Package pdftex.def Info: figuras/esquematico-robo4wd.pdf , page2 used on input 
-line 188.
-(pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
- [55
+l.166 
+      ] [51
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.3}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.227 
-      
+l.228 
+      ] [52
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.4}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.227 
-      ] [56
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5.5}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.227 
-       <./figuras/esquematico-robo4wd.pdf>]
-<figuras/esquematico-robo4wd.pdf, id=2502, page=3, 845.0531pt x 597.52838pt>
-File: figuras/esquematico-robo4wd.pdf Graphic file (type pdf)
-<use figuras/esquematico-robo4wd.pdf, page 3>
-Package pdftex.def Info: figuras/esquematico-robo4wd.pdf , page3 used on input 
-line 228.
-(pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
-<figuras/esquematico-robo4wd.pdf, id=2504, page=4, 845.0531pt x 597.52838pt>
-File: figuras/esquematico-robo4wd.pdf Graphic file (type pdf)
-<use figuras/esquematico-robo4wd.pdf, page 4>
-Package pdftex.def Info: figuras/esquematico-robo4wd.pdf , page4 used on input 
-line 234.
-(pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
-<figuras/esquematico-robo4wd.pdf, id=2508, page=5, 845.0531pt x 597.52838pt>
-File: figuras/esquematico-robo4wd.pdf Graphic file (type pdf)
-<use figuras/esquematico-robo4wd.pdf, page 5>
-Package pdftex.def Info: figuras/esquematico-robo4wd.pdf , page5 used on input 
-line 262.
-(pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
-<figuras/esquematico-robo4wd.pdf, id=2509, page=6, 845.0531pt x 597.52838pt>
-File: figuras/esquematico-robo4wd.pdf Graphic file (type pdf)
-<use figuras/esquematico-robo4wd.pdf, page 6>
-Package pdftex.def Info: figuras/esquematico-robo4wd.pdf , page6 used on input 
-line 264.
-(pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
-<figuras/placa-esquematico.pdf, id=2515, page=1, 845.0531pt x 597.52838pt>
-File: figuras/placa-esquematico.pdf Graphic file (type pdf)
-<use figuras/placa-esquematico.pdf, page 1>
-Package pdftex.def Info: figuras/placa-esquematico.pdf , page1 used on input li
-ne 290.
-(pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
-<figuras/placa-esquematico.pdf, id=2516, page=2, 845.0531pt x 597.52838pt>
-File: figuras/placa-esquematico.pdf Graphic file (type pdf)
-<use figuras/placa-esquematico.pdf, page 2>
-Package pdftex.def Info: figuras/placa-esquematico.pdf , page2 used on input li
-ne 292.
-(pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
-<figuras/placa-esquematico.pdf, id=2517, page=3, 845.0531pt x 597.52838pt>
-File: figuras/placa-esquematico.pdf Graphic file (type pdf)
-<use figuras/placa-esquematico.pdf, page 3>
-Package pdftex.def Info: figuras/placa-esquematico.pdf , page3 used on input li
-ne 294.
-(pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
- [57] [58
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5.6}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.334 \end{table}
-                  <./figuras/esquematico-robo4wd.pdf>] [59
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5.7}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.334 \end{table}
-                  <./figuras/esquematico-robo4wd.pdf>] [60
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5.8}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.334 \end{table}
-                  <./figuras/esquematico-robo4wd.pdf>] [61
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5.9}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.334 \end{table}
-                  <./figuras/esquematico-robo4wd.pdf>] [62
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5.10})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.334 \end{table}
-                  <./figuras/placa-esquematico.pdf>] [63
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5.11})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.334 \end{table}
-                  <./figuras/placa-esquematico.pdf>] [64
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5.12})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.334 \end{table}
-                  <./figuras/placa-esquematico.pdf>] [65
+l.278 
+      ] [53
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.5}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.376 
+l.337 
       ]
 
 pdfTeX warning: pdflatex (file ./figuras/placa-fisica.pdf): PDF inclusion: foun
 d PDF version <1.7>, but at most version <1.5> allowed
-<figuras/placa-fisica.pdf, id=4132, 845.07724pt x 597.55246pt>
+<figuras/placa-fisica.pdf, id=818, 845.07724pt x 597.55246pt>
 File: figuras/placa-fisica.pdf Graphic file (type pdf)
 <use figuras/placa-fisica.pdf>
-Package pdftex.def Info: figuras/placa-fisica.pdf  used on input line 397.
+Package pdftex.def Info: figuras/placa-fisica.pdf  used on input line 390.
 (pdftex.def)             Requested size: 455.0pt x 363.99934pt.
-[66
+[54
 pdfTeX warning (ext4): destination with the same identifier (name{table.5.6}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.400 
-      ] [67
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5.13})
- has been already used, duplicate ignored
+l.393 
+      ] [55
+pdfTeX warning (ext4): destination with the same identifier (name{figure.5.2}) 
+has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.425 \section
+l.418 \section
               {Montagem e validação em bancada} <./figuras/placa-fisica.pdf>]
-<figuras/foto-bateria-reles.jpeg, id=4146, 1204.5pt x 1606.0pt>
+<figuras/foto-bateria-reles.jpeg, id=832, 1204.5pt x 1606.0pt>
 File: figuras/foto-bateria-reles.jpeg Graphic file (type jpg)
 <use figuras/foto-bateria-reles.jpeg>
-Package pdftex.def Info: figuras/foto-bateria-reles.jpeg  used on input line 44
-0.
+Package pdftex.def Info: figuras/foto-bateria-reles.jpeg  used on input line 43
+3.
 (pdftex.def)             Requested size: 234.73871pt x 312.9803pt.
-<figuras/foto-pesagem.jpeg, id=4149, 1606.0pt x 1204.5pt>
+<figuras/foto-pesagem.jpeg, id=835, 1606.0pt x 1204.5pt>
 File: figuras/foto-pesagem.jpeg Graphic file (type jpg)
 <use figuras/foto-pesagem.jpeg>
-Package pdftex.def Info: figuras/foto-pesagem.jpeg  used on input line 458.
+Package pdftex.def Info: figuras/foto-pesagem.jpeg  used on input line 451.
 (pdftex.def)             Requested size: 386.75278pt x 290.06pt.
-[68
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5.14})
- has been already used, duplicate ignored
+[56
+pdfTeX warning (ext4): destination with the same identifier (name{figure.5.3}) 
+has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.461 
+l.454 
        <./figuras/foto-bateria-reles.jpeg>]
-<figuras/foto-montagem-bancada.jpeg, id=4155, 903.375pt x 1606.0pt>
+<figuras/foto-montagem-bancada.jpeg, id=841, 903.375pt x 1606.0pt>
 File: figuras/foto-montagem-bancada.jpeg Graphic file (type jpg)
 <use figuras/foto-montagem-bancada.jpeg>
 Package pdftex.def Info: figuras/foto-montagem-bancada.jpeg  used on input line
- 472.
+ 465.
 (pdftex.def)             Requested size: 192.0577pt x 341.43306pt.
- [69
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5.15})
- has been already used, duplicate ignored
+ [57
+pdfTeX warning (ext4): destination with the same identifier (name{figure.5.4}) 
+has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.475 
-       <./figuras/foto-pesagem.jpeg>] [70
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5.16})
- has been already used, duplicate ignored
+l.468 
+       <./figuras/foto-pesagem.jpeg>] [58
+pdfTeX warning (ext4): destination with the same identifier (name{figure.5.5}) 
+has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.515 
-       <./figuras/foto-montagem-bancada.jpeg>]) (main.bbl (main.brf)
+l.508 
+       <./figuras/foto-montagem-bancada.jpeg>] (figuras/cronograma-tcc2.tex
+LaTeX Font Info:    Font shape `T1/qhv/m/n' will be
+(Font)              scaled to size 22.88956pt on input line 92.
+LaTeX Font Info:    Font shape `T1/qhv/b/it' will be
+(Font)              scaled to size 11.03998pt on input line 92.
+LaTeX Font Info:    Font shape `T1/qhv/b/it' will be
+(Font)              scaled to size 8.27998pt on input line 92.
+)
+[59
+pdfTeX warning (ext4): destination with the same identifier (name{table.5.7}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.557 
+      ] [60
+pdfTeX warning (ext4): destination with the same identifier (name{figure.5.6}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.557 
+      ]) [61
+pdfTeX warning (ext4): destination with the same identifier (name{table.5.8}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.34 
+     ] (main.bbl (main.brf)
 \tf@brf=\write6
 \openout6 = `main.brf'.
 
- [71
-pdfTeX warning (ext4): destination with the same identifier (name{table.5.7}) h
+ [62
+pdfTeX warning (ext4): destination with the same identifier (name{table.5.9}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.3 ...th{\labelsep}{0pt}\begin{thebibliography}{}
                                                   ]
 bibitemlist
-[72
+[63
 
-]) (editaveis/apendices.tex [73]
+]) (editaveis/apendices.tex [64]
 AP\^ENDICE A.
-[74
+File: figuras/desenho-conjunto.pdf Graphic file (type pdf)
+<use figuras/desenho-conjunto.pdf>
+Package pdftex.def Info: figuras/desenho-conjunto.pdf  used on input line 13.
+(pdftex.def)             Requested size: 432.29353pt x 611.74985pt.
 
 
-pdfTeX warning (ext4): destination with the same identifier (name{table.A.1}) h
-as been already used, duplicate ignored
+pdfTeX warning: pdflatex (file ./figuras/desenho-vistas.pdf): PDF inclusion: fo
+und PDF version <1.7>, but at most version <1.5> allowed
+<figuras/desenho-vistas.pdf, id=938, 845.1575pt x 1195.46625pt>
+File: figuras/desenho-vistas.pdf Graphic file (type pdf)
+<use figuras/desenho-vistas.pdf>
+Package pdftex.def Info: figuras/desenho-vistas.pdf  used on input line 15.
+(pdftex.def)             Requested size: 432.48187pt x 611.741pt.
+
+
+pdfTeX warning: pdflatex (file ./figuras/desenho-vistas-internas.pdf): PDF incl
+usion: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/desenho-vistas-internas.pdf, id=939, 845.1575pt x 1195.46625pt>
+File: figuras/desenho-vistas-internas.pdf Graphic file (type pdf)
+<use figuras/desenho-vistas-internas.pdf>
+Package pdftex.def Info: figuras/desenho-vistas-internas.pdf  used on input lin
+e 17.
+(pdftex.def)             Requested size: 432.48187pt x 611.741pt.
+[65
+
+] [66
+pdfTeX warning (ext4): destination with the same identifier (name{figure.A.1}) 
+has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.47 \chapter
-             {Procedimento de operação do robô}]
+l.19 \chapter
+             {Esquemático elétrico do robô}] [67
+pdfTeX warning (ext4): destination with the same identifier (name{figure.A.2}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.19 \chapter
+             {Esquemático elétrico do robô} <./figuras/desenho-vistas.pdf>]
+[68
+pdfTeX warning (ext4): destination with the same identifier (name{figure.A.3}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.19 \chapter
+             {Esquemático elétrico do robô} <./figuras/desenho-vistas-intern
+as.pdf>]
 AP\^ENDICE B.
-[75
+<figuras/esquematico-robo4wd.pdf, id=983, page=1, 845.0531pt x 597.52838pt>
+File: figuras/esquematico-robo4wd.pdf Graphic file (type pdf)
+<use figuras/esquematico-robo4wd.pdf, page 1>
+Package pdftex.def Info: figuras/esquematico-robo4wd.pdf , page1 used on input 
+line 27.
+(pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
+<figuras/esquematico-robo4wd.pdf, id=984, page=2, 845.0531pt x 597.52838pt>
+File: figuras/esquematico-robo4wd.pdf Graphic file (type pdf)
+<use figuras/esquematico-robo4wd.pdf, page 2>
+Package pdftex.def Info: figuras/esquematico-robo4wd.pdf , page2 used on input 
+line 29.
+(pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
+<figuras/esquematico-robo4wd.pdf, id=985, page=3, 845.0531pt x 597.52838pt>
+File: figuras/esquematico-robo4wd.pdf Graphic file (type pdf)
+<use figuras/esquematico-robo4wd.pdf, page 3>
+Package pdftex.def Info: figuras/esquematico-robo4wd.pdf , page3 used on input 
+line 31.
+(pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
+<figuras/esquematico-robo4wd.pdf, id=986, page=4, 845.0531pt x 597.52838pt>
+File: figuras/esquematico-robo4wd.pdf Graphic file (type pdf)
+<use figuras/esquematico-robo4wd.pdf, page 4>
+Package pdftex.def Info: figuras/esquematico-robo4wd.pdf , page4 used on input 
+line 33.
+(pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
+<figuras/esquematico-robo4wd.pdf, id=987, page=5, 845.0531pt x 597.52838pt>
+File: figuras/esquematico-robo4wd.pdf Graphic file (type pdf)
+<use figuras/esquematico-robo4wd.pdf, page 5>
+Package pdftex.def Info: figuras/esquematico-robo4wd.pdf , page5 used on input 
+line 35.
+(pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
+<figuras/esquematico-robo4wd.pdf, id=988, page=6, 845.0531pt x 597.52838pt>
+File: figuras/esquematico-robo4wd.pdf Graphic file (type pdf)
+<use figuras/esquematico-robo4wd.pdf, page 6>
+Package pdftex.def Info: figuras/esquematico-robo4wd.pdf , page6 used on input 
+line 37.
+(pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
+[69
 
-
-pdfTeX warning (ext4): destination with the same identifier (name{table.B.1}) h
-as been already used, duplicate ignored
+] [70
+pdfTeX warning (ext4): destination with the same identifier (name{figure.B.1}) 
+has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.107 
-      ] [76
-pdfTeX warning (ext4): destination with the same identifier (name{table.B.2}) h
-as been already used, duplicate ignored
+l.39 \chapter
+             {Esquemático da placa unificadora} <./figuras/esquematico-robo4wd
+.pdf>] [71
+pdfTeX warning (ext4): destination with the same identifier (name{figure.B.2}) 
+has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.108 \chapter
-              {Ligação dos motores e encoders}]
+l.39 \chapter
+             {Esquemático da placa unificadora} <./figuras/esquematico-robo4wd
+.pdf>] [72
+pdfTeX warning (ext4): destination with the same identifier (name{figure.B.3}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.39 \chapter
+             {Esquemático da placa unificadora} <./figuras/esquematico-robo4wd
+.pdf>] [73
+pdfTeX warning (ext4): destination with the same identifier (name{figure.B.4}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.39 \chapter
+             {Esquemático da placa unificadora} <./figuras/esquematico-robo4wd
+.pdf>] [74
+pdfTeX warning (ext4): destination with the same identifier (name{figure.B.5}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.39 \chapter
+             {Esquemático da placa unificadora} <./figuras/esquematico-robo4wd
+.pdf>] [75
+pdfTeX warning (ext4): destination with the same identifier (name{figure.B.6}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.39 \chapter
+             {Esquemático da placa unificadora} <./figuras/esquematico-robo4wd
+.pdf>]
 AP\^ENDICE C.
-) (editaveis/anexos.tex [77
+<figuras/placa-esquematico.pdf, id=1865, page=1, 845.0531pt x 597.52838pt>
+File: figuras/placa-esquematico.pdf Graphic file (type pdf)
+<use figuras/placa-esquematico.pdf, page 1>
+Package pdftex.def Info: figuras/placa-esquematico.pdf , page1 used on input li
+ne 48.
+(pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
+<figuras/placa-esquematico.pdf, id=1866, page=2, 845.0531pt x 597.52838pt>
+File: figuras/placa-esquematico.pdf Graphic file (type pdf)
+<use figuras/placa-esquematico.pdf, page 2>
+Package pdftex.def Info: figuras/placa-esquematico.pdf , page2 used on input li
+ne 50.
+(pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
+<figuras/placa-esquematico.pdf, id=1867, page=3, 845.0531pt x 597.52838pt>
+File: figuras/placa-esquematico.pdf Graphic file (type pdf)
+<use figuras/placa-esquematico.pdf, page 3>
+Package pdftex.def Info: figuras/placa-esquematico.pdf , page3 used on input li
+ne 52.
+(pdftex.def)             Requested size: 587.51006pt x 415.42233pt.
+[76
+
+] [77
+pdfTeX warning (ext4): destination with the same identifier (name{figure.C.1}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.54 \chapter
+             {Repositório do projeto} <./figuras/placa-esquematico.pdf>]
+[78
+pdfTeX warning (ext4): destination with the same identifier (name{figure.C.2}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.54 \chapter
+             {Repositório do projeto} <./figuras/placa-esquematico.pdf>]
+[79
+pdfTeX warning (ext4): destination with the same identifier (name{figure.C.3}) 
+has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.54 \chapter
+             {Repositório do projeto} <./figuras/placa-esquematico.pdf>]
+AP\^ENDICE D.
+[80
 
 
-pdfTeX warning (ext4): destination with the same identifier (name{table.C.1}) h
+pdfTeX warning (ext4): destination with the same identifier (name{table.D.1}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.98 \chapter
+             {Procedimento de operação do robô}]
+AP\^ENDICE E.
+[81
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{table.E.1}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.158 
+      ] [82
+pdfTeX warning (ext4): destination with the same identifier (name{table.E.2}) h
+as been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.159 \chapter
+              {Ligação dos motores e encoders}]
+AP\^ENDICE F.
+) (editaveis/anexos.tex [83
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{table.F.1}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.3 ...isao{\anexosname}{Folha de dados do INA240}
                                                   ]
 ANEXO A.
-<figuras/anexo-ina240.pdf, id=4263, page=1, 614.295pt x 794.97pt>
+<figuras/anexo-ina240.pdf, id=2647, page=1, 614.295pt x 794.97pt>
 File: figuras/anexo-ina240.pdf Graphic file (type pdf)
 <use figuras/anexo-ina240.pdf, page 1>
 Package pdftex.def Info: figuras/anexo-ina240.pdf , page1 used on input line 13
 .
 (pdftex.def)             Requested size: 455.00235pt x 588.82658pt.
-<figuras/anexo-ina240.pdf, id=4268, page=3, 614.295pt x 794.97pt>
+<figuras/anexo-ina240.pdf, id=2652, page=3, 614.295pt x 794.97pt>
 File: figuras/anexo-ina240.pdf Graphic file (type pdf)
 <use figuras/anexo-ina240.pdf, page 3>
 Package pdftex.def Info: figuras/anexo-ina240.pdf , page3 used on input line 15
 .
 (pdftex.def)             Requested size: 455.00235pt x 588.82658pt.
-<figuras/anexo-ina240.pdf, id=4273, page=5, 614.295pt x 794.97pt>
+<figuras/anexo-ina240.pdf, id=2657, page=5, 614.295pt x 794.97pt>
 File: figuras/anexo-ina240.pdf Graphic file (type pdf)
 <use figuras/anexo-ina240.pdf, page 5>
 Package pdftex.def Info: figuras/anexo-ina240.pdf , page5 used on input line 17
 .
 (pdftex.def)             Requested size: 455.00235pt x 588.82658pt.
-) (main.ind) [78
+) (main.ind) [84
 
-] [79
+] [85
 pdfTeX warning (ext4): destination with the same identifier (name{figure.anexoc
 hapback.1.1}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.44 \end{document}
-                    <./figuras/anexo-ina240.pdf>] [80
+                    <./figuras/anexo-ina240.pdf>] [86
 pdfTeX warning (ext4): destination with the same identifier (name{figure.anexoc
 hapback.1.2}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.44 \end{document}
-                    <./figuras/anexo-ina240.pdf>] [81
+                    <./figuras/anexo-ina240.pdf>] [87
 pdfTeX warning (ext4): destination with the same identifier (name{figure.anexoc
 hapback.1.3}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -2188,16 +2251,16 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `main.brf' has not changed.
-(rerunfilecheck)             Checksum: 6CF622D8622B7F6A463D78B2B4FC377D;1932.
+(rerunfilecheck)             Checksum: 8E01421BF3923CF5899B04164CC79913;1932.
  ) 
 Here is how much of TeX's memory you used:
- 32939 strings out of 467871
- 594625 string characters out of 5418376
- 988796 words of memory out of 5000000
- 60849 multiletter control sequences out of 15000+600000
- 778427 words of font info for 120 fonts, out of 8000000 for 9000
+ 33757 strings out of 467871
+ 612984 string characters out of 5418376
+ 1016390 words of memory out of 5000000
+ 61640 multiletter control sequences out of 15000+600000
+ 787574 words of font info for 123 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 104i,14n,110p,629b,866s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 104i,14n,110p,629b,909s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/felip/AppData/Local/Programs/MiKTeX/fonts/type1/public/inconsolata/
 Inconsolata-zi4b.pfb><C:/Users/felip/AppData/Local/Programs/MiKTeX/fonts/type1/
 public/inconsolata/Inconsolata-zi4r.pfb><C:/Users/felip/AppData/Local/Programs/
@@ -2211,9 +2274,9 @@ al/Programs/MiKTeX/fonts/type1/public/tex-gyre/qhvb.pfb><C:/Users/felip/AppData
 /Local/Programs/MiKTeX/fonts/type1/public/tex-gyre/qhvbi.pfb><C:/Users/felip/Ap
 pData/Local/Programs/MiKTeX/fonts/type1/public/tex-gyre/qhvr.pfb><C:/Users/feli
 p/AppData/Local/Programs/MiKTeX/fonts/type1/public/tex-gyre/qhvri.pfb>
-Output written on main.pdf (82 pages, 6850785 bytes).
+Output written on main.pdf (88 pages, 6626697 bytes).
 PDF statistics:
- 4770 PDF objects out of 5155 (max. 8388607)
- 291 named destinations out of 1000 (max. 500000)
- 848 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 3168 PDF objects out of 3580 (max. 8388607)
+ 305 named destinations out of 1000 (max. 500000)
+ 886 words of extra memory for PDF output out of 10000 (max. 10000000)
 

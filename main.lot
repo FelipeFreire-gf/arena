@@ -20,14 +20,16 @@
 \contentsline {table}{\numberline {4.3}{\ignorespaces Componentes de hardware do robô}}{43}{table.4.3}%
 \contentsline {table}{\numberline {4.4}{\ignorespaces Interfaces entre os componentes}}{45}{table.4.4}%
 \contentsline {table}{\numberline {4.5}{\ignorespaces Principais tópicos do sistema}}{47}{table.4.5}%
-\contentsline {table}{\numberline {5.1}{\ignorespaces Peças do desenho de conjunto, agrupadas por função}}{50}{table.5.1}%
-\contentsline {table}{\numberline {5.2}{\ignorespaces Folhas do esquemático elétrico}}{53}{table.5.2}%
-\contentsline {table}{\numberline {5.3}{\ignorespaces Chaves e proteções do circuito de alimentação}}{55}{table.5.3}%
-\contentsline {table}{\numberline {5.4}{\ignorespaces Mapa de pinos do ESP32}}{55}{table.5.4}%
-\contentsline {table}{\numberline {5.5}{\ignorespaces Componentes da placa unificadora}}{65}{table.5.5}%
-\contentsline {table}{\numberline {5.6}{\ignorespaces Bornes da placa unificadora}}{66}{table.5.6}%
-\contentsline {table}{\numberline {5.7}{\ignorespaces Validação dos componentes em bancada}}{71}{table.5.7}%
-\contentsline {table}{\numberline {A.1}{\ignorespaces \textit {Branches} do repositório do ARENA}}{74}{table.A.1}%
-\contentsline {table}{\numberline {B.1}{\ignorespaces Ordem de ligação das chaves}}{75}{table.B.1}%
-\contentsline {table}{\numberline {B.2}{\ignorespaces Parâmetros de carga da bateria}}{76}{table.B.2}%
-\contentsline {table}{\numberline {C.1}{\ignorespaces Cores e ligações do cabo do JGB37-520}}{77}{table.C.1}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces Peças do desenho de conjunto, agrupadas por função}}{49}{table.5.1}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Folhas do esquemático elétrico}}{50}{table.5.2}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Chaves e proteções do circuito de alimentação}}{51}{table.5.3}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Mapa de pinos do ESP32}}{52}{table.5.4}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Componentes da placa unificadora}}{53}{table.5.5}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Bornes da placa unificadora}}{54}{table.5.6}%
+\contentsline {table}{\numberline {5.7}{\ignorespaces Validação dos componentes em bancada}}{59}{table.5.7}%
+\contentsline {table}{\numberline {5.8}{\ignorespaces Atividades do TCC~2: base de controle}}{61}{table.5.8}%
+\contentsline {table}{\numberline {5.9}{\ignorespaces Atividades do TCC~2: navegação, validação e defesa}}{62}{table.5.9}%
+\contentsline {table}{\numberline {D.1}{\ignorespaces \textit {Branches} do repositório do ARENA}}{80}{table.D.1}%
+\contentsline {table}{\numberline {E.1}{\ignorespaces Ordem de ligação das chaves}}{81}{table.E.1}%
+\contentsline {table}{\numberline {E.2}{\ignorespaces Parâmetros de carga da bateria}}{82}{table.E.2}%
+\contentsline {table}{\numberline {F.1}{\ignorespaces Cores e ligações do cabo do JGB37-520}}{83}{table.F.1}%

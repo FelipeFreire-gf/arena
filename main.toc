@@ -53,28 +53,32 @@
 \contentsline {section}{\numberline {4.6}Transferência para os robôs Pioneer}{47}{section.4.6}%
 \contentsline {chapter}{\chapternumberline {5}Resultados Parciais}{48}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Projeto mecânico}{48}{section.5.1}%
-\contentsline {subsection}{\numberline {5.1.1}Desenho de conjunto}{48}{subsection.5.1.1}%
-\contentsline {subsection}{\numberline {5.1.2}Vistas e dimensões}{50}{subsection.5.1.2}%
-\contentsline {section}{\numberline {5.2}Projeto elétrico}{53}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Alimentação}{53}{subsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}Microcontrolador e sensores}{55}{subsection.5.2.2}%
-\contentsline {subsection}{\numberline {5.2.3}Motores e medição de corrente}{57}{subsection.5.2.3}%
-\contentsline {section}{\numberline {5.3}Placa unificadora}{57}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Componentes}{65}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Bornes e ligações}{65}{subsection.5.3.2}%
-\contentsline {subsection}{\numberline {5.3.3}Layout}{66}{subsection.5.3.3}%
-\contentsline {subsection}{\numberline {5.3.4}Projeto da placa descrito em código}{67}{subsection.5.3.4}%
-\contentsline {section}{\numberline {5.4}Montagem e validação em bancada}{68}{section.5.4}%
+\contentsline {subsection}{\numberline {5.1.1}Peças do robô}{49}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Vistas e dimensões}{49}{subsection.5.1.2}%
+\contentsline {section}{\numberline {5.2}Projeto elétrico}{50}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Alimentação}{50}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Microcontrolador e sensores}{51}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Motores e medição de corrente}{52}{subsection.5.2.3}%
+\contentsline {section}{\numberline {5.3}Placa unificadora}{53}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Componentes}{53}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Bornes e ligações}{54}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Layout}{54}{subsection.5.3.3}%
+\contentsline {subsection}{\numberline {5.3.4}Projeto da placa descrito em código}{55}{subsection.5.3.4}%
+\contentsline {section}{\numberline {5.4}Montagem e validação em bancada}{56}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Cronograma do TCC 2}{59}{section.5.5}%
 \vspace {\cftbeforepartskip }
-\contentsline {chapter}{Refer\^encias}{72}{chapter*.20}%
+\contentsline {chapter}{Refer\^encias}{63}{chapter*.20}%
 \renewcommand *{\cftappendixname }{AP\^ENDICE \space }
-\contentsline {chapter}{Ap\^endices}{74}{section*.23}%
-\contentsline {appendix}{\chapternumberline {A}Repositório do projeto}{74}{appendix.A}%
-\contentsline {appendix}{\chapternumberline {B}Procedimento de operação do robô}{75}{appendix.B}%
-\contentsline {section}{\numberline {B.1}Ligar e desligar}{75}{section.B.1}%
-\contentsline {section}{\numberline {B.2}Carga da bateria}{75}{section.B.2}%
-\contentsline {appendix}{\chapternumberline {C}Ligação dos motores e encoders}{77}{appendix.C}%
+\contentsline {chapter}{Ap\^endices}{65}{section*.23}%
+\contentsline {appendix}{\chapternumberline {A}Desenhos técnicos do robô}{65}{appendix.A}%
+\contentsline {appendix}{\chapternumberline {B}Esquemático elétrico do robô}{69}{appendix.B}%
+\contentsline {appendix}{\chapternumberline {C}Esquemático da placa unificadora}{76}{appendix.C}%
+\contentsline {appendix}{\chapternumberline {D}Repositório do projeto}{80}{appendix.D}%
+\contentsline {appendix}{\chapternumberline {E}Procedimento de operação do robô}{81}{appendix.E}%
+\contentsline {section}{\numberline {E.1}Ligar e desligar}{81}{section.E.1}%
+\contentsline {section}{\numberline {E.2}Carga da bateria}{81}{section.E.2}%
+\contentsline {appendix}{\chapternumberline {F}Ligação dos motores e encoders}{83}{appendix.F}%
 \cftinsert {AAA}
 \renewcommand *{\cftappendixname }{ANEXO \space }
-\contentsline {chapter}{Anexos}{78}{section*.26}%
-\contentsline {appendix}{\chapternumberline {A}Folha de dados do INA240}{78}{appendix.anexochapback.1}%
+\contentsline {chapter}{Anexos}{84}{section*.26}%
+\contentsline {appendix}{\chapternumberline {A}Folha de dados do INA240}{84}{appendix.anexochapback.1}%
