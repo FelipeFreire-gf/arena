@@ -95,15 +95,15 @@ no fim de cada frame do `apresentacao.tex`.
 
 ## 6. Cinemática e odometria
 
-> O robô é skid-steer: as rodas de cada lado giram juntas e ele vira
-> escorregando. A cinemática inversa transforma o comando do robô, v e ômega,
-> na velocidade de cada lado; a direta faz o caminho contrário, para a
-> odometria. Como as rodas escorregam na curva, o ômega dos encoders é ruim, e
-> por isso entra o giroscópio da IMU.
+> O robô é skid-steer: as rodas de cada lado giram juntas, e ele vira pela
+> diferença de velocidade entre os lados, escorregando. Nos desenhos: com os
+> dois lados iguais ele anda reto; com um lado mais rápido, faz curva; com os
+> lados em sentidos opostos, gira no lugar.
 >
-> Os encoders são em quadratura; com contagem nas quatro bordas, a resolução
-> por volta da roda é 4 × PPR × redução. A velocidade máxima teórica fica em
-> torno de 1,13 m/s.
+> A odometria vem dos encoders, que contam as voltas das rodas e dão a
+> distância e a posição do robô. Como as rodas escorregam na curva, o giro
+> medido pelos encoders erra, e por isso entra o giroscópio da IMU. A
+> velocidade máxima teórica fica em torno de 1,13 m/s.
 
 ## 7. Motor CC, medição de corrente e controle PI
 

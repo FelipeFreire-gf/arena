@@ -430,46 +430,47 @@ Scale = MatchLowercase
 % =========================================================
 \section{Fundamentação teórica}
 
+% Robô visto de cima para o slide de cinemática.
+% \RoboCima{x}{seta esquerda}{seta direita}{legenda}: setas em mm (negativa = ré)
+\newcommand{\RoboCima}[4]{%
+  \begin{scope}[shift={(#1,0)}]
+    \draw[UnBAzul,line width=0.8pt,fill=UnBCinzaFundo,rounded corners=0.5mm]
+      (-4.5mm,-6mm) rectangle (4.5mm,6mm);
+    \foreach \x in {-5.6mm,5.6mm}
+      \foreach \y in {-4.2mm,4.2mm}
+        \fill[UnBPreto] ($(\x,\y)+(-1mm,-1.6mm)$) rectangle ($(\x,\y)+(1mm,1.6mm)$);
+    \draw[setaverde,line width=1.2pt] (-8.5mm,0) -- ++(0,#2);
+    \draw[setaverde,line width=1.2pt] (8.5mm,0) -- ++(0,#3);
+    \node[font=\scriptsize\bfseries,text=UnBAzul,align=center,anchor=north]
+      at (0,-8mm) {#4};
+  \end{scope}}
+
 \begin{frame}{Cinemática \textit{skid-steer} e odometria}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.5\textwidth}
-      \begin{block}{Cinemática}
-        \small
-        Inversa (comando do robô \(\to\) rodas)~\cite{siegwart2011}:
-        \[
-          v_e = v - \omega \tfrac{L}{2}, \qquad v_d = v + \omega \tfrac{L}{2}
-        \]
-        Direta (rodas \(\to\) robô):
-        \[
-          v = \tfrac{v_d + v_e}{2}, \qquad \omega = \tfrac{v_d - v_e}{L}
-        \]
-      \end{block}
-      {\footnotesize No \textit{skid-steer} as rodas escorregam na curva:
-      \(\omega\) dos encoders é imprecisa e é complementada pelo giroscópio.}
-    \end{column}
-    \begin{column}{0.46\textwidth}
-      \begin{block}{Encoders em quadratura}
-        \small
-        Canais A e B defasados de 90°; decodificação \(\times 4\):
-        \[
-          N_{CPR} = 4 \cdot PPR \cdot R, \qquad
-          \Delta s = \pi D \frac{\Delta N}{N_{CPR}}
-        \]
-      \end{block}
-      \begin{exampleblock}{No ARENA}
-        \footnotesize
-        Rodas de 65~mm e 333~rpm:
-        \(v_{max} = \pi D \tfrac{n}{60} \approx 1{,}13~\mathrm{m/s}\).
-        Lê-se só o encoder dianteiro de cada lado (os dois motores do lado
-        recebem o mesmo comando).
-      \end{exampleblock}
-    \end{column}
-  \end{columns}
+  \Ideia{Como o robô vira}{As rodas de cada lado giram \textbf{juntas}; o
+    robô vira pela \textbf{diferença} entre os lados,
+    escorregando~\cite{siegwart2011}.}\hfill
+  \Ideia{Odometria}{Os \textbf{encoders} contam as voltas das rodas: daí
+    saem a distância e a posição do robô.}\hfill
+  \Ideia{Correção com a IMU}{Na curva as rodas escorregam; o
+    \textbf{giroscópio} da IMU corrige o giro medido.}
+  \vspace{2mm}
+
+  \centering
+  \begin{tikzpicture}
+    \RoboCima{0}{7mm}{7mm}{Reto\\lados iguais}
+    \RoboCima{3.6}{4mm}{9mm}{Curva\\um lado mais rápido}
+    \RoboCima{7.2}{-6mm}{6mm}{Gira no lugar\\lados opostos}
+  \end{tikzpicture}
+  \vspace{1mm}
+
+  {\scriptsize\color{UnBCinza}No ARENA: rodas de 65~mm a 333~rpm, até
+  \(\approx\)1,13~m/s; lê-se o encoder dianteiro de cada lado.\par}
   \note{\begin{itemize}
-    \item \textit{Skid-steer}: rodas de cada lado juntas; o robô vira escorregando.
-    \item Inversa: \(v, \omega\) \(\to\) velocidade de cada lado. Direta: o contrário, para a odometria.
-    \item Escorregamento estraga o \(\omega\) dos encoders: entra o giroscópio da IMU.
-    \item Encoder: \(4 \times PPR \times R\) contagens por volta. \(v_{max} \approx 1{,}13\) m/s.
+    \item \textit{Skid-steer}: as rodas de cada lado giram juntas; o robô vira pela diferença entre os lados, escorregando.
+    \item Apontar os desenhos: lados iguais anda reto; um lado mais rápido faz curva; lados opostos gira no lugar.
+    \item Odometria: os encoders contam as voltas e dão a distância e a posição.
+    \item Na curva as rodas escorregam e o giro dos encoders erra: o giroscópio da IMU corrige.
+    \item Velocidade máxima \(\approx\) 1,13~m/s.
   \end{itemize}}
 \end{frame}
 
