@@ -965,7 +965,10 @@ Scale = MatchLowercase
 
 \begin{frame}{Projeto elétrico (KiCad, revisão 2.6)}
   \centering
-  \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio,page=1]{fig/tcc/esquematico-robo4wd.pdf}
+  % recorte so do diagrama (sem margens, lista de paginas e carimbo)
+  \vspace*{-2mm}
+  \includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio,page=1,
+    viewport=45 205 775 555,clip]{fig/tcc/esquematico-robo4wd.pdf}
   \note{\begin{itemize}
     \item KiCad, seis folhas hierárquicas: visão geral (esta), alimentação, Jetson e sensores, ESP32, motores esquerdos e direitos.
     \item Bateria \(\to\) F1 15~A \(\to\) relé K1 (SW1) \(\to\) barramento. Chaves só acionam bobinas dos relés: a corrente dos motores não passa por elas.
